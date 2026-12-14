@@ -1,0 +1,220 @@
+{
+  "version": 2,
+  "base": "ceee9d1a9d15066a0f615b8a14de5070f3636539676c7721787e82323c3dc018",
+  "domains": [
+    {
+      "id": "capacity",
+      "name": "Бюджеты и допуск",
+      "responsibility": "Заказ ресурсов, учёт и разрешение запуска",
+      "boundary": "Проверка бюджета проекта. Действующая политика CPU относится к execution.",
+      "neighbors": [
+        "orchestration",
+        "execution"
+      ],
+      "growth": "Продолжать вниз от обзора бюджета, учитывать ветви STOP.",
+      "axisX": 492.5,
+      "anchors": [
+        {
+          "id": "quota-setup",
+          "lod": 0,
+          "members": [
+            "product"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orchestration",
+      "name": "Оркестрация",
+      "responsibility": "Контроллер, поддержание копий и выбор хоста",
+      "boundary": "Планировщик размещения выбирает машину. Выбор потока принадлежит execution.",
+      "neighbors": [
+        "capacity",
+        "infrastructure",
+        "runtime",
+        "storage"
+      ],
+      "growth": "Развивать ветвь от контура управления в сторону физического размещения.",
+      "axisX": 1285.5,
+      "anchors": [
+        {
+          "id": "cluster-control-scheduler",
+          "lod": 1,
+          "members": [
+            "cluster-control-agent"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "infrastructure",
+      "name": "Физическая инфраструктура",
+      "responsibility": "Стойки, машины, физическое размещение и зоны отказа",
+      "boundary": "Границы хостов и доступные ресурсы. Путь пакета принадлежит network.",
+      "neighbors": [
+        "network",
+        "orchestration",
+        "hardware"
+      ],
+      "growth": "Продолжать под стойками с учётом NUMA.",
+      "axisX": 545.0,
+      "anchors": [
+        {
+          "id": "hardware-placement-racks",
+          "lod": 2,
+          "members": [
+            "hardware-placement-server-2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "network",
+      "name": "Сетевая доставка",
+      "responsibility": "Доставка между узлами, адреса, маршруты, транспорт, политика пакетов",
+      "boundary": "От сетевой среды до сокета. Обработку запроса приложением ведёт application.",
+      "neighbors": [
+        "infrastructure",
+        "runtime",
+        "application"
+      ],
+      "growth": "Держать ось переезда и пути пакета. Приём ниже, вопросы протоколов справа.",
+      "axisX": 2815.0,
+      "anchors": [
+        {
+          "id": "network-relocation-branch-title",
+          "lod": 2,
+          "members": [
+            "network-relocation-new-host",
+            "network-relocation-fib"
+          ]
+        },
+        {
+          "id": "network-packet-branch-title",
+          "lod": 3,
+          "members": [
+            "network-packet-socket",
+            "network-packet-nic"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "runtime",
+      "name": "Среда выполнения",
+      "responsibility": "Запуск контейнера, образы, изоляция и интерфейсы ядра",
+      "boundary": "Создание окружения. Поведение прикладного кода относится к application.",
+      "neighbors": [
+        "orchestration",
+        "application",
+        "execution",
+        "network"
+      ],
+      "growth": "Продолжать от запуска, обходя область доставки пакета.",
+      "axisX": 1170.5,
+      "anchors": [
+        {
+          "id": "host-runtime",
+          "lod": 3,
+          "members": [
+            "host-container"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "application",
+      "name": "Прикладное взаимодействие",
+      "responsibility": "Контракты, обработка запросов и ответов, прикладные процессы",
+      "boundary": "Код приложения и его интерфейс. Состоянием данных занимается storage, процессорным временем execution.",
+      "neighbors": [
+        "network",
+        "storage",
+        "runtime",
+        "execution"
+      ],
+      "growth": "Уточнять от процесса, для новых ветвей искать свободную полосу ниже текущих механизмов.",
+      "axisX": 1482.5,
+      "anchors": [
+        {
+          "id": "host-process",
+          "lod": 3,
+          "members": [
+            "host-container"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "execution",
+      "name": "Исполнение и ресурсы ОС",
+      "responsibility": "Планирование потоков, лимиты CPU и память",
+      "boundary": "Исполнение уже запущенной задачи. Бюджет продукта относится к capacity.",
+      "neighbors": [
+        "hardware",
+        "capacity",
+        "runtime",
+        "application"
+      ],
+      "growth": "Уточнять от планировщика, оставляя свободную ось для шкал времени.",
+      "axisX": 902.0,
+      "anchors": [
+        {
+          "id": "cpu-view",
+          "lod": 4,
+          "members": [
+            "cpu-thread",
+            "cpu-quota"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "storage",
+      "name": "Хранение состояния",
+      "responsibility": "Владение данными, чтение, запись, кэширование и согласованность",
+      "boundary": "Логические данные и их копии. Устройство носителя относится к hardware.",
+      "neighbors": [
+        "application",
+        "orchestration",
+        "hardware"
+      ],
+      "growth": "Раскрывать в сторону прикладных владельцев данных. Cassandra здесь лишь первый пример хранилища.",
+      "axisX": 438.0,
+      "anchors": [
+        {
+          "id": "cassandra",
+          "lod": 1,
+          "members": [
+            "master"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hardware",
+      "name": "Устройства и вычисления",
+      "responsibility": "Устройство CPU, память, накопители и физический ввод-вывод",
+      "boundary": "Устройство внутри машины. Размещение в стойке относится к infrastructure.",
+      "neighbors": [
+        "execution",
+        "infrastructure",
+        "storage"
+      ],
+      "growth": "Расти от топологии процессора к памяти и I/O.",
+      "axisX": 2542.0,
+      "anchors": [
+        {
+          "id": "machine-execution-cpu-topology",
+          "lod": 4,
+          "members": [
+            "machine-execution-cpu"
+          ]
+        }
+      ]
+    }
+  ],
+  "inheritedPaths": [],
+  "paths": [],
+  "frames": []
+}

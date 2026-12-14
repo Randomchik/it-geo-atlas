@@ -1,0 +1,3 @@
+*.drawio -text
+*.json -text
+*.png binary

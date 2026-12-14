@@ -1,0 +1,246 @@
+{
+  "client.0/1": [
+    1,
+    0
+  ],
+  "edge.0/1": [
+    1,
+    0
+  ],
+  "application.0/1": [
+    1,
+    0
+  ],
+  "storage.0/1": [
+    1,
+    0
+  ],
+  "edge.1/1": [
+    1,
+    0
+  ],
+  "application.1/1": [
+    1,
+    0
+  ],
+  "application.2/1": [
+    1,
+    0
+  ],
+  "application.2/2": [
+    1,
+    1
+  ],
+  "application.3/1": [
+    1,
+    0
+  ],
+  "application.3/2": [
+    1,
+    1
+  ],
+  "application.3/5": [
+    1,
+    2
+  ],
+  "capacity.0/1": [
+    3,
+    0
+  ],
+  "capacity.0/2": [
+    3,
+    1
+  ],
+  "capacity.1/1": [
+    3,
+    0
+  ],
+  "capacity.1/2": [
+    3,
+    1
+  ],
+  "capacity.1/3": [
+    3,
+    2
+  ],
+  "execution.4/1": [
+    1,
+    0
+  ],
+  "execution.4/2": [
+    1,
+    1
+  ],
+  "execution.4/3": [
+    1,
+    2
+  ],
+  "execution.4/5": [
+    1,
+    3
+  ],
+  "execution.4/6": [
+    1,
+    4
+  ],
+  "hardware.2/1": [
+    1,
+    2
+  ],
+  "hardware.5/1": [
+    1,
+    0
+  ],
+  "hardware.5/2": [
+    1,
+    1
+  ],
+  "hardware.5/3": [
+    1,
+    2
+  ],
+  "hardware.5/4": [
+    1,
+    3
+  ],
+  "isolation.2/1": [
+    3,
+    0
+  ],
+  "isolation.2/2": [
+    3,
+    1
+  ],
+  "isolation.2/3": [
+    3,
+    2
+  ],
+  "isolation.2/4": [
+    3,
+    3
+  ],
+  "network.0/1": [
+    0,
+    0
+  ],
+  "network.1/1": [
+    0,
+    0
+  ],
+  "network.1/2": [
+    0,
+    1
+  ],
+  "network.1/3": [
+    0,
+    2
+  ],
+  "network.1/4": [
+    0,
+    3
+  ],
+  "network.2/1": [
+    0,
+    0
+  ],
+  "network.2/2": [
+    0,
+    1
+  ],
+  "network.2/3": [
+    0,
+    2
+  ],
+  "network.3/1": [
+    0,
+    0
+  ],
+  "network.3/2": [
+    0,
+    1
+  ],
+  "network.3/3": [
+    0,
+    2
+  ],
+  "network.4/1": [
+    0,
+    0
+  ],
+  "network.4/2": [
+    0,
+    1
+  ],
+  "network.4/3": [
+    0,
+    2
+  ],
+  "network.4/4": [
+    0,
+    3
+  ],
+  "network.5/1": [
+    0,
+    0
+  ],
+  "orchestration.0/1": [
+    2,
+    0
+  ],
+  "orchestration.0/2": [
+    2,
+    1
+  ],
+  "orchestration.1/1": [
+    2,
+    0
+  ],
+  "orchestration.1/2": [
+    2,
+    1
+  ],
+  "orchestration.1/3": [
+    2,
+    2
+  ],
+  "orchestration.2/1": [
+    2,
+    0
+  ],
+  "build.2/1": [
+    2,
+    1
+  ],
+  "identity.0/1": [
+    0,
+    1
+  ],
+  "infrastructure.0/1": [
+    2,
+    2
+  ],
+  "infrastructure.1/1": [
+    2,
+    3
+  ],
+  "infrastructure.1/2": [
+    2,
+    4
+  ],
+  "infrastructure.2/1": [
+    2,
+    2
+  ],
+  "runtime.4/1": [
+    0,
+    4
+  ],
+  "storage.0/2": [
+    1,
+    1
+  ],
+  "storage.2/1": [
+    1,
+    3
+  ]
+}

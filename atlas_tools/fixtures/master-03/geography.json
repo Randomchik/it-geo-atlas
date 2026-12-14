@@ -1,0 +1,3691 @@
+{
+  "version": 2,
+  "base": "ceee9d1a9d15066a0f615b8a14de5070f3636539676c7721787e82323c3dc018",
+  "domains": [
+    {
+      "id": "client",
+      "name": "Клиент и UI",
+      "axisX": 2302,
+      "responsibility": "Браузер и UI владеют документом, состоянием представления и кадром",
+      "neighbors": [
+        "identity",
+        "edge",
+        "network",
+        "application",
+        "runtime",
+        "hardware"
+      ],
+      "boundary": "Очередь microtask исполняет runtime",
+      "growth": "Ветви 2.0 · обновление дерева, композиция кадра",
+      "reason": "Браузер и UI владеют документом, состоянием представления и кадром",
+      "anchors": [
+        {
+          "id": "orders-client",
+          "lod": 0,
+          "members": [
+            "orders-client-titlebar",
+            "orders-client-control-1",
+            "orders-client-control-2",
+            "orders-client-control-3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity",
+      "name": "Доступ",
+      "axisX": 1024,
+      "responsibility": "Проверяющий хранит идентичность, права и решение о допуске субъекта",
+      "neighbors": [
+        "edge",
+        "application",
+        "build",
+        "isolation",
+        "client"
+      ],
+      "boundary": "Правило фильтра пакета ведёт network, бюджет проекта — capacity",
+      "growth": "Ветви 2.0 · проверка токена, обновление сессии",
+      "reason": "Проверяющий хранит идентичность, права и решение о допуске субъекта",
+      "anchors": [
+        {
+          "id": "acl",
+          "lod": 0,
+          "members": [
+            "cloud-service-perms"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "edge",
+      "name": "Вход и прокси",
+      "axisX": 2632,
+      "responsibility": "Прокси владеет входной сессией и выбором upstream",
+      "neighbors": [
+        "network",
+        "application",
+        "client",
+        "identity"
+      ],
+      "boundary": "Перенос байтов принадлежит network, ограничение общей работы — concurrency",
+      "growth": "Ветви 2.0 · терминация TLS, выбор backend",
+      "reason": "Прокси владеет входной сессией и выбором upstream",
+      "anchors": [
+        {
+          "id": "orders-lb",
+          "lod": 0,
+          "members": [
+            "lb-tls"
+          ]
+        },
+        {
+          "id": "proxy-pool",
+          "lod": 1,
+          "members": [
+            "pool-order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "network",
+      "name": "Сеть",
+      "axisX": 1024,
+      "responsibility": "Маршрутизатор и стек поддерживают путь и транспортное состояние",
+      "neighbors": [
+        "application",
+        "isolation",
+        "execution",
+        "hardware",
+        "infrastructure",
+        "client",
+        "edge"
+      ],
+      "boundary": "Разбор метода ведёт application, действия контроллера NIC — hardware",
+      "growth": "Ветви 2.0 · анонс маршрута, приём TCP",
+      "reason": "Маршрутизатор и стек поддерживают путь и транспортное состояние",
+      "anchors": [
+        {
+          "id": "network-relocation-branch-title",
+          "lod": 1,
+          "members": [
+            "route",
+            "route-before",
+            "route-update",
+            "route-after",
+            "network-relocation-branch-context",
+            "network-relocation-bgp",
+            "network-relocation-bgp-context",
+            "network-relocation-old-host",
+            "network-relocation-bird",
+            "network-relocation-reflector",
+            "network-relocation-fib",
+            "network-relocation-new-host",
+            "network-relocation-convergence",
+            "geo-network-2"
+          ]
+        },
+        {
+          "id": "network-packet-branch-title",
+          "lod": 2,
+          "members": [
+            "host-datapath",
+            "network-packet-branch-context",
+            "network-packet-physical",
+            "network-packet-network",
+            "geo-network-3",
+            "geo-peer"
+          ]
+        },
+        {
+          "id": "network-fabric-network-vocabulary",
+          "lod": 0,
+          "members": [
+            "network-fabric-network-vocabulary-title",
+            "network-fabric-network-vocabulary-vlan",
+            "network-fabric-network-vocabulary-bgp",
+            "network-fabric-network-vocabulary-vrf"
+          ]
+        },
+        {
+          "id": "osi-branch-title",
+          "lod": 3,
+          "members": [
+            "osi-branch-context",
+            "osi-l7",
+            "osi-l7-role",
+            "osi-l6",
+            "osi-l6-role",
+            "osi-l5",
+            "osi-l5-role",
+            "osi-l4",
+            "osi-l4-role",
+            "osi-l3",
+            "osi-l3-role",
+            "osi-l2",
+            "osi-l2-role",
+            "osi-l1",
+            "osi-l1-role",
+            "osi-caveat",
+            "geo-osi",
+            "geo-osi-meaning",
+            "geo-osi-delivery",
+            "geo-osi-medium"
+          ]
+        },
+        {
+          "id": "network-receive-branch-title",
+          "lod": 4,
+          "members": [
+            "network-receive-branch-context",
+            "network-receive-data-heading",
+            "network-receive-tcpip",
+            "network-receive-buffer",
+            "network-receive-recv",
+            "network-receive-control-heading",
+            "network-receive-epoll",
+            "network-receive-example",
+            "network-receive-boundaries",
+            "network-receive-reply-heading",
+            "network-reply-send",
+            "network-reply-tx",
+            "network-receive-reply-context",
+            "geo-bytes-user",
+            "geo-bytes-left",
+            "geo-bytes-hint",
+            "partial",
+            "recv-boundary",
+            "rx-source"
+          ]
+        },
+        {
+          "id": "network-receive-nic",
+          "lod": 5,
+          "members": [
+            "network-reply-nic",
+            "receive-dma",
+            "nic-tx"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "application",
+      "name": "Приложение",
+      "axisX": 3072,
+      "responsibility": "Обработчик определяет семантику операции и управляет состоянием вызова",
+      "neighbors": [
+        "storage",
+        "runtime",
+        "isolation",
+        "orchestration",
+        "client",
+        "identity",
+        "edge",
+        "network"
+      ],
+      "boundary": "Видимость записей ведёт storage. Конкуренция за общую запись связывает с concurrency",
+      "growth": "Ветви 2.0 · маршрутизация запроса, сериализация",
+      "reason": "Обработчик определяет семантику операции и управляет состоянием вызова",
+      "anchors": [
+        {
+          "id": "host-process",
+          "lod": 2,
+          "members": [
+            "proc-memory",
+            "proc-syscall"
+          ]
+        },
+        {
+          "id": "rep-a",
+          "lod": 0,
+          "members": [
+            "rep-b"
+          ]
+        },
+        {
+          "id": "vm-a",
+          "lod": 1,
+          "members": [
+            "vm-b"
+          ]
+        },
+        {
+          "id": "code-a",
+          "lod": 3,
+          "members": [
+            "code-b",
+            "json-42",
+            "send-42",
+            "miss-42",
+            "hit-42"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "storage",
+      "name": "Хранение",
+      "axisX": 3682,
+      "responsibility": "Держатель данных отвечает за записи, их копии, сохранность и видимость",
+      "neighbors": [
+        "execution",
+        "hardware",
+        "orchestration",
+        "application"
+      ],
+      "boundary": "Физическое устройство ведёт hardware. Состав плана запроса — processing",
+      "growth": "Ветви 2.0 · MVCC, инвалидация",
+      "reason": "Держатель данных отвечает за записи, их копии, сохранность и видимость",
+      "anchors": [
+        {
+          "id": "cassandra",
+          "lod": 0,
+          "members": [
+            "storage-orders-context",
+            "db-role"
+          ]
+        },
+        {
+          "id": "orders-db",
+          "lod": 2,
+          "members": [
+            "dict-a",
+            "dict-b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "runtime",
+      "name": "Runtime языка",
+      "axisX": 1024,
+      "responsibility": "Интерпретатор или движок управляет объектами языка и очередью готовых задач",
+      "neighbors": [
+        "isolation",
+        "execution",
+        "client",
+        "application"
+      ],
+      "boundary": "Выбор потока ведёт execution, контейнер — isolation",
+      "growth": "Ветви 2.0 · сборка мусора, возобновление coroutine",
+      "reason": "Интерпретатор или движок управляет объектами языка и очередью готовых задач",
+      "anchors": [
+        {
+          "id": "network-receive-loop",
+          "lod": 4,
+          "members": [
+            "wake-task"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "isolation",
+      "name": "Изоляция",
+      "axisX": 7168,
+      "responsibility": "Контейнерная среда или гипервизор задаёт границы окружения и видимости ресурсов",
+      "neighbors": [
+        "execution",
+        "hardware",
+        "orchestration",
+        "build",
+        "identity",
+        "network",
+        "application",
+        "runtime"
+      ],
+      "boundary": "GC и цикл событий у runtime. Учёт CPU у execution",
+      "growth": "Ветви 2.0 · запуск контейнера, разделение namespace",
+      "reason": "Контейнерная среда или гипервизор задаёт границы окружения и видимости ресурсов",
+      "anchors": [
+        {
+          "id": "host-runtime",
+          "lod": 2,
+          "members": [
+            "host-stack",
+            "host-kernel",
+            "host-hardware",
+            "container-runtime-branch-title",
+            "container-runtime-branch-context"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "execution",
+      "name": "Ресурсы ОС",
+      "axisX": 3072,
+      "responsibility": "ОС ведёт состояние задач, память и бюджеты исполнения",
+      "neighbors": [
+        "hardware",
+        "capacity",
+        "network",
+        "storage",
+        "runtime",
+        "isolation"
+      ],
+      "boundary": "Резерв проекта у capacity. Физика устройства у hardware",
+      "growth": "Ветви 2.0 · планирование потоков, возврат страниц",
+      "reason": "ОС ведёт состояние задач, память и бюджеты исполнения",
+      "anchors": [
+        {
+          "id": "cpu-view",
+          "lod": 4,
+          "members": [
+            "cpu-weight",
+            "cpu-quota",
+            "cpu-affinity",
+            "cpu-thread",
+            "linux-controls-branch-title",
+            "linux-controls-branch-context",
+            "linux-controls-cpu-schedulers",
+            "cpu-wait"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hardware",
+      "name": "Устройства",
+      "axisX": 3072,
+      "responsibility": "Процессор, память и контроллеры хранят физическое состояние и выполняют операции",
+      "neighbors": [
+        "infrastructure",
+        "client",
+        "network",
+        "storage",
+        "isolation",
+        "execution"
+      ],
+      "boundary": "Драйвер у execution или network. Ёмкость стойки у infrastructure",
+      "growth": "Ветви 2.0 · DMA, исполнение инструкции",
+      "reason": "Процессор, память и контроллеры хранят физическое состояние и выполняют операции",
+      "anchors": [
+        {
+          "id": "machine-execution-cpu-topology",
+          "lod": 5,
+          "members": [
+            "machine-execution-branch-title",
+            "machine-execution-branch-context",
+            "machine-execution-cpu-topology-context",
+            "machine-execution-socket0",
+            "machine-execution-socket1",
+            "machine-execution-smt-equation",
+            "machine-execution-cpu"
+          ]
+        },
+        {
+          "id": "hardware-placement-numa",
+          "lod": 2,
+          "members": [
+            "hardware-placement-numa-context",
+            "hardware-placement-numa-a",
+            "hardware-placement-numa-b",
+            "hardware-placement-numa-policy",
+            "host-physical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "infrastructure",
+      "name": "Площадка",
+      "axisX": 5120,
+      "responsibility": "Инвентарь описывает ёмкость и границы физического отказа",
+      "neighbors": [
+        "orchestration",
+        "capacity",
+        "network",
+        "hardware"
+      ],
+      "boundary": "Назначение реплики на узел ведёт orchestration",
+      "growth": "Ветви 2.0 · компоновка стоек, проверка вместимости",
+      "reason": "Инвентарь описывает ёмкость и границы физического отказа",
+      "anchors": [
+        {
+          "id": "hardware-placement-racks",
+          "lod": 1,
+          "members": [
+            "hardware-placement-branch-title",
+            "hardware-placement-branch-context",
+            "hardware-placement-racks-context",
+            "hardware-placement-rack-0",
+            "hardware-placement-rack-1",
+            "hardware-placement-rack-2",
+            "hardware-placement-rack-impact"
+          ]
+        },
+        {
+          "id": "failure-site",
+          "lod": 0,
+          "members": [
+            "failure-spread"
+          ]
+        },
+        {
+          "id": "dc",
+          "lod": 2,
+          "members": [
+            "dc-heading",
+            "rack-a",
+            "rack-a-heading",
+            "rack-b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orchestration",
+      "name": "Оркестрация",
+      "axisX": 5120,
+      "responsibility": "Контроллер и агент владеют желаемым состоянием, назначениями и отчётами",
+      "neighbors": [
+        "capacity",
+        "build",
+        "application",
+        "storage",
+        "isolation",
+        "infrastructure"
+      ],
+      "boundary": "Принятый образ публикует build. Локальную изоляцию обеспечивает isolation",
+      "growth": "Ветви 2.0 · назначение на узел, восстановление числа копий",
+      "reason": "Контроллер и агент владеют желаемым состоянием, назначениями и отчётами",
+      "anchors": [
+        {
+          "id": "cluster-control-scheduler",
+          "lod": 1,
+          "members": [
+            "scheduler",
+            "filter",
+            "score",
+            "placement-compare",
+            "cluster-control-branch-title",
+            "cluster-control-branch-context",
+            "cluster-control-filtering",
+            "cluster-control-filtering-context",
+            "cluster-control-candidates",
+            "cluster-control-rank-answer"
+          ]
+        },
+        {
+          "id": "admin",
+          "lod": 0,
+          "members": [
+            "admin-api",
+            "service",
+            "queue",
+            "workload-class",
+            "name-service",
+            "name-queue",
+            "name-class",
+            "name-dot-1",
+            "name-dot-2",
+            "manifest",
+            "class-priority",
+            "class-sharing",
+            "workload-axes"
+          ]
+        },
+        {
+          "id": "agent",
+          "lod": 2,
+          "members": [
+            "host-command",
+            "host-agent",
+            "cluster-control-agent",
+            "cluster-control-agent-report"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "capacity",
+      "name": "Бюджеты",
+      "axisX": 7168,
+      "responsibility": "Продукт и служба учёта владеют квотами и резервами",
+      "neighbors": [
+        "build",
+        "execution",
+        "infrastructure",
+        "orchestration"
+      ],
+      "boundary": "Лимит работающей группы учитывает execution",
+      "growth": "Ветви 2.0 · допуск по квоте, возврат резерва",
+      "reason": "Продукт и служба учёта владеют квотами и резервами",
+      "anchors": [
+        {
+          "id": "quota-setup",
+          "lod": 0,
+          "members": [
+            "product",
+            "allocation-entity",
+            "reservation-entity",
+            "nova-operations-quota",
+            "nova-operations-quota-meter",
+            "capacity-cpu-context"
+          ]
+        },
+        {
+          "id": "admission",
+          "lod": 1,
+          "members": [
+            "admission-denied",
+            "sch-admit",
+            "sch-reserve",
+            "deny-check"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "name": "Поставка",
+      "axisX": 5120,
+      "responsibility": "CI и реестр хранят происхождение, версию и состояние выпуска артефакта",
+      "neighbors": [
+        "identity",
+        "isolation",
+        "orchestration",
+        "capacity"
+      ],
+      "boundary": "Поддержание реплик ведёт orchestration",
+      "growth": "Ветви 2.0 · сборка, продвижение релиза",
+      "reason": "CI и реестр хранят происхождение, версию и состояние выпуска артефакта",
+      "anchors": [
+        {
+          "id": "admin-job",
+          "lod": 2,
+          "members": [
+            "runner",
+            "cloud-service-ci",
+            "cloud-service-ci-context",
+            "cloud-service-ci-job",
+            "cloud-service-runner",
+            "cloud-service-master",
+            "cloud-service-minion"
+          ]
+        }
+      ]
+    }
+  ],
+  "inheritedPaths": [],
+  "paths": [
+    {
+      "from": "product",
+      "to": "quota-setup",
+      "edge": "admin-quota",
+      "kind": "walk"
+    },
+    {
+      "from": "admission",
+      "to": "admission-denied",
+      "edge": "quota-denied",
+      "kind": "walk"
+    },
+    {
+      "from": "allocation-entity",
+      "to": "reservation-entity",
+      "edge": "alloc-reserve",
+      "kind": "walk"
+    },
+    {
+      "from": "instance",
+      "to": "usage-entity",
+      "edge": "instance-usage",
+      "kind": "walk"
+    },
+    {
+      "from": "admin-job",
+      "to": "runner",
+      "edge": "job-runner",
+      "kind": "walk"
+    },
+    {
+      "from": "acl",
+      "to": "admin-api",
+      "edge": "acl-api",
+      "kind": "walk"
+    },
+    {
+      "from": "name-service",
+      "to": "service",
+      "edge": "name-service-edge",
+      "kind": "walk"
+    },
+    {
+      "from": "name-queue",
+      "to": "queue",
+      "edge": "name-queue-edge",
+      "kind": "walk"
+    },
+    {
+      "from": "name-class",
+      "to": "workload-class",
+      "edge": "name-class-edge",
+      "kind": "walk"
+    },
+    {
+      "from": "manifest",
+      "to": "service",
+      "edge": "manifest-service",
+      "kind": "walk"
+    },
+    {
+      "from": "workload-class",
+      "to": "class-priority",
+      "edge": "class-priority-edge",
+      "kind": "walk"
+    },
+    {
+      "from": "workload-class",
+      "to": "class-sharing",
+      "edge": "class-sharing-edge",
+      "kind": "walk"
+    },
+    {
+      "from": "stop-before",
+      "to": "stop-after",
+      "edge": "stop-event",
+      "kind": "walk"
+    },
+    {
+      "from": "api",
+      "to": "sch-admit",
+      "edge": "api-admit",
+      "kind": "walk"
+    },
+    {
+      "from": "sch-admit",
+      "to": "controller",
+      "edge": "admit-controller",
+      "kind": "walk"
+    },
+    {
+      "from": "controller",
+      "to": "scheduler",
+      "edge": "controller-sch",
+      "kind": "walk"
+    },
+    {
+      "from": "scheduler",
+      "to": "sch-reserve",
+      "edge": "sch-place",
+      "kind": "walk"
+    },
+    {
+      "from": "observed",
+      "to": "controller",
+      "edge": "observed-controller",
+      "kind": "walk"
+    },
+    {
+      "from": "desired",
+      "to": "controller",
+      "edge": "desired-controller",
+      "kind": "walk"
+    },
+    {
+      "from": "scheduler",
+      "to": "filter",
+      "edge": "scheduler-filter",
+      "kind": "walk"
+    },
+    {
+      "from": "filter",
+      "to": "score",
+      "edge": "scheduler-score",
+      "kind": "walk"
+    },
+    {
+      "from": "api",
+      "to": "master",
+      "edge": "master-intent",
+      "kind": "walk"
+    },
+    {
+      "from": "fragment-fit",
+      "to": "frag-reject",
+      "edge": "frag-reject-fit",
+      "kind": "walk"
+    },
+    {
+      "from": "fragment-fit",
+      "to": "frag-success",
+      "edge": "frag-feasible",
+      "kind": "walk"
+    },
+    {
+      "from": "rack-a-host",
+      "to": "dc-a3",
+      "edge": "a-host-instance",
+      "kind": "walk"
+    },
+    {
+      "from": "rack-a-host",
+      "to": "dc-a1",
+      "edge": "a-host-spread",
+      "kind": "walk"
+    },
+    {
+      "from": "rack-b-host",
+      "to": "dc-b1",
+      "edge": "b-host-instance",
+      "kind": "walk"
+    },
+    {
+      "from": "selected-host",
+      "to": "dc-c1",
+      "edge": "c-host-instance",
+      "kind": "walk"
+    },
+    {
+      "from": "route-before",
+      "to": "route-update",
+      "edge": "route-withdraw",
+      "kind": "walk"
+    },
+    {
+      "from": "route-update",
+      "to": "route-after",
+      "edge": "route-announce",
+      "kind": "walk"
+    },
+    {
+      "from": "host-command",
+      "to": "host-agent",
+      "edge": "control-host",
+      "kind": "walk"
+    },
+    {
+      "from": "host-agent",
+      "to": "host-runtime",
+      "edge": "host-agent-runtime",
+      "kind": "walk"
+    },
+    {
+      "from": "host-runtime",
+      "to": "host-process",
+      "edge": "host-runtime-process",
+      "kind": "walk"
+    },
+    {
+      "from": "host-process",
+      "to": "host-kernel",
+      "edge": "process-kernel",
+      "kind": "walk"
+    },
+    {
+      "from": "host-kernel",
+      "to": "host-hardware",
+      "edge": "kernel-hardware",
+      "kind": "walk"
+    },
+    {
+      "from": "net-policy",
+      "to": "policy-distribution",
+      "edge": "policy-to-agent",
+      "kind": "walk"
+    },
+    {
+      "from": "policy-distribution",
+      "to": "host-datapath",
+      "edge": "agent-to-enforce",
+      "kind": "walk"
+    },
+    {
+      "from": "host-datapath",
+      "to": "host-kernel",
+      "edge": "enforce-to-kernel",
+      "kind": "walk"
+    },
+    {
+      "from": "cpu-class",
+      "to": "class-share",
+      "edge": "class-to-sharing",
+      "kind": "walk"
+    },
+    {
+      "from": "cpu-weight",
+      "to": "cpu-view",
+      "edge": "cpu-in-0",
+      "kind": "walk"
+    },
+    {
+      "from": "cpu-quota",
+      "to": "cpu-view",
+      "edge": "cpu-in-1",
+      "kind": "walk"
+    },
+    {
+      "from": "cpu-affinity",
+      "to": "cpu-view",
+      "edge": "cpu-in-2",
+      "kind": "walk"
+    },
+    {
+      "from": "cpu-view",
+      "to": "cpu-thread",
+      "edge": "cpu-dispatch",
+      "kind": "walk"
+    },
+    {
+      "from": "root-a",
+      "to": "python-A",
+      "edge": "root-sees-a",
+      "kind": "walk"
+    },
+    {
+      "from": "root-b",
+      "to": "python-B",
+      "edge": "root-sees-b",
+      "kind": "walk"
+    },
+    {
+      "from": "memory-max",
+      "to": "memory-charge",
+      "edge": "memory-charge-link",
+      "kind": "walk"
+    },
+    {
+      "from": "memory-charge",
+      "to": "memory-reclaim",
+      "edge": "memory-reclaim-link",
+      "kind": "walk"
+    },
+    {
+      "from": "memory-reclaim",
+      "to": "memory-oom",
+      "edge": "memory-oom-link",
+      "kind": "walk"
+    },
+    {
+      "from": "cleanup-stop",
+      "to": "cleanup-exit",
+      "edge": "stop-exit",
+      "kind": "walk"
+    },
+    {
+      "from": "memory-oom",
+      "to": "cleanup-exit",
+      "edge": "memory-oom-exit",
+      "kind": "walk"
+    },
+    {
+      "from": "cleanup-exit",
+      "to": "cleanup-runtime",
+      "edge": "cleanup-local",
+      "kind": "walk"
+    },
+    {
+      "from": "cleanup-runtime",
+      "to": "cleanup-account",
+      "edge": "cleanup-check",
+      "kind": "walk"
+    },
+    {
+      "from": "cloud-service-product",
+      "to": "cloud-service-queue",
+      "edge": "cloud-service-follow-queue",
+      "kind": "walk"
+    },
+    {
+      "from": "cloud-service-queue",
+      "to": "cloud-service-service",
+      "edge": "cloud-service-follow-service",
+      "kind": "walk"
+    },
+    {
+      "from": "cloud-service-service",
+      "to": "cloud-service-replica",
+      "edge": "cloud-service-follow-replica",
+      "kind": "walk"
+    },
+    {
+      "from": "cloud-service-replica",
+      "to": "cloud-service-host",
+      "edge": "cloud-service-runs-on",
+      "kind": "walk"
+    },
+    {
+      "from": "cloud-service-ci-job",
+      "to": "cloud-service-runner",
+      "edge": "cloud-service-follow-runner",
+      "kind": "walk"
+    },
+    {
+      "from": "cloud-service-master",
+      "to": "cloud-service-minion",
+      "edge": "cloud-service-follow-minion",
+      "kind": "walk"
+    },
+    {
+      "from": "service",
+      "to": "cloud-service-branch-title",
+      "edge": "cloud-service-branch-edge",
+      "kind": "walk"
+    },
+    {
+      "from": "queue-placement-service-a",
+      "to": "queue-placement-instance-a",
+      "edge": "queue-placement-place-instance-a",
+      "kind": "walk"
+    },
+    {
+      "from": "queue-placement-service-b",
+      "to": "queue-placement-instance-b",
+      "edge": "queue-placement-place-instance-b",
+      "kind": "walk"
+    },
+    {
+      "from": "queue-placement-service-p",
+      "to": "queue-placement-instance-p",
+      "edge": "queue-placement-place-instance-p",
+      "kind": "walk"
+    },
+    {
+      "from": "queue-placement-service-b",
+      "to": "queue-placement-instance-b2",
+      "edge": "queue-placement-place-instance-b2",
+      "kind": "walk"
+    },
+    {
+      "from": "nova-operations-run-before",
+      "to": "nova-operations-run-after",
+      "edge": "nova-operations-stop-run",
+      "kind": "walk"
+    },
+    {
+      "from": "cluster-control-desired",
+      "to": "cluster-control-controller",
+      "edge": "cluster-control-follow-controller",
+      "kind": "walk"
+    },
+    {
+      "from": "cluster-control-controller",
+      "to": "cluster-control-scheduler",
+      "edge": "cluster-control-follow-scheduler",
+      "kind": "walk"
+    },
+    {
+      "from": "cluster-control-observed",
+      "to": "cluster-control-controller",
+      "edge": "cluster-control-observe-again",
+      "kind": "walk"
+    },
+    {
+      "from": "controller",
+      "to": "cluster-control-branch-title",
+      "edge": "cluster-control-branch-edge",
+      "kind": "walk"
+    },
+    {
+      "from": "hardware-placement-cpu0",
+      "to": "hardware-placement-ram0",
+      "edge": "hardware-placement-local-0",
+      "kind": "walk"
+    },
+    {
+      "from": "hardware-placement-cpu1",
+      "to": "hardware-placement-ram1",
+      "edge": "hardware-placement-local-1",
+      "kind": "walk"
+    },
+    {
+      "from": "hardware-placement-cpu0",
+      "to": "hardware-placement-ram1",
+      "edge": "hardware-placement-remote-access",
+      "kind": "walk"
+    },
+    {
+      "from": "fragment-fit",
+      "to": "hardware-placement-branch-title",
+      "edge": "hardware-placement-branch-edge",
+      "kind": "walk"
+    },
+    {
+      "from": "network-fabric-spine1",
+      "to": "network-fabric-leaf1",
+      "edge": "network-fabric-leaf1spine1",
+      "kind": "walk"
+    },
+    {
+      "from": "network-fabric-spine2",
+      "to": "network-fabric-leaf1",
+      "edge": "network-fabric-leaf1spine2",
+      "kind": "walk"
+    },
+    {
+      "from": "network-fabric-spine1",
+      "to": "network-fabric-leaf2",
+      "edge": "network-fabric-leaf2spine1",
+      "kind": "walk"
+    },
+    {
+      "from": "network-fabric-spine2",
+      "to": "network-fabric-leaf2",
+      "edge": "network-fabric-leaf2spine2",
+      "kind": "walk"
+    },
+    {
+      "from": "network-fabric-spine1",
+      "to": "network-fabric-leaf3",
+      "edge": "network-fabric-leaf3spine1",
+      "kind": "walk"
+    },
+    {
+      "from": "network-fabric-spine2",
+      "to": "network-fabric-leaf3",
+      "edge": "network-fabric-leaf3spine2",
+      "kind": "walk"
+    },
+    {
+      "from": "network-fabric-leaf1",
+      "to": "network-fabric-host1",
+      "edge": "network-fabric-leaf-host1",
+      "kind": "walk"
+    },
+    {
+      "from": "network-fabric-leaf2",
+      "to": "network-fabric-host2",
+      "edge": "network-fabric-leaf-host2",
+      "kind": "walk"
+    },
+    {
+      "from": "network-fabric-leaf3",
+      "to": "network-fabric-host3",
+      "edge": "network-fabric-leaf-host3",
+      "kind": "walk"
+    },
+    {
+      "from": "network-fabric-app",
+      "to": "network-fabric-routing",
+      "edge": "network-fabric-app-routing",
+      "kind": "walk"
+    },
+    {
+      "from": "network-fabric-routing",
+      "to": "network-fabric-lan",
+      "edge": "network-fabric-policy-to-lan",
+      "kind": "walk"
+    },
+    {
+      "from": "network-fabric-routing",
+      "to": "network-fabric-wan",
+      "edge": "network-fabric-policy-to-wan",
+      "kind": "walk"
+    },
+    {
+      "from": "network-relocation-old-host",
+      "to": "network-relocation-bird",
+      "edge": "network-relocation-follow-bird",
+      "kind": "walk"
+    },
+    {
+      "from": "network-relocation-bird",
+      "to": "network-relocation-reflector",
+      "edge": "network-relocation-follow-reflector",
+      "kind": "walk"
+    },
+    {
+      "from": "network-relocation-reflector",
+      "to": "network-relocation-fib",
+      "edge": "network-relocation-follow-fib",
+      "kind": "walk"
+    },
+    {
+      "from": "network-relocation-fib",
+      "to": "network-relocation-new-host",
+      "edge": "network-relocation-follow-new-host",
+      "kind": "walk"
+    },
+    {
+      "from": "route-after",
+      "to": "geo-network-2",
+      "edge": "network-relocation-branch-edge",
+      "kind": "walk"
+    },
+    {
+      "from": "container-runtime-agent",
+      "to": "container-runtime-runtime",
+      "edge": "container-runtime-agent-runtime",
+      "kind": "walk"
+    },
+    {
+      "from": "container-runtime-runtime",
+      "to": "container-runtime-app-process",
+      "edge": "container-runtime-runtime-app",
+      "kind": "walk"
+    },
+    {
+      "from": "container-runtime-runtime",
+      "to": "container-runtime-kernel",
+      "edge": "container-runtime-runtime-kernel",
+      "kind": "walk"
+    },
+    {
+      "from": "container-runtime-app-process",
+      "to": "container-runtime-kernel",
+      "edge": "container-runtime-app-kernel",
+      "kind": "walk"
+    },
+    {
+      "from": "container-runtime-kernel",
+      "to": "container-runtime-hardware",
+      "edge": "container-runtime-kernel-hardware",
+      "kind": "walk"
+    },
+    {
+      "from": "host-process",
+      "to": "container-runtime-branch-title",
+      "edge": "container-runtime-branch-edge",
+      "kind": "walk"
+    },
+    {
+      "from": "network-packet-socket",
+      "to": "network-packet-tcp",
+      "edge": "network-packet-socket-tcp",
+      "kind": "walk"
+    },
+    {
+      "from": "network-packet-tcp",
+      "to": "network-packet-eth0",
+      "edge": "network-packet-tcp-iface",
+      "kind": "walk"
+    },
+    {
+      "from": "network-packet-eth0",
+      "to": "network-packet-veth",
+      "edge": "network-packet-veth-pair",
+      "kind": "walk"
+    },
+    {
+      "from": "network-packet-veth",
+      "to": "network-packet-policy",
+      "edge": "network-packet-veth-route",
+      "kind": "walk"
+    },
+    {
+      "from": "network-packet-policy",
+      "to": "network-packet-nic",
+      "edge": "network-packet-route-nic",
+      "kind": "walk"
+    },
+    {
+      "from": "network-packet-declaration",
+      "to": "network-packet-inherit",
+      "edge": "network-packet-follow-inherit",
+      "kind": "walk"
+    },
+    {
+      "from": "network-packet-inherit",
+      "to": "network-packet-compile",
+      "edge": "network-packet-follow-compile",
+      "kind": "walk"
+    },
+    {
+      "from": "network-packet-compile",
+      "to": "network-packet-hooks",
+      "edge": "network-packet-follow-hooks",
+      "kind": "walk"
+    },
+    {
+      "from": "network-receive-tcpip",
+      "to": "network-receive-buffer",
+      "edge": "network-receive-data-2",
+      "kind": "data"
+    },
+    {
+      "from": "network-receive-buffer",
+      "to": "network-receive-recv",
+      "edge": "network-receive-data-3",
+      "kind": "data"
+    },
+    {
+      "from": "network-receive-parser",
+      "to": "network-receive-asgi",
+      "edge": "network-receive-data-5",
+      "kind": "data"
+    },
+    {
+      "from": "network-receive-buffer",
+      "to": "network-receive-epoll",
+      "edge": "network-receive-control-ready",
+      "kind": "walk"
+    },
+    {
+      "from": "network-receive-epoll",
+      "to": "network-receive-loop",
+      "edge": "network-receive-control-resume",
+      "kind": "walk"
+    },
+    {
+      "from": "network-receive-loop",
+      "to": "network-receive-recv",
+      "edge": "network-receive-control-read",
+      "kind": "walk"
+    },
+    {
+      "from": "network-reply-app",
+      "to": "network-reply-asgi",
+      "edge": "network-reply-data-1",
+      "kind": "data"
+    },
+    {
+      "from": "network-reply-asgi",
+      "to": "network-reply-uvicorn",
+      "edge": "network-reply-data-2",
+      "kind": "data"
+    },
+    {
+      "from": "network-reply-send",
+      "to": "network-reply-tx",
+      "edge": "network-reply-data-4",
+      "kind": "data"
+    },
+    {
+      "from": "protocol-http-1-a1",
+      "to": "protocol-http-1-lost",
+      "edge": "protocol-http-1-a1-lost",
+      "kind": "data"
+    },
+    {
+      "from": "protocol-http-1-lost",
+      "to": "protocol-http-1-a3",
+      "edge": "protocol-http-1-lost-a3",
+      "kind": "data"
+    },
+    {
+      "from": "protocol-http-1-a3",
+      "to": "protocol-http-1-b",
+      "edge": "protocol-http-1-a3-b",
+      "kind": "data"
+    },
+    {
+      "from": "protocol-http-1-b",
+      "to": "protocol-http-1-result",
+      "edge": "protocol-http-1-b-result",
+      "kind": "data"
+    },
+    {
+      "from": "protocol-http-2-a1",
+      "to": "protocol-http-2-lost",
+      "edge": "protocol-http-2-a1-lost",
+      "kind": "data"
+    },
+    {
+      "from": "protocol-http-2-lost",
+      "to": "protocol-http-2-b1",
+      "edge": "protocol-http-2-lost-b1",
+      "kind": "data"
+    },
+    {
+      "from": "protocol-http-2-b1",
+      "to": "protocol-http-2-b2",
+      "edge": "protocol-http-2-b1-b2",
+      "kind": "data"
+    },
+    {
+      "from": "protocol-http-2-b2",
+      "to": "protocol-http-2-result",
+      "edge": "protocol-http-2-b2-result",
+      "kind": "data"
+    },
+    {
+      "from": "protocol-http-3-a1",
+      "to": "protocol-http-3-lost",
+      "edge": "protocol-http-3-a1-lost",
+      "kind": "data"
+    },
+    {
+      "from": "protocol-http-3-lost",
+      "to": "protocol-http-3-a3",
+      "edge": "protocol-http-3-lost-a3",
+      "kind": "data"
+    },
+    {
+      "from": "protocol-http-3-a3",
+      "to": "protocol-http-3-stop",
+      "edge": "protocol-http-3-a3-stop",
+      "kind": "data"
+    },
+    {
+      "from": "protocol-http-3-b1",
+      "to": "protocol-http-3-b2",
+      "edge": "protocol-http-3-b1-b2",
+      "kind": "data"
+    },
+    {
+      "from": "protocol-http-3-b2",
+      "to": "protocol-http-3-done",
+      "edge": "protocol-http-3-b2-done",
+      "kind": "data"
+    },
+    {
+      "from": "protocol-transport-tcp-top",
+      "to": "protocol-transport-tcp-mid",
+      "edge": "protocol-transport-tcp-send",
+      "kind": "data"
+    },
+    {
+      "from": "protocol-transport-tcp-mid",
+      "to": "protocol-transport-tcp-ip",
+      "edge": "protocol-transport-tcp-pack",
+      "kind": "data"
+    },
+    {
+      "from": "protocol-transport-udp-top",
+      "to": "protocol-transport-udp-mid",
+      "edge": "protocol-transport-udp-send",
+      "kind": "data"
+    },
+    {
+      "from": "protocol-transport-udp-mid",
+      "to": "protocol-transport-udp-ip",
+      "edge": "protocol-transport-udp-pack",
+      "kind": "data"
+    },
+    {
+      "from": "protocol-transport-quic-top",
+      "to": "protocol-transport-quic-recovery",
+      "edge": "protocol-transport-quic-call",
+      "kind": "data"
+    },
+    {
+      "from": "protocol-transport-quic-recovery",
+      "to": "protocol-transport-quic-udp",
+      "edge": "protocol-transport-quic-send",
+      "kind": "data"
+    },
+    {
+      "from": "protocol-transport-quic-udp",
+      "to": "protocol-transport-quic-ip",
+      "edge": "protocol-transport-quic-pack",
+      "kind": "data"
+    },
+    {
+      "from": "protocol-tls-server-client",
+      "to": "protocol-tls-server-server",
+      "edge": "protocol-tls-server-first",
+      "kind": "data"
+    },
+    {
+      "from": "protocol-tls-proxy-edge",
+      "to": "protocol-tls-proxy-server",
+      "edge": "protocol-tls-proxy-second",
+      "kind": "data"
+    },
+    {
+      "from": "protocol-tls-proxy-client",
+      "to": "protocol-tls-proxy-edge",
+      "edge": "protocol-tls-proxy-first",
+      "kind": "data"
+    },
+    {
+      "from": "protocol-interface-asgi-uvicorn",
+      "to": "pv-chooser",
+      "edge": "pv-asgi-select0",
+      "kind": "data"
+    },
+    {
+      "from": "protocol-interface-asgi-hypercorn",
+      "to": "pv-chooser",
+      "edge": "pv-asgi-select1",
+      "kind": "data"
+    },
+    {
+      "from": "pv-chooser",
+      "to": "pv-app-port0",
+      "edge": "pv-app-channel0",
+      "kind": "data"
+    },
+    {
+      "from": "pv-chooser",
+      "to": "pv-app-port1",
+      "edge": "pv-app-channel1",
+      "kind": "data"
+    },
+    {
+      "from": "pv-app-port2",
+      "to": "pv-chooser",
+      "edge": "pv-app-channel2",
+      "kind": "data"
+    },
+    {
+      "from": "protocol-interface-wsgi",
+      "to": "pv-wsgi-port0",
+      "edge": "pv-wsgi-flow0",
+      "kind": "data"
+    },
+    {
+      "from": "pv-wsgi-port1",
+      "to": "protocol-interface-wsgi",
+      "edge": "pv-wsgi-flow1",
+      "kind": "data"
+    },
+    {
+      "from": "host-datapath",
+      "to": "geo-network-3",
+      "edge": "network-packet-branch-edge",
+      "kind": "walk"
+    },
+    {
+      "from": "cloud-configuration-product",
+      "to": "cloud-configuration-queue",
+      "edge": "cloud-configuration-follow-queue",
+      "kind": "walk"
+    },
+    {
+      "from": "cloud-configuration-queue",
+      "to": "cloud-configuration-manifest",
+      "edge": "cloud-configuration-follow-manifest",
+      "kind": "walk"
+    },
+    {
+      "from": "cloud-configuration-manifest",
+      "to": "cloud-configuration-run",
+      "edge": "cloud-configuration-follow-run",
+      "kind": "walk"
+    },
+    {
+      "from": "container-runtime-settings",
+      "to": "cloud-configuration-branch-title",
+      "edge": "cloud-configuration-branch-edge",
+      "kind": "walk"
+    },
+    {
+      "from": "cpu-view",
+      "to": "linux-controls-branch-title",
+      "edge": "linux-controls-branch-edge",
+      "kind": "walk"
+    },
+    {
+      "from": "machine-execution-core0",
+      "to": "machine-execution-threads0",
+      "edge": "machine-execution-core-threads0",
+      "kind": "walk"
+    },
+    {
+      "from": "machine-execution-core1",
+      "to": "machine-execution-threads1",
+      "edge": "machine-execution-core-threads1",
+      "kind": "walk"
+    },
+    {
+      "from": "machine-execution-driver",
+      "to": "machine-execution-device",
+      "edge": "machine-execution-dma-request",
+      "kind": "walk"
+    },
+    {
+      "from": "machine-execution-device",
+      "to": "machine-execution-driver",
+      "edge": "machine-execution-dma-irq",
+      "kind": "walk"
+    },
+    {
+      "from": "machine-execution-flash",
+      "to": "machine-execution-io-buffer",
+      "edge": "machine-execution-dma-copy",
+      "kind": "walk"
+    },
+    {
+      "from": "machine-execution-cpu-work",
+      "to": "machine-execution-io-buffer",
+      "edge": "machine-execution-memory-access",
+      "kind": "walk"
+    },
+    {
+      "from": "machine-execution-cpu",
+      "to": "machine-execution-branch-title",
+      "edge": "machine-execution-branch-edge",
+      "kind": "walk"
+    },
+    {
+      "from": "cpu-logic-gate",
+      "to": "cpu-logic-channel",
+      "edge": "cpu-logic-follow-channel",
+      "kind": "walk"
+    },
+    {
+      "from": "cpu-logic-channel",
+      "to": "cpu-logic-cmos",
+      "edge": "cpu-logic-follow-cmos",
+      "kind": "walk"
+    },
+    {
+      "from": "cpu-logic-input",
+      "to": "cpu-logic-logic-block",
+      "edge": "cpu-logic-input-logic",
+      "kind": "walk"
+    },
+    {
+      "from": "cpu-logic-logic-block",
+      "to": "cpu-logic-output",
+      "edge": "cpu-logic-logic-out",
+      "kind": "walk"
+    },
+    {
+      "from": "cpu-logic-state",
+      "to": "cpu-logic-next-state",
+      "edge": "cpu-logic-state-compute",
+      "kind": "walk"
+    },
+    {
+      "from": "cpu-logic-next-state",
+      "to": "cpu-logic-register",
+      "edge": "cpu-logic-compute-store",
+      "kind": "walk"
+    },
+    {
+      "from": "cpu-logic-register",
+      "to": "cpu-logic-state",
+      "edge": "cpu-logic-remember",
+      "kind": "walk"
+    },
+    {
+      "from": "cpu-logic-wordline",
+      "to": "cpu-logic-capacitor",
+      "edge": "cpu-logic-open-cell",
+      "kind": "walk"
+    },
+    {
+      "from": "cpu-logic-inv1",
+      "to": "cpu-logic-inv2",
+      "edge": "cpu-logic-inv-loop-ab",
+      "kind": "walk"
+    },
+    {
+      "from": "cpu-logic-inv2",
+      "to": "cpu-logic-inv1",
+      "edge": "cpu-logic-inv-loop-ba",
+      "kind": "walk"
+    },
+    {
+      "from": "cpu-logic-fetch",
+      "to": "cpu-logic-decode",
+      "edge": "cpu-logic-follow-decode",
+      "kind": "walk"
+    },
+    {
+      "from": "cpu-logic-decode",
+      "to": "cpu-logic-operands",
+      "edge": "cpu-logic-follow-operands",
+      "kind": "walk"
+    },
+    {
+      "from": "cpu-logic-operands",
+      "to": "cpu-logic-alu",
+      "edge": "cpu-logic-follow-alu",
+      "kind": "walk"
+    },
+    {
+      "from": "cpu-logic-alu",
+      "to": "cpu-logic-writeback",
+      "edge": "cpu-logic-follow-writeback",
+      "kind": "walk"
+    },
+    {
+      "from": "machine-execution-threads0",
+      "to": "cpu-logic-branch-title",
+      "edge": "cpu-logic-branch-edge",
+      "kind": "walk"
+    },
+    {
+      "from": "network-relocation-linked-old-data",
+      "to": "network-relocation-linked-demux",
+      "edge": "network-relocation-linked-old-to-demux",
+      "kind": "data"
+    },
+    {
+      "from": "network-relocation-linked-demux",
+      "to": "network-relocation-linked-reset",
+      "edge": "network-relocation-linked-demux-old",
+      "kind": "data"
+    },
+    {
+      "from": "network-relocation-linked-syn",
+      "to": "network-relocation-linked-listener",
+      "edge": "network-relocation-linked-demux-syn",
+      "kind": "data"
+    },
+    {
+      "from": "network-relocation-linked-listener",
+      "to": "network-relocation-linked-new-socket",
+      "edge": "network-relocation-linked-listener-new",
+      "kind": "data"
+    },
+    {
+      "from": "network-relocation-linked-new-socket",
+      "to": "network-relocation-linked-request",
+      "edge": "network-relocation-linked-new-query",
+      "kind": "data"
+    },
+    {
+      "from": "network-fabric-host3",
+      "to": "geo-network-2",
+      "edge": "geo-network-fabric-host3--geo-network-2",
+      "kind": "walk"
+    },
+    {
+      "from": "geo-network-2",
+      "to": "network-relocation-branch-title",
+      "edge": "geo-geo-network-2--network-relocation-branch-title",
+      "kind": "walk"
+    },
+    {
+      "from": "network-relocation-branch-title",
+      "to": "network-relocation-old-host",
+      "edge": "geo-network-relocation-branch-title--network-relocation-old-host",
+      "kind": "walk"
+    },
+    {
+      "from": "geo-network-3",
+      "to": "network-packet-branch-title",
+      "edge": "geo-geo-network-3--network-packet-branch-title",
+      "kind": "walk"
+    },
+    {
+      "from": "network-packet-branch-title",
+      "to": "network-packet-socket",
+      "edge": "geo-network-packet-branch-title--network-packet-socket",
+      "kind": "walk"
+    },
+    {
+      "from": "network-packet-nic",
+      "to": "geo-peer",
+      "edge": "geo-network-packet-nic--network-receive-nic",
+      "kind": "walk"
+    },
+    {
+      "from": "geo-osi",
+      "to": "geo-osi-meaning",
+      "edge": "geo-geo-osi--geo-osi-meaning",
+      "kind": "walk"
+    },
+    {
+      "from": "geo-osi-meaning",
+      "to": "osi-l7",
+      "edge": "geo-geo-osi-meaning--osi-l7",
+      "kind": "walk"
+    },
+    {
+      "from": "osi-l7",
+      "to": "osi-l7-role",
+      "edge": "geo-osi-l7--osi-l7-role",
+      "kind": "walk"
+    },
+    {
+      "from": "geo-osi-meaning",
+      "to": "osi-l6",
+      "edge": "geo-geo-osi-meaning--osi-l6",
+      "kind": "walk"
+    },
+    {
+      "from": "osi-l6",
+      "to": "osi-l6-role",
+      "edge": "geo-osi-l6--osi-l6-role",
+      "kind": "walk"
+    },
+    {
+      "from": "geo-osi-meaning",
+      "to": "osi-l5",
+      "edge": "geo-geo-osi-meaning--osi-l5",
+      "kind": "walk"
+    },
+    {
+      "from": "osi-l5",
+      "to": "osi-l5-role",
+      "edge": "geo-osi-l5--osi-l5-role",
+      "kind": "walk"
+    },
+    {
+      "from": "geo-osi",
+      "to": "geo-osi-delivery",
+      "edge": "geo-geo-osi--geo-osi-delivery",
+      "kind": "walk"
+    },
+    {
+      "from": "geo-osi-delivery",
+      "to": "osi-l4",
+      "edge": "geo-geo-osi-delivery--osi-l4",
+      "kind": "walk"
+    },
+    {
+      "from": "osi-l4",
+      "to": "osi-l4-role",
+      "edge": "geo-osi-l4--osi-l4-role",
+      "kind": "walk"
+    },
+    {
+      "from": "geo-osi-delivery",
+      "to": "osi-l3",
+      "edge": "geo-geo-osi-delivery--osi-l3",
+      "kind": "walk"
+    },
+    {
+      "from": "osi-l3",
+      "to": "osi-l3-role",
+      "edge": "geo-osi-l3--osi-l3-role",
+      "kind": "walk"
+    },
+    {
+      "from": "geo-osi",
+      "to": "geo-osi-medium",
+      "edge": "geo-geo-osi--geo-osi-medium",
+      "kind": "walk"
+    },
+    {
+      "from": "geo-osi-medium",
+      "to": "osi-l2",
+      "edge": "geo-geo-osi-medium--osi-l2",
+      "kind": "walk"
+    },
+    {
+      "from": "osi-l2",
+      "to": "osi-l2-role",
+      "edge": "geo-osi-l2--osi-l2-role",
+      "kind": "walk"
+    },
+    {
+      "from": "geo-osi-medium",
+      "to": "osi-l1",
+      "edge": "geo-geo-osi-medium--osi-l1",
+      "kind": "walk"
+    },
+    {
+      "from": "osi-l1",
+      "to": "osi-l1-role",
+      "edge": "geo-osi-l1--osi-l1-role",
+      "kind": "walk"
+    },
+    {
+      "from": "osi-l7-role",
+      "to": "pv-http",
+      "edge": "geo-osi-l7-role--pv-http",
+      "kind": "walk"
+    },
+    {
+      "from": "pv-http",
+      "to": "pv-tls",
+      "edge": "geo-pv-http--pv-tls",
+      "kind": "walk"
+    },
+    {
+      "from": "pv-tls",
+      "to": "pv-app",
+      "edge": "geo-pv-tls--pv-app",
+      "kind": "walk"
+    },
+    {
+      "from": "network-receive-asgi",
+      "to": "pv-http",
+      "edge": "geo-network-receive-asgi--pv-http",
+      "kind": "walk"
+    },
+    {
+      "from": "network-receive-asgi",
+      "to": "network-reply-app",
+      "edge": "geo-network-receive-asgi--network-reply-app",
+      "kind": "walk"
+    },
+    {
+      "from": "network-receive-example",
+      "to": "geo-bytes-user",
+      "edge": "geo-network-receive-example--geo-bytes-user",
+      "kind": "walk"
+    },
+    {
+      "from": "network-receive-example",
+      "to": "geo-bytes-left",
+      "edge": "geo-network-receive-example--geo-bytes-left",
+      "kind": "walk"
+    },
+    {
+      "from": "network-packet-hooks-table",
+      "to": "geo-netfilter",
+      "edge": "geo-network-packet-hooks-table--geo-netfilter",
+      "kind": "walk"
+    },
+    {
+      "from": "network-packet-hooks-table",
+      "to": "geo-bpf",
+      "edge": "geo-network-packet-hooks-table--geo-bpf",
+      "kind": "walk"
+    },
+    {
+      "from": "geo-netfilter",
+      "to": "geo-nft",
+      "edge": "geo-geo-netfilter--geo-nft",
+      "kind": "walk"
+    },
+    {
+      "from": "geo-bpf",
+      "to": "geo-tc",
+      "edge": "geo-geo-bpf--geo-tc",
+      "kind": "walk"
+    },
+    {
+      "from": "network-packet-hooks",
+      "to": "network-packet-hooks-table",
+      "edge": "geo-network-packet-hooks--network-packet-hooks-table",
+      "kind": "walk"
+    },
+    {
+      "from": "network-relocation-stale-packet",
+      "to": "geo-move-a0",
+      "edge": "geo-network-relocation-stale-packet--geo-move-a0",
+      "kind": "walk"
+    },
+    {
+      "from": "geo-move-a0",
+      "to": "geo-move-a0-out",
+      "edge": "geo-geo-move-a0--geo-move-a0-out",
+      "kind": "walk"
+    },
+    {
+      "from": "network-relocation-preservation",
+      "to": "geo-move-b0",
+      "edge": "geo-network-relocation-preservation--geo-move-b0",
+      "kind": "walk"
+    },
+    {
+      "from": "geo-move-b0",
+      "to": "geo-move-b0-out",
+      "edge": "geo-geo-move-b0--geo-move-b0-out",
+      "kind": "walk"
+    },
+    {
+      "from": "network-relocation-stale-packet",
+      "to": "geo-move-a1",
+      "edge": "geo-network-relocation-stale-packet--geo-move-a1",
+      "kind": "walk"
+    },
+    {
+      "from": "geo-move-a1",
+      "to": "geo-move-a1-out",
+      "edge": "geo-geo-move-a1--geo-move-a1-out",
+      "kind": "walk"
+    },
+    {
+      "from": "network-relocation-preservation",
+      "to": "geo-move-b1",
+      "edge": "geo-network-relocation-preservation--geo-move-b1",
+      "kind": "walk"
+    },
+    {
+      "from": "geo-move-b1",
+      "to": "geo-move-b1-out",
+      "edge": "geo-geo-move-b1--geo-move-b1-out",
+      "kind": "walk"
+    },
+    {
+      "from": "network-relocation-stale-packet",
+      "to": "geo-move-a2",
+      "edge": "geo-network-relocation-stale-packet--geo-move-a2",
+      "kind": "walk"
+    },
+    {
+      "from": "geo-move-a2",
+      "to": "geo-move-a2-out",
+      "edge": "geo-geo-move-a2--geo-move-a2-out",
+      "kind": "walk"
+    },
+    {
+      "from": "network-relocation-preservation",
+      "to": "geo-move-b2",
+      "edge": "geo-network-relocation-preservation--geo-move-b2",
+      "kind": "walk"
+    },
+    {
+      "from": "geo-move-b2",
+      "to": "geo-move-b2-out",
+      "edge": "geo-geo-move-b2--geo-move-b2-out",
+      "kind": "walk"
+    },
+    {
+      "from": "network-relocation-stale-packet",
+      "to": "geo-move-a3",
+      "edge": "geo-network-relocation-stale-packet--geo-move-a3",
+      "kind": "walk"
+    },
+    {
+      "from": "geo-move-a3",
+      "to": "geo-move-a3-out",
+      "edge": "geo-geo-move-a3--geo-move-a3-out",
+      "kind": "walk"
+    },
+    {
+      "from": "network-relocation-preservation",
+      "to": "geo-move-b3",
+      "edge": "geo-network-relocation-preservation--geo-move-b3",
+      "kind": "walk"
+    },
+    {
+      "from": "geo-move-b3",
+      "to": "geo-move-b3-out",
+      "edge": "geo-geo-move-b3--geo-move-b3-out",
+      "kind": "walk"
+    },
+    {
+      "from": "network-relocation-old-host",
+      "to": "network-relocation-stale-packet",
+      "edge": "geo-network-relocation-old-host--network-relocation-stale-packet",
+      "kind": "walk"
+    },
+    {
+      "from": "network-relocation-new-host",
+      "to": "network-relocation-preservation",
+      "edge": "geo-network-relocation-new-host--network-relocation-preservation",
+      "kind": "walk"
+    },
+    {
+      "from": "geo-owner-0",
+      "to": "geo-owner-0-job",
+      "edge": "geo-geo-owner-0--geo-owner-0-job",
+      "kind": "walk"
+    },
+    {
+      "from": "network-relocation-identity-v-routing",
+      "to": "geo-cause-0",
+      "edge": "geo-network-relocation-identity-v-routing--geo-owner-0",
+      "kind": "walk"
+    },
+    {
+      "from": "geo-owner-1",
+      "to": "geo-owner-1-job",
+      "edge": "geo-geo-owner-1--geo-owner-1-job",
+      "kind": "walk"
+    },
+    {
+      "from": "network-relocation-identity-v-routing",
+      "to": "geo-cause-1",
+      "edge": "geo-network-relocation-identity-v-routing--geo-owner-1",
+      "kind": "walk"
+    },
+    {
+      "from": "geo-owner-2",
+      "to": "geo-owner-2-job",
+      "edge": "geo-geo-owner-2--geo-owner-2-job",
+      "kind": "walk"
+    },
+    {
+      "from": "network-relocation-identity-v-routing",
+      "to": "geo-cause-2",
+      "edge": "geo-network-relocation-identity-v-routing--geo-owner-2",
+      "kind": "walk"
+    },
+    {
+      "from": "geo-owner-3",
+      "to": "geo-owner-3-job",
+      "edge": "geo-geo-owner-3--geo-owner-3-job",
+      "kind": "walk"
+    },
+    {
+      "from": "network-relocation-identity-v-routing",
+      "to": "geo-cause-3",
+      "edge": "geo-network-relocation-identity-v-routing--geo-owner-3",
+      "kind": "walk"
+    },
+    {
+      "from": "network-fabric-network-vocabulary-vlan",
+      "to": "network-fabric-network-vocabulary-vxlan",
+      "edge": "network-fabric-network-vocabulary-vlan-vxlan",
+      "kind": "walk"
+    },
+    {
+      "from": "network-fabric-network-vocabulary-bgp",
+      "to": "network-fabric-network-vocabulary-vrf",
+      "edge": "network-fabric-network-vocabulary-bgp-vrf",
+      "kind": "walk"
+    },
+    {
+      "from": "network-fabric-network-vocabulary-sdn",
+      "to": "network-fabric-network-vocabulary-acl",
+      "edge": "network-fabric-network-vocabulary-sdn-acl",
+      "kind": "walk"
+    },
+    {
+      "from": "network-fabric-network-vocabulary-sdn",
+      "to": "network-fabric-network-vocabulary-qos",
+      "edge": "network-fabric-network-vocabulary-sdn-qos",
+      "kind": "walk"
+    },
+    {
+      "from": "network-fabric-network-vocabulary-dns",
+      "to": "network-fabric-network-vocabulary-discovery",
+      "edge": "network-fabric-network-vocabulary-dns-discovery",
+      "kind": "walk"
+    },
+    {
+      "from": "network-fabric-network-vocabulary-discovery",
+      "to": "network-fabric-network-vocabulary-mesh",
+      "edge": "network-fabric-network-vocabulary-discovery-mesh",
+      "kind": "walk"
+    },
+    {
+      "from": "geo-cause-0",
+      "to": "geo-owner-0",
+      "edge": "geo-geo-cause-0--geo-owner-0",
+      "kind": "walk"
+    },
+    {
+      "from": "geo-cause-1",
+      "to": "geo-owner-1",
+      "edge": "geo-geo-cause-1--geo-owner-1",
+      "kind": "walk"
+    },
+    {
+      "from": "geo-cause-2",
+      "to": "geo-owner-2",
+      "edge": "geo-geo-cause-2--geo-owner-2",
+      "kind": "walk"
+    },
+    {
+      "from": "geo-cause-3",
+      "to": "geo-owner-3",
+      "edge": "geo-geo-cause-3--geo-owner-3",
+      "kind": "walk"
+    },
+    {
+      "from": "network-relocation-new-host",
+      "to": "network-relocation-identity-v-routing",
+      "edge": "geo-network-relocation-new-host--network-relocation-identity-v-routing",
+      "kind": "walk"
+    },
+    {
+      "from": "container-runtime-app-process",
+      "to": "geo-network-3",
+      "edge": "geo-container-runtime-app-process--geo-network-3",
+      "kind": "walk"
+    },
+    {
+      "from": "hardware-placement-server-2",
+      "to": "geo-network-2",
+      "edge": "geo-hardware-placement-server-2--geo-network-2",
+      "kind": "walk"
+    },
+    {
+      "from": "network-receive-buffer",
+      "to": "network-receive-example",
+      "edge": "geo-network-receive-buffer--network-receive-example",
+      "kind": "walk"
+    },
+    {
+      "from": "network-packet-hooks",
+      "to": "network-packet-policy-overlay",
+      "edge": "geo-network-packet-hooks--network-packet-policy-overlay",
+      "kind": "walk"
+    },
+    {
+      "from": "network-fabric-lan",
+      "to": "geo-network-2",
+      "edge": "geo-network-fabric-lan--geo-network-2",
+      "kind": "walk"
+    },
+    {
+      "from": "host-process",
+      "to": "orders-cache-title",
+      "edge": "orders-context-cache",
+      "kind": "related"
+    },
+    {
+      "from": "orders-client",
+      "to": "orders-lb",
+      "edge": "orders-request-client-lb",
+      "kind": "data"
+    },
+    {
+      "from": "orders-lb",
+      "to": "rep-a",
+      "edge": "orders-request-lb-a",
+      "kind": "data"
+    },
+    {
+      "from": "orders-lb",
+      "to": "rep-b",
+      "edge": "orders-request-lb-b",
+      "kind": "data"
+    },
+    {
+      "from": "orders-api-a",
+      "to": "orders-cache-a",
+      "edge": "orders-get-a",
+      "kind": "data"
+    },
+    {
+      "from": "orders-api-b",
+      "to": "orders-cache-b",
+      "edge": "orders-get-b",
+      "kind": "data"
+    },
+    {
+      "from": "orders-api-a",
+      "to": "orders-cache-a",
+      "edge": "orders-fill-a",
+      "kind": "data"
+    },
+    {
+      "from": "orders-api-b",
+      "to": "orders-cache-b",
+      "edge": "orders-fill-b",
+      "kind": "data"
+    },
+    {
+      "from": "orders-api-a",
+      "to": "orders-db",
+      "edge": "orders-db-select-a",
+      "kind": "data"
+    },
+    {
+      "from": "orders-api-b",
+      "to": "orders-db",
+      "edge": "orders-db-select-b",
+      "kind": "data"
+    },
+    {
+      "from": "orders-db",
+      "to": "orders-api-a",
+      "edge": "orders-db-reply-a",
+      "kind": "data"
+    },
+    {
+      "from": "orders-db",
+      "to": "orders-api-b",
+      "edge": "orders-db-reply-b",
+      "kind": "data"
+    },
+    {
+      "from": "rep-a",
+      "to": "orders-lb",
+      "edge": "orders-api-json-a",
+      "kind": "data"
+    },
+    {
+      "from": "rep-b",
+      "to": "orders-lb",
+      "edge": "orders-api-json-b",
+      "kind": "data"
+    },
+    {
+      "from": "orders-lb",
+      "to": "orders-client",
+      "edge": "orders-response-lb-client",
+      "kind": "data"
+    },
+    {
+      "from": "shared-A",
+      "to": "orders-shared-cache",
+      "edge": "orders-shared-get-a",
+      "kind": "data"
+    },
+    {
+      "from": "shared-B",
+      "to": "orders-shared-cache",
+      "edge": "orders-shared-get-b",
+      "kind": "data"
+    },
+    {
+      "from": "shared-A",
+      "to": "orders-shared-cache",
+      "edge": "orders-shared-fill-a",
+      "kind": "data"
+    },
+    {
+      "from": "shared-A",
+      "to": "db-role",
+      "edge": "orders-shared-db-select",
+      "kind": "data"
+    },
+    {
+      "from": "orders-shared-cache",
+      "to": "shared-B",
+      "edge": "orders-shared-hit-b",
+      "kind": "data"
+    },
+    {
+      "from": "cpu-quota",
+      "to": "throttle-timeline",
+      "edge": "throttle-cause",
+      "kind": "cause"
+    },
+    {
+      "from": "cpu-view",
+      "to": "throttle-timeline",
+      "edge": "throttle-context-link",
+      "kind": "related"
+    },
+    {
+      "from": "orders-cache-a",
+      "to": "orders-api-a",
+      "edge": "orders-hit-a",
+      "kind": "data"
+    },
+    {
+      "from": "orders-cache-b",
+      "to": "orders-api-b",
+      "edge": "orders-hit-b",
+      "kind": "data"
+    },
+    {
+      "from": "quota-setup",
+      "to": "capacity-cpu-context",
+      "edge": "capacity-cpu-link",
+      "kind": "branch"
+    },
+    {
+      "from": "cassandra",
+      "to": "storage-orders-context",
+      "edge": "storage-orders-link",
+      "kind": "branch"
+    },
+    {
+      "from": "db-role",
+      "to": "shared-A",
+      "edge": "shared-db-response",
+      "kind": "data"
+    },
+    {
+      "from": "throttle-timeline",
+      "to": "group-active",
+      "edge": "geo-limit-outcome",
+      "kind": "cause"
+    },
+    {
+      "from": "group-empty",
+      "to": "throttle-window",
+      "edge": "geo-empty",
+      "kind": "cause"
+    },
+    {
+      "from": "group-more",
+      "to": "throttle-running",
+      "edge": "geo-grant",
+      "kind": "cause"
+    },
+    {
+      "from": "rep-a",
+      "to": "db-role",
+      "edge": "select-a",
+      "kind": "data"
+    },
+    {
+      "from": "db-role",
+      "to": "rep-a",
+      "edge": "reply-a",
+      "kind": "data"
+    },
+    {
+      "from": "proxy-pool",
+      "to": "vm-a",
+      "edge": "choose-a",
+      "kind": "data"
+    },
+    {
+      "from": "code-a",
+      "to": "json-42",
+      "edge": "serialize-a",
+      "kind": "data"
+    },
+    {
+      "from": "orders-cache-a",
+      "to": "dict-a",
+      "edge": "local-a",
+      "kind": "related"
+    },
+    {
+      "from": "rep-b",
+      "to": "db-role",
+      "edge": "select-b",
+      "kind": "data"
+    },
+    {
+      "from": "db-role",
+      "to": "rep-b",
+      "edge": "reply-b",
+      "kind": "data"
+    },
+    {
+      "from": "proxy-pool",
+      "to": "vm-b",
+      "edge": "choose-b",
+      "kind": "data"
+    },
+    {
+      "from": "code-b",
+      "to": "json-42",
+      "edge": "serialize-b",
+      "kind": "data"
+    },
+    {
+      "from": "orders-cache-b",
+      "to": "dict-b",
+      "edge": "local-b",
+      "kind": "related"
+    },
+    {
+      "from": "json-42",
+      "to": "send-42",
+      "edge": "answer-json",
+      "kind": "data"
+    },
+    {
+      "from": "network-receive-asgi",
+      "to": "boundary-http",
+      "edge": "asgi-example",
+      "kind": "related"
+    },
+    {
+      "from": "boundary-http",
+      "to": "code-a",
+      "edge": "continue-code",
+      "kind": "related"
+    },
+    {
+      "from": "network-receive-recv",
+      "to": "partial",
+      "edge": "short-read",
+      "kind": "cause"
+    },
+    {
+      "from": "cpu-view",
+      "to": "cpu-wait",
+      "edge": "thread-wait",
+      "kind": "related"
+    },
+    {
+      "from": "stop-check",
+      "to": "deny-check",
+      "edge": "stop-deny",
+      "kind": "cause"
+    },
+    {
+      "from": "tcp-state",
+      "to": "pv-stack",
+      "edge": "tcp-transport",
+      "kind": "related"
+    },
+    {
+      "from": "orders-lb",
+      "to": "lb-tls",
+      "edge": "lb-boundary",
+      "kind": "related"
+    },
+    {
+      "from": "pool-order",
+      "to": "proxy-pool",
+      "edge": "lb-round",
+      "kind": "related"
+    },
+    {
+      "from": "network-receive-loop",
+      "to": "wake-task",
+      "edge": "loop-wake",
+      "kind": "control"
+    },
+    {
+      "from": "asgi-bytes",
+      "to": "network-receive-parser",
+      "edge": "parse-example",
+      "kind": "data"
+    },
+    {
+      "from": "network-receive-parser",
+      "to": "geo-parsed",
+      "edge": "parse-result",
+      "kind": "data"
+    },
+    {
+      "from": "network-receive-asgi",
+      "to": "asgi-body",
+      "edge": "asgi-read",
+      "kind": "control"
+    },
+    {
+      "from": "miss-42",
+      "to": "code-a",
+      "edge": "miss-code",
+      "kind": "data"
+    },
+    {
+      "from": "hit-42",
+      "to": "code-b",
+      "edge": "hit-code",
+      "kind": "data"
+    },
+    {
+      "from": "host-process",
+      "to": "proc-memory",
+      "edge": "proc-state",
+      "kind": "control"
+    },
+    {
+      "from": "host-process",
+      "to": "proc-syscall",
+      "edge": "proc-kernel",
+      "kind": "control"
+    },
+    {
+      "from": "network-receive-recv",
+      "to": "recv-boundary",
+      "edge": "read-to-code",
+      "kind": "data"
+    },
+    {
+      "from": "tcp-state",
+      "to": "tcp-accept",
+      "edge": "tcp-keep",
+      "kind": "control"
+    },
+    {
+      "from": "network-receive-nic",
+      "to": "receive-dma",
+      "edge": "nic-dma",
+      "kind": "data"
+    },
+    {
+      "from": "rx-source",
+      "to": "network-receive-tcpip",
+      "edge": "rx-source-ip",
+      "kind": "data"
+    },
+    {
+      "from": "failure-site",
+      "to": "failure-spread",
+      "edge": "failure-risk",
+      "kind": "cause"
+    },
+    {
+      "from": "nic-tx",
+      "to": "network-receive-nic",
+      "edge": "nic-transfer",
+      "kind": "data"
+    },
+    {
+      "from": "tcp-state",
+      "to": "tcp-detail-state",
+      "edge": "tcp-rule",
+      "kind": "related"
+    },
+    {
+      "from": "shared-choice",
+      "to": "local-result",
+      "edge": "choose-private",
+      "kind": "related"
+    },
+    {
+      "from": "shared-choice",
+      "to": "shared-A",
+      "edge": "choose-shared",
+      "kind": "related"
+    },
+    {
+      "from": "shared-B",
+      "to": "shared-result",
+      "edge": "shared-compare",
+      "kind": "cause"
+    },
+    {
+      "from": "host-process",
+      "to": "orders-host-a",
+      "edge": "cache-context",
+      "kind": "related"
+    },
+    {
+      "from": "orders-host-a",
+      "to": "orders-host-b",
+      "edge": "cache-query",
+      "kind": "related"
+    },
+    {
+      "from": "orders-host-b",
+      "to": "seq-state",
+      "edge": "cache-signal",
+      "kind": "related"
+    },
+    {
+      "from": "host-physical",
+      "to": "hardware-placement-numa",
+      "edge": "host-hw",
+      "kind": "related"
+    },
+    {
+      "from": "cpu-quota",
+      "to": "cpu-wait",
+      "edge": "cpu-budget",
+      "kind": "related"
+    },
+    {
+      "from": "system-browser",
+      "to": "system-lb",
+      "edge": "system-flow-0-0",
+      "kind": "data"
+    },
+    {
+      "from": "system-lb",
+      "to": "system-browser",
+      "edge": "system-flow-0-1",
+      "kind": "data"
+    },
+    {
+      "from": "system-lb",
+      "to": "system-api",
+      "edge": "system-flow-1-0",
+      "kind": "data"
+    },
+    {
+      "from": "system-api",
+      "to": "system-lb",
+      "edge": "system-flow-1-1",
+      "kind": "data"
+    },
+    {
+      "from": "system-api",
+      "to": "system-db",
+      "edge": "system-flow-2-0",
+      "kind": "data"
+    },
+    {
+      "from": "system-db",
+      "to": "system-api",
+      "edge": "system-flow-2-1",
+      "kind": "data"
+    }
+  ],
+  "frames": [
+    {
+      "domain": "edge",
+      "entries": [
+        "go-edge-0-1",
+        "go-edge-1-1"
+      ],
+      "tolerance": 8
+    },
+    {
+      "domain": "network",
+      "entries": [
+        "go-network-1-1",
+        "go-network-2-1",
+        "go-network-0-1",
+        "go-network-3-1",
+        "go-network-4-1",
+        "go-network-5-1"
+      ],
+      "tolerance": 8
+    },
+    {
+      "domain": "application",
+      "entries": [
+        "go-application-2-1",
+        "go-application-0-1",
+        "go-application-1-1",
+        "go-application-3-1"
+      ],
+      "tolerance": 8
+    },
+    {
+      "domain": "storage",
+      "entries": [
+        "go-storage-0-1",
+        "go-storage-2-1"
+      ],
+      "tolerance": 8
+    },
+    {
+      "domain": "hardware",
+      "entries": [
+        "go-hardware-5-1",
+        "go-hardware-2-1"
+      ],
+      "tolerance": 8
+    },
+    {
+      "domain": "infrastructure",
+      "entries": [
+        "go-infrastructure-1-1",
+        "go-infrastructure-0-1",
+        "go-infrastructure-2-1"
+      ],
+      "tolerance": 8
+    },
+    {
+      "domain": "orchestration",
+      "entries": [
+        "go-orchestration-1-1",
+        "go-orchestration-0-1",
+        "go-orchestration-2-1"
+      ],
+      "tolerance": 8
+    },
+    {
+      "domain": "capacity",
+      "entries": [
+        "go-capacity-0-1",
+        "go-capacity-1-1"
+      ],
+      "tolerance": 8
+    }
+  ],
+  "compact": {
+    "version": 1,
+    "slots": {
+      "client.0/1": [
+        1,
+        0
+      ],
+      "edge.0/1": [
+        1,
+        0
+      ],
+      "application.0/1": [
+        1,
+        0
+      ],
+      "storage.0/1": [
+        1,
+        0
+      ],
+      "edge.1/1": [
+        1,
+        0
+      ],
+      "application.1/1": [
+        1,
+        0
+      ],
+      "application.2/1": [
+        1,
+        0
+      ],
+      "application.2/2": [
+        1,
+        1
+      ],
+      "application.3/1": [
+        1,
+        0
+      ],
+      "application.3/2": [
+        1,
+        1
+      ],
+      "application.3/5": [
+        1,
+        2
+      ],
+      "capacity.0/1": [
+        3,
+        0
+      ],
+      "capacity.0/2": [
+        3,
+        1
+      ],
+      "capacity.1/1": [
+        3,
+        0
+      ],
+      "capacity.1/2": [
+        3,
+        1
+      ],
+      "capacity.1/3": [
+        3,
+        2
+      ],
+      "execution.4/1": [
+        1,
+        0
+      ],
+      "execution.4/2": [
+        1,
+        1
+      ],
+      "execution.4/3": [
+        1,
+        2
+      ],
+      "execution.4/5": [
+        1,
+        3
+      ],
+      "execution.4/6": [
+        1,
+        4
+      ],
+      "hardware.2/1": [
+        1,
+        2
+      ],
+      "hardware.5/1": [
+        1,
+        0
+      ],
+      "hardware.5/2": [
+        1,
+        1
+      ],
+      "hardware.5/3": [
+        1,
+        2
+      ],
+      "hardware.5/4": [
+        1,
+        3
+      ],
+      "isolation.2/1": [
+        3,
+        0
+      ],
+      "isolation.2/2": [
+        3,
+        1
+      ],
+      "isolation.2/3": [
+        3,
+        2
+      ],
+      "isolation.2/4": [
+        3,
+        3
+      ],
+      "network.0/1": [
+        0,
+        0
+      ],
+      "network.1/1": [
+        0,
+        0
+      ],
+      "network.1/2": [
+        0,
+        1
+      ],
+      "network.1/3": [
+        0,
+        2
+      ],
+      "network.1/4": [
+        0,
+        3
+      ],
+      "network.2/1": [
+        0,
+        0
+      ],
+      "network.2/2": [
+        0,
+        1
+      ],
+      "network.2/3": [
+        0,
+        2
+      ],
+      "network.3/1": [
+        0,
+        0
+      ],
+      "network.3/2": [
+        0,
+        1
+      ],
+      "network.3/3": [
+        0,
+        2
+      ],
+      "network.4/1": [
+        0,
+        0
+      ],
+      "network.4/2": [
+        0,
+        1
+      ],
+      "network.4/3": [
+        0,
+        2
+      ],
+      "network.4/4": [
+        0,
+        3
+      ],
+      "network.5/1": [
+        0,
+        0
+      ],
+      "orchestration.0/1": [
+        2,
+        0
+      ],
+      "orchestration.0/2": [
+        2,
+        1
+      ],
+      "orchestration.1/1": [
+        2,
+        0
+      ],
+      "orchestration.1/2": [
+        2,
+        1
+      ],
+      "orchestration.1/3": [
+        2,
+        2
+      ],
+      "orchestration.2/1": [
+        2,
+        0
+      ],
+      "build.2/1": [
+        2,
+        1
+      ],
+      "identity.0/1": [
+        0,
+        1
+      ],
+      "infrastructure.0/1": [
+        2,
+        2
+      ],
+      "infrastructure.1/1": [
+        2,
+        3
+      ],
+      "infrastructure.1/2": [
+        2,
+        4
+      ],
+      "infrastructure.2/1": [
+        2,
+        2
+      ],
+      "runtime.4/1": [
+        0,
+        4
+      ],
+      "storage.0/2": [
+        1,
+        1
+      ],
+      "storage.2/1": [
+        1,
+        3
+      ]
+    },
+    "addresses": {
+      "product": "capacity.0/1",
+      "quota-setup": "capacity.0/1",
+      "admission": "capacity.1/1",
+      "admission-denied": "capacity.1/1",
+      "allocation-entity": "capacity.0/1",
+      "reservation-entity": "capacity.0/1",
+      "instance": "capacity.1/3",
+      "usage-entity": "capacity.1/3",
+      "admin": "orchestration.0/1",
+      "admin-job": "build.2/1",
+      "runner": "build.2/1",
+      "acl": "identity.0/1",
+      "admin-api": "orchestration.0/1",
+      "service": "orchestration.0/1",
+      "queue": "orchestration.0/1",
+      "workload-class": "orchestration.0/1",
+      "name-service": "orchestration.0/1",
+      "name-queue": "orchestration.0/1",
+      "name-class": "orchestration.0/1",
+      "name-dot-1": "orchestration.0/1",
+      "name-dot-2": "orchestration.0/1",
+      "manifest": "orchestration.0/1",
+      "class-priority": "orchestration.0/1",
+      "class-sharing": "orchestration.0/1",
+      "workload-axes": "orchestration.0/1",
+      "stop-story": "capacity.1/3",
+      "stop-before": "capacity.1/3",
+      "stop-after": "capacity.1/3",
+      "nova-source": "capacity.1/3",
+      "lifecycle": "capacity.1/3",
+      "api": "orchestration.1/2",
+      "sch-admit": "capacity.1/1",
+      "controller": "orchestration.1/2",
+      "scheduler": "orchestration.1/1",
+      "sch-reserve": "capacity.1/1",
+      "agent": "orchestration.2/1",
+      "observed": "orchestration.1/2",
+      "desired": "orchestration.1/2",
+      "filter": "orchestration.1/1",
+      "score": "orchestration.1/1",
+      "master": "orchestration.1/2",
+      "cassandra": "storage.0/1",
+      "placement-compare": "orchestration.1/1",
+      "reconcile-ops": "orchestration.1/2",
+      "fragmentation": "infrastructure.1/2",
+      "fragment-fit": "infrastructure.1/2",
+      "frag-heading-0": "infrastructure.1/2",
+      "frag-heading-1": "infrastructure.1/2",
+      "frag-reject": "infrastructure.1/2",
+      "frag-success": "infrastructure.1/2",
+      "frag-move": "infrastructure.1/2",
+      "dc": "infrastructure.2/1",
+      "dc-heading": "infrastructure.2/1",
+      "rack-a": "infrastructure.2/1",
+      "rack-a-heading": "infrastructure.2/1",
+      "rack-b": "infrastructure.2/1",
+      "rack-b-heading": "infrastructure.2/1",
+      "rack-c": "infrastructure.2/1",
+      "rack-c-heading": "infrastructure.2/1",
+      "rack-a-host": "infrastructure.2/1",
+      "rack-b-host": "infrastructure.2/1",
+      "selected-host": "infrastructure.2/1",
+      "dc-a3": "infrastructure.2/1",
+      "dc-b1": "infrastructure.2/1",
+      "dc-c1": "infrastructure.2/1",
+      "dc-a1": "infrastructure.2/1",
+      "rack-risk": "infrastructure.2/1",
+      "link-host": "infrastructure.2/1",
+      "route": "network.1/1",
+      "route-before": "network.1/1",
+      "route-update": "network.1/1",
+      "route-after": "network.1/1",
+      "host-command": "orchestration.2/1",
+      "host-stack": "isolation.2/1",
+      "host-stack-heading": "isolation.2/1",
+      "host-agent": "orchestration.2/1",
+      "host-runtime": "isolation.2/1",
+      "host-container": "application.2/1",
+      "host-container-heading": "application.2/1",
+      "host-process": "application.2/1",
+      "host-kernel": "isolation.2/1",
+      "link-host-linux": "application.2/1",
+      "host-hardware": "isolation.2/1",
+      "network-policy": "network.2/3",
+      "net-policy": "network.2/3",
+      "policy-distribution": "network.2/3",
+      "host-datapath": "network.2/1",
+      "stack-compare": "isolation.2/3",
+      "vm-container": "isolation.2/3",
+      "classes": "execution.4/6",
+      "cpu-class": "execution.4/6",
+      "class-share": "execution.4/6",
+      "cpu-view": "execution.4/1",
+      "cpu-weight": "execution.4/1",
+      "cpu-quota": "execution.4/1",
+      "cpu-affinity": "execution.4/1",
+      "cpu-thread": "execution.4/1",
+      "pid-view": "execution.4/3",
+      "pid-view-heading": "execution.4/3",
+      "root-init": "execution.4/3",
+      "namespace-a": "execution.4/3",
+      "namespace-a-heading": "execution.4/3",
+      "namespace-b": "execution.4/3",
+      "namespace-b-heading": "execution.4/3",
+      "python-A": "execution.4/3",
+      "python-B": "execution.4/3",
+      "root-a": "execution.4/3",
+      "root-b": "execution.4/3",
+      "memory-stop": "execution.4/2",
+      "memory-max": "execution.4/2",
+      "memory-charge": "execution.4/2",
+      "memory-reclaim": "execution.4/2",
+      "memory-oom": "execution.4/2",
+      "cleanup-exit": "execution.4/3",
+      "cleanup-stop": "execution.4/3",
+      "cleanup-runtime": "execution.4/3",
+      "cleanup-account": "execution.4/3",
+      "cloud-service-branch-title": "orchestration.0/2",
+      "cloud-service-branch-context": "orchestration.0/2",
+      "cloud-service-org": "orchestration.0/2",
+      "cloud-service-org-context": "orchestration.0/2",
+      "cloud-service-product": "orchestration.0/2",
+      "cloud-service-queue": "orchestration.0/2",
+      "cloud-service-service": "orchestration.0/2",
+      "cloud-service-replica": "orchestration.0/2",
+      "cloud-service-membership": "orchestration.0/2",
+      "cloud-service-host": "orchestration.0/2",
+      "cloud-service-ci": "build.2/1",
+      "cloud-service-ci-context": "build.2/1",
+      "cloud-service-ci-job": "build.2/1",
+      "cloud-service-runner": "build.2/1",
+      "cloud-service-perms": "identity.0/1",
+      "cloud-service-master": "build.2/1",
+      "cloud-service-minion": "build.2/1",
+      "cloud-service-manifest-heading": "orchestration.0/2",
+      "cloud-service-manifest-heading-context": "orchestration.0/2",
+      "cloud-service-manifest-example": "orchestration.0/2",
+      "cloud-service-kube-comparison": "orchestration.0/2",
+      "queue-placement-branch-title": "capacity.1/2",
+      "queue-placement-branch-context": "capacity.1/2",
+      "queue-placement-logical": "capacity.1/2",
+      "queue-placement-logical-context": "capacity.1/2",
+      "queue-placement-queue-test": "capacity.1/2",
+      "queue-placement-queue-test-heading": "capacity.1/2",
+      "queue-placement-queue-prod": "capacity.1/2",
+      "queue-placement-queue-prod-heading": "capacity.1/2",
+      "queue-placement-service-a": "capacity.1/2",
+      "queue-placement-service-b": "capacity.1/2",
+      "queue-placement-service-p": "capacity.1/2",
+      "queue-placement-physical": "orchestration.1/3",
+      "queue-placement-physical-context": "orchestration.1/3",
+      "queue-placement-minion-a": "orchestration.1/3",
+      "queue-placement-minion-a-heading": "orchestration.1/3",
+      "queue-placement-minion-b": "orchestration.1/3",
+      "queue-placement-minion-b-heading": "orchestration.1/3",
+      "queue-placement-instance-a": "orchestration.1/3",
+      "queue-placement-instance-p": "orchestration.1/3",
+      "queue-placement-instance-b": "orchestration.1/3",
+      "queue-placement-instance-b2": "orchestration.1/3",
+      "queue-placement-team-budget": "capacity.1/2",
+      "queue-placement-queue-budget": "capacity.1/2",
+      "queue-placement-queue-acl": "capacity.1/2",
+      "nova-operations-branch-title": "capacity.0/2",
+      "nova-operations-branch-context": "capacity.0/2",
+      "nova-operations-quota": "capacity.0/1",
+      "nova-operations-quota-meter": "capacity.0/1",
+      "nova-operations-run-before": "capacity.1/3",
+      "nova-operations-run-after": "capacity.1/3",
+      "nova-operations-lifecycle": "capacity.1/3",
+      "nova-operations-fields": "capacity.0/2",
+      "nova-operations-fields-context": "capacity.0/2",
+      "nova-operations-service-measures": "capacity.0/2",
+      "nova-operations-reservation-label": "capacity.0/2",
+      "nova-operations-other-actions": "capacity.0/2",
+      "cluster-control-branch-title": "orchestration.1/1",
+      "cluster-control-branch-context": "orchestration.1/1",
+      "cluster-control-reconciliation": "orchestration.1/2",
+      "cluster-control-reconciliation-context": "orchestration.1/2",
+      "cluster-control-desired": "orchestration.1/2",
+      "cluster-control-controller": "orchestration.1/2",
+      "cluster-control-scheduler": "orchestration.1/1",
+      "cluster-control-agent": "orchestration.2/1",
+      "cluster-control-observed": "orchestration.1/2",
+      "cluster-control-demo-reconcile": "orchestration.1/2",
+      "cluster-control-stale-info": "orchestration.1/2",
+      "cluster-control-filtering": "orchestration.1/1",
+      "cluster-control-filtering-context": "orchestration.1/1",
+      "cluster-control-candidates": "orchestration.1/1",
+      "cluster-control-rank-answer": "orchestration.1/1",
+      "cluster-control-state-v-coordination": "orchestration.1/2",
+      "cluster-control-agent-report": "orchestration.2/1",
+      "hardware-placement-branch-title": "infrastructure.1/1",
+      "hardware-placement-branch-context": "infrastructure.1/1",
+      "hardware-placement-racks": "infrastructure.1/1",
+      "hardware-placement-racks-context": "infrastructure.1/1",
+      "hardware-placement-rack-0": "infrastructure.1/1",
+      "hardware-placement-rack-0-heading": "infrastructure.1/1",
+      "hardware-placement-server-0": "infrastructure.1/1",
+      "hardware-placement-rack-1": "infrastructure.1/1",
+      "hardware-placement-rack-1-heading": "infrastructure.1/1",
+      "hardware-placement-server-1": "infrastructure.1/1",
+      "hardware-placement-rack-2": "infrastructure.1/1",
+      "hardware-placement-rack-2-heading": "infrastructure.1/1",
+      "hardware-placement-server-2": "infrastructure.1/1",
+      "hardware-placement-rack-impact": "infrastructure.1/1",
+      "hardware-placement-demo-rack": "infrastructure.1/1",
+      "hardware-placement-fragmentation": "infrastructure.1/2",
+      "hardware-placement-fragmentation-context": "infrastructure.1/2",
+      "hardware-placement-frag-bars": "infrastructure.1/2",
+      "hardware-placement-frag-options": "infrastructure.1/2",
+      "hardware-placement-numa": "hardware.2/1",
+      "hardware-placement-numa-context": "hardware.2/1",
+      "hardware-placement-numa-a": "hardware.2/1",
+      "hardware-placement-numa-a-heading": "hardware.2/1",
+      "hardware-placement-numa-b": "hardware.2/1",
+      "hardware-placement-numa-b-heading": "hardware.2/1",
+      "hardware-placement-cpu0": "hardware.2/1",
+      "hardware-placement-ram0": "hardware.2/1",
+      "hardware-placement-cpu1": "hardware.2/1",
+      "hardware-placement-ram1": "hardware.2/1",
+      "hardware-placement-demo-numa": "hardware.2/1",
+      "hardware-placement-numa-policy": "hardware.2/1",
+      "network-fabric-branch-title": "network.1/2",
+      "network-fabric-branch-context": "network.1/2",
+      "network-fabric-fabric": "network.1/2",
+      "network-fabric-fabric-context": "network.1/2",
+      "network-fabric-spine1": "network.1/2",
+      "network-fabric-spine2": "network.1/2",
+      "network-fabric-leaf1": "network.1/2",
+      "network-fabric-leaf2": "network.1/2",
+      "network-fabric-leaf3": "network.1/2",
+      "network-fabric-host1": "network.1/2",
+      "network-fabric-host2": "network.1/2",
+      "network-fabric-host3": "network.1/2",
+      "network-fabric-network-vocabulary": "network.0/1",
+      "network-fabric-lanwan": "network.1/2",
+      "network-fabric-lanwan-context": "network.1/2",
+      "network-fabric-netns": "network.1/2",
+      "network-fabric-netns-heading": "network.1/2",
+      "network-fabric-app": "network.1/2",
+      "network-fabric-routing": "network.1/2",
+      "network-fabric-lan": "network.1/2",
+      "network-fabric-wan": "network.1/2",
+      "network-fabric-underlay-overlay": "network.1/2",
+      "network-fabric-domain-caveat": "network.1/2",
+      "network-relocation-branch-title": "network.1/1",
+      "network-relocation-branch-context": "network.1/1",
+      "network-relocation-bgp": "network.1/1",
+      "network-relocation-bgp-context": "network.1/1",
+      "network-relocation-old-host": "network.1/1",
+      "network-relocation-bird": "network.1/1",
+      "network-relocation-reflector": "network.1/1",
+      "network-relocation-fib": "network.1/1",
+      "network-relocation-new-host": "network.1/1",
+      "network-relocation-demo-move": "network.1/1",
+      "network-relocation-convergence": "network.1/1",
+      "network-relocation-stale-packet": "network.1/3",
+      "network-relocation-preservation": "network.1/3",
+      "network-relocation-state-owners": "network.1/4",
+      "network-relocation-state-owners-context": "network.1/4",
+      "network-relocation-identity-v-routing": "network.1/4",
+      "container-runtime-branch-title": "isolation.2/1",
+      "container-runtime-branch-context": "isolation.2/1",
+      "container-runtime-physical-host": "isolation.2/3",
+      "container-runtime-physical-host-heading": "isolation.2/3",
+      "container-runtime-user-space": "isolation.2/3",
+      "container-runtime-user-space-heading": "isolation.2/3",
+      "container-runtime-agent": "isolation.2/3",
+      "container-runtime-runtime": "isolation.2/3",
+      "container-runtime-container": "isolation.2/3",
+      "container-runtime-container-heading": "isolation.2/3",
+      "container-runtime-app-process": "isolation.2/3",
+      "container-runtime-container-views": "isolation.2/3",
+      "container-runtime-kernel": "isolation.2/3",
+      "container-runtime-hardware": "isolation.2/3",
+      "container-runtime-roles": "isolation.2/3",
+      "container-runtime-cri-contract": "isolation.2/3",
+      "container-runtime-vm-stack": "isolation.2/3",
+      "container-runtime-registry": "isolation.2/4",
+      "container-runtime-registry-context": "isolation.2/4",
+      "container-runtime-image-example": "isolation.2/4",
+      "container-runtime-settings": "isolation.2/4",
+      "container-runtime-identities": "isolation.2/4",
+      "network-packet-branch-title": "network.2/1",
+      "network-packet-branch-context": "network.2/1",
+      "network-packet-physical": "network.2/1",
+      "network-packet-physical-heading": "network.2/1",
+      "network-packet-netns": "network.2/1",
+      "network-packet-netns-heading": "network.2/1",
+      "network-packet-socket": "network.2/1",
+      "network-packet-tcp": "network.2/1",
+      "network-packet-eth0": "network.2/1",
+      "network-packet-hostns": "network.2/1",
+      "network-packet-hostns-heading": "network.2/1",
+      "network-packet-veth": "network.2/1",
+      "network-packet-policy": "network.2/1",
+      "network-packet-nic": "network.2/1",
+      "network-packet-network": "network.2/1",
+      "network-packet-bridge-routing": "network.2/3",
+      "network-packet-kernel-not-hardware": "network.2/3",
+      "network-packet-demo-packet": "network.2/1",
+      "network-packet-rule": "network.4/3",
+      "network-packet-rule-context": "network.4/3",
+      "network-packet-declaration": "network.4/3",
+      "network-packet-inherit": "network.4/3",
+      "network-packet-compile": "network.4/3",
+      "network-packet-hooks": "network.4/3",
+      "network-packet-hooks-table": "network.4/3",
+      "network-packet-policy-overlay": "network.4/3",
+      "network-receive-branch-title": "network.4/1",
+      "network-receive-branch-context": "network.4/1",
+      "network-receive-data-heading": "network.4/1",
+      "network-receive-nic": "network.5/1",
+      "network-receive-tcpip": "network.4/1",
+      "network-receive-buffer": "network.4/1",
+      "network-receive-recv": "network.4/1",
+      "network-receive-parser": "application.3/2",
+      "network-receive-asgi": "application.3/2",
+      "network-receive-control-heading": "network.4/1",
+      "network-receive-epoll": "network.4/1",
+      "network-receive-loop": "runtime.4/1",
+      "network-receive-example": "network.4/1",
+      "network-receive-boundaries": "network.4/1",
+      "network-receive-reply-heading": "network.4/1",
+      "network-reply-app": "application.3/2",
+      "network-reply-asgi": "application.3/2",
+      "network-reply-uvicorn": "application.3/2",
+      "network-reply-send": "network.4/1",
+      "network-reply-tx": "network.4/1",
+      "network-reply-nic": "network.5/1",
+      "network-receive-reply-context": "network.4/1",
+      "osi-branch-title": "network.3/1",
+      "osi-branch-context": "network.3/1",
+      "osi-l7": "network.3/1",
+      "osi-l7-role": "network.3/1",
+      "osi-l6": "network.3/1",
+      "osi-l6-role": "network.3/1",
+      "osi-l5": "network.3/1",
+      "osi-l5-role": "network.3/1",
+      "osi-l4": "network.3/1",
+      "osi-l4-role": "network.3/1",
+      "osi-l3": "network.3/1",
+      "osi-l3-role": "network.3/1",
+      "osi-l2": "network.3/1",
+      "osi-l2-role": "network.3/1",
+      "osi-l1": "network.3/1",
+      "osi-l1-role": "network.3/1",
+      "osi-caveat": "network.3/1",
+      "pv-http": "network.3/2",
+      "protocol-compare-branch-title": "network.3/2",
+      "pv-http-sub": "network.3/2",
+      "pv-http-to-http": "network.3/2",
+      "pv-http-to-stack": "network.3/2",
+      "pv-http-to-tls": "network.3/2",
+      "pv-http-to-app": "network.3/2",
+      "protocol-compare-branch-read": "network.3/2",
+      "protocol-compare-branch-osi": "network.3/2",
+      "protocol-compare-branch-back": "network.3/2",
+      "protocol-http-heading": "network.3/2",
+      "protocol-http-context": "network.3/2",
+      "protocol-compare-branch-context": "network.3/2",
+      "pv-loss-key": "network.3/2",
+      "pv-wait-key": "network.3/2",
+      "protocol-http-1": "network.3/2",
+      "protocol-http-1-name": "network.3/2",
+      "protocol-http-1-transport": "network.3/2",
+      "protocol-http-1-policy": "network.3/2",
+      "protocol-http-1-a1": "network.3/2",
+      "protocol-http-1-lost": "network.3/2",
+      "protocol-http-1-a3": "network.3/2",
+      "protocol-http-1-b": "network.3/2",
+      "protocol-http-1-result": "network.3/2",
+      "protocol-http-2": "network.3/2",
+      "protocol-http-2-name": "network.3/2",
+      "protocol-http-2-transport": "network.3/2",
+      "protocol-http-2-a1": "network.3/2",
+      "protocol-http-2-lost": "network.3/2",
+      "protocol-http-2-b1": "network.3/2",
+      "protocol-http-2-b2": "network.3/2",
+      "protocol-http-2-result": "network.3/2",
+      "protocol-http-2-order": "network.3/2",
+      "protocol-http-3": "network.3/2",
+      "protocol-http-3-name": "network.3/2",
+      "protocol-http-3-transport": "network.3/2",
+      "protocol-http-3-a1": "network.3/2",
+      "protocol-http-3-lost": "network.3/2",
+      "protocol-http-3-a3": "network.3/2",
+      "protocol-http-3-stop": "network.3/2",
+      "protocol-http-3-b1": "network.3/2",
+      "protocol-http-3-b2": "network.3/2",
+      "protocol-http-3-done": "network.3/2",
+      "protocol-http-3-lane": "network.3/2",
+      "protocol-compare-sources": "network.3/2",
+      "pv-stack": "network.4/2",
+      "protocol-transport-heading": "network.4/2",
+      "pv-stack-sub": "network.4/2",
+      "pv-stack-to-http": "network.4/2",
+      "pv-stack-to-stack": "network.4/2",
+      "pv-stack-to-tls": "network.4/2",
+      "pv-stack-to-app": "network.4/2",
+      "pv-stack-read": "network.4/2",
+      "pv-stack-osi": "network.4/2",
+      "pv-stack-back": "network.4/2",
+      "protocol-transport-tcp": "network.4/2",
+      "protocol-transport-tcp-name": "network.4/2",
+      "protocol-transport-tcp-top": "network.4/2",
+      "protocol-transport-tcp-kernel": "network.4/2",
+      "protocol-transport-tcp-user": "network.4/2",
+      "protocol-transport-tcp-os": "network.4/2",
+      "protocol-transport-tcp-ip": "network.4/2",
+      "protocol-transport-tcp-mid": "network.4/2",
+      "protocol-transport-tcp-sample": "network.4/2",
+      "protocol-transport-tcp-foot": "network.4/2",
+      "protocol-transport-udp": "network.4/2",
+      "protocol-transport-udp-name": "network.4/2",
+      "protocol-transport-udp-top": "network.4/2",
+      "protocol-transport-udp-kernel": "network.4/2",
+      "protocol-transport-udp-user": "network.4/2",
+      "protocol-transport-udp-os": "network.4/2",
+      "protocol-transport-udp-ip": "network.4/2",
+      "protocol-transport-udp-mid": "network.4/2",
+      "protocol-transport-udp-sample": "network.4/2",
+      "protocol-transport-udp-foot": "network.4/2",
+      "protocol-transport-quic": "network.4/2",
+      "protocol-transport-quic-name": "network.4/2",
+      "protocol-transport-quic-top": "network.4/2",
+      "protocol-transport-quic-kernel": "network.4/2",
+      "protocol-transport-quic-user": "network.4/2",
+      "protocol-transport-quic-os": "network.4/2",
+      "protocol-transport-quic-ip": "network.4/2",
+      "protocol-transport-quic-recovery": "network.4/2",
+      "protocol-transport-quic-udp": "network.4/2",
+      "protocol-transport-quic-foot": "network.4/2",
+      "pv-stack-key": "network.4/2",
+      "pv-tls": "network.3/3",
+      "protocol-tls-heading": "network.3/3",
+      "pv-tls-sub": "network.3/3",
+      "pv-tls-to-http": "network.3/3",
+      "pv-tls-to-stack": "network.3/3",
+      "pv-tls-to-tls": "network.3/3",
+      "pv-tls-to-app": "network.3/3",
+      "pv-tls-read": "network.3/3",
+      "pv-tls-osi": "network.3/3",
+      "pv-tls-back": "network.3/3",
+      "protocol-tls-server": "network.3/3",
+      "protocol-tls-server-title": "network.3/3",
+      "protocol-tls-server-client": "network.3/3",
+      "protocol-tls-server-client-titlebar": "network.3/3",
+      "protocol-tls-server-client-control-1": "network.3/3",
+      "protocol-tls-server-client-control-2": "network.3/3",
+      "protocol-tls-server-client-control-3": "network.3/3",
+      "protocol-tls-server-client-app": "network.3/3",
+      "protocol-tls-server-server": "network.3/3",
+      "protocol-tls-server-route1": "network.3/3",
+      "protocol-tls-server-origin1": "network.3/3",
+      "protocol-tls-server-end": "network.3/3",
+      "protocol-tls-proxy": "network.3/3",
+      "protocol-tls-proxy-title": "network.3/3",
+      "protocol-tls-proxy-client": "network.3/3",
+      "protocol-tls-proxy-client-titlebar": "network.3/3",
+      "protocol-tls-proxy-client-control-1": "network.3/3",
+      "protocol-tls-proxy-client-control-2": "network.3/3",
+      "protocol-tls-proxy-client-control-3": "network.3/3",
+      "protocol-tls-proxy-client-app": "network.3/3",
+      "protocol-tls-proxy-server": "network.3/3",
+      "protocol-tls-proxy-edge": "network.3/3",
+      "protocol-tls-proxy-route2": "network.3/3",
+      "protocol-tls-proxy-origin2": "network.3/3",
+      "protocol-tls-proxy-route1": "network.3/3",
+      "protocol-tls-proxy-origin1": "network.3/3",
+      "protocol-tls-proxy-end": "network.3/3",
+      "pv-tls-key": "network.3/3",
+      "pv-app": "application.3/5",
+      "protocol-interface-heading": "application.3/5",
+      "pv-app-sub": "application.3/5",
+      "pv-app-to-http": "application.3/5",
+      "pv-app-to-stack": "application.3/5",
+      "pv-app-to-tls": "application.3/5",
+      "pv-app-to-app": "application.3/5",
+      "pv-app-read": "application.3/5",
+      "pv-app-osi": "application.3/5",
+      "pv-app-back": "application.3/5",
+      "pv-asgi": "application.3/5",
+      "protocol-interface-context": "application.3/5",
+      "protocol-interface-asgi-uvicorn": "application.3/5",
+      "protocol-interface-asgi-hypercorn": "application.3/5",
+      "pv-or": "application.3/5",
+      "pv-chooser": "application.3/5",
+      "pv-app-boundary": "application.3/5",
+      "pv-app-role": "application.3/5",
+      "pv-app-name": "application.3/5",
+      "pv-app-port0": "application.3/5",
+      "pv-app-label0": "application.3/5",
+      "pv-app-port1": "application.3/5",
+      "pv-app-label1": "application.3/5",
+      "pv-app-port2": "application.3/5",
+      "pv-app-label2": "application.3/5",
+      "pv-wsgi": "application.3/5",
+      "pv-wsgi-title": "application.3/5",
+      "protocol-interface-wsgi": "application.3/5",
+      "pv-wsgi-app": "application.3/5",
+      "pv-wsgi-port0": "application.3/5",
+      "pv-wsgi-label0": "application.3/5",
+      "pv-wsgi-port1": "application.3/5",
+      "pv-wsgi-label1": "application.3/5",
+      "pv-app-key": "application.3/5",
+      "cloud-configuration-branch-title": "isolation.2/2",
+      "cloud-configuration-branch-context": "isolation.2/2",
+      "cloud-configuration-inheritance": "isolation.2/2",
+      "cloud-configuration-inheritance-context": "isolation.2/2",
+      "cloud-configuration-product": "isolation.2/2",
+      "cloud-configuration-queue": "isolation.2/2",
+      "cloud-configuration-manifest": "isolation.2/2",
+      "cloud-configuration-run": "isolation.2/2",
+      "cloud-configuration-network-tuning": "network.2/3",
+      "cloud-configuration-network-tuning-context": "network.2/3",
+      "cloud-configuration-sysctl-vars": "network.2/3",
+      "cloud-configuration-runtime-settings": "network.2/3",
+      "cloud-configuration-artifacts": "isolation.2/2",
+      "cloud-configuration-artifacts-context": "isolation.2/2",
+      "cloud-configuration-observability": "isolation.2/2",
+      "linux-controls-branch-title": "execution.4/1",
+      "linux-controls-branch-context": "execution.4/1",
+      "linux-controls-limits": "execution.4/6",
+      "linux-controls-limits-context": "execution.4/6",
+      "linux-controls-share-example": "execution.4/6",
+      "linux-controls-demo-sharing": "execution.4/6",
+      "linux-controls-controls": "execution.4/6",
+      "linux-controls-processes": "execution.4/3",
+      "linux-controls-processes-context": "execution.4/3",
+      "linux-controls-rootpid": "execution.4/3",
+      "linux-controls-rootpid-heading": "execution.4/3",
+      "linux-controls-pidnsA": "execution.4/3",
+      "linux-controls-pidnsA-heading": "execution.4/3",
+      "linux-controls-pyA": "execution.4/3",
+      "linux-controls-pidnsB": "execution.4/3",
+      "linux-controls-pidnsB-heading": "execution.4/3",
+      "linux-controls-pyB": "execution.4/3",
+      "linux-controls-pid-signals": "execution.4/3",
+      "linux-controls-cpu-schedulers": "execution.4/1",
+      "linux-controls-memory": "execution.4/2",
+      "linux-controls-memory-chain": "execution.4/2",
+      "linux-controls-cleanup": "execution.4/3",
+      "machine-execution-branch-title": "hardware.5/1",
+      "machine-execution-branch-context": "hardware.5/1",
+      "machine-execution-cpu-topology": "hardware.5/1",
+      "machine-execution-cpu-topology-context": "hardware.5/1",
+      "machine-execution-socket0": "hardware.5/1",
+      "machine-execution-socket0-heading": "hardware.5/1",
+      "machine-execution-core0": "hardware.5/1",
+      "machine-execution-threads0": "hardware.5/1",
+      "machine-execution-socket1": "hardware.5/1",
+      "machine-execution-socket1-heading": "hardware.5/1",
+      "machine-execution-core1": "hardware.5/1",
+      "machine-execution-threads1": "hardware.5/1",
+      "machine-execution-smt-equation": "hardware.5/1",
+      "machine-execution-demo-topology": "hardware.5/1",
+      "machine-execution-cpu-memory": "hardware.5/2",
+      "machine-execution-dma": "hardware.5/2",
+      "machine-execution-dma-context": "hardware.5/2",
+      "machine-execution-cpu": "hardware.5/1",
+      "machine-execution-cpu-heading": "hardware.5/1",
+      "machine-execution-ssd": "hardware.5/2",
+      "machine-execution-ssd-heading": "hardware.5/2",
+      "machine-execution-driver": "hardware.5/1",
+      "machine-execution-cpu-work": "hardware.5/1",
+      "machine-execution-device": "hardware.5/2",
+      "machine-execution-flash": "hardware.5/2",
+      "machine-execution-io-buffer": "hardware.5/2",
+      "machine-execution-os-hardware": "hardware.5/2",
+      "cpu-logic-branch-title": "hardware.5/3",
+      "cpu-logic-branch-context": "hardware.5/3",
+      "cpu-logic-mosfet": "hardware.5/3",
+      "cpu-logic-mosfet-context": "hardware.5/3",
+      "cpu-logic-gate": "hardware.5/3",
+      "cpu-logic-channel": "hardware.5/3",
+      "cpu-logic-cmos": "hardware.5/3",
+      "cpu-logic-demo-mosfet": "hardware.5/3",
+      "cpu-logic-half-adder": "hardware.5/3",
+      "cpu-logic-demo-adder": "hardware.5/3",
+      "cpu-logic-logic": "hardware.5/3",
+      "cpu-logic-logic-context": "hardware.5/3",
+      "cpu-logic-input": "hardware.5/3",
+      "cpu-logic-logic-block": "hardware.5/3",
+      "cpu-logic-output": "hardware.5/3",
+      "cpu-logic-state": "hardware.5/3",
+      "cpu-logic-next-state": "hardware.5/3",
+      "cpu-logic-register": "hardware.5/3",
+      "cpu-logic-demo-counter": "hardware.5/3",
+      "cpu-logic-ram-cell": "hardware.5/3",
+      "cpu-logic-ram-cell-context": "hardware.5/3",
+      "cpu-logic-dram": "hardware.5/3",
+      "cpu-logic-dram-heading": "hardware.5/3",
+      "cpu-logic-wordline": "hardware.5/3",
+      "cpu-logic-capacitor": "hardware.5/3",
+      "cpu-logic-sram": "hardware.5/3",
+      "cpu-logic-sram-heading": "hardware.5/3",
+      "cpu-logic-inv1": "hardware.5/3",
+      "cpu-logic-inv2": "hardware.5/3",
+      "cpu-logic-memory-detail": "hardware.5/3",
+      "cpu-logic-instruction": "hardware.5/4",
+      "cpu-logic-instruction-context": "hardware.5/4",
+      "cpu-logic-fetch": "hardware.5/4",
+      "cpu-logic-decode": "hardware.5/4",
+      "cpu-logic-operands": "hardware.5/4",
+      "cpu-logic-alu": "hardware.5/4",
+      "cpu-logic-writeback": "hardware.5/4",
+      "cpu-logic-demo-add": "hardware.5/4",
+      "ip-case": "network.2/2",
+      "network-relocation-linked-back": "network.2/2",
+      "network-relocation-linked-receive": "network.2/2",
+      "network-relocation-linked-packet": "network.2/2",
+      "network-relocation-linked-overview": "network.2/2",
+      "network-relocation-linked-title": "network.2/2",
+      "network-relocation-linked-context": "network.2/2",
+      "ip-head-client": "network.2/2",
+      "ip-head-demux": "network.2/2",
+      "ip-head-result": "network.2/2",
+      "network-relocation-linked-old-data": "network.2/2",
+      "network-relocation-linked-syn": "network.2/2",
+      "network-relocation-linked-demux": "network.2/2",
+      "network-relocation-linked-reset": "network.2/2",
+      "network-relocation-linked-listener": "network.2/2",
+      "network-relocation-linked-new-socket": "network.2/2",
+      "network-relocation-linked-request": "network.2/2",
+      "ip-handshake": "network.2/2",
+      "ip-accept": "network.2/2",
+      "ip-conclusion": "network.2/2",
+      "ip-next-lb": "network.2/2",
+      "geo-network-2": "network.1/1",
+      "geo-network-3": "network.2/1",
+      "geo-peer": "network.2/1",
+      "geo-osi": "network.3/1",
+      "geo-osi-meaning": "network.3/1",
+      "geo-osi-delivery": "network.3/1",
+      "geo-osi-medium": "network.3/1",
+      "geo-bytes-user": "network.4/1",
+      "geo-bytes-left": "network.4/1",
+      "geo-parsed": "application.3/2",
+      "geo-bytes-hint": "network.4/1",
+      "geo-netfilter": "network.4/3",
+      "geo-bpf": "network.4/3",
+      "geo-nft": "network.4/3",
+      "geo-tc": "network.4/3",
+      "geo-move-a0": "network.1/3",
+      "geo-move-a0-out": "network.1/3",
+      "geo-move-b0": "network.1/3",
+      "geo-move-b0-out": "network.1/3",
+      "geo-move-a1": "network.1/3",
+      "geo-move-a1-out": "network.1/3",
+      "geo-move-b1": "network.1/3",
+      "geo-move-b1-out": "network.1/3",
+      "geo-move-a2": "network.1/3",
+      "geo-move-a2-out": "network.1/3",
+      "geo-move-b2": "network.1/3",
+      "geo-move-b2-out": "network.1/3",
+      "geo-move-a3": "network.1/3",
+      "geo-move-a3-out": "network.1/3",
+      "geo-move-b3": "network.1/3",
+      "geo-move-b3-out": "network.1/3",
+      "geo-owner-0": "network.1/4",
+      "geo-owner-0-job": "network.1/4",
+      "geo-owner-1": "network.1/4",
+      "geo-owner-1-job": "network.1/4",
+      "geo-owner-2": "network.1/4",
+      "geo-owner-2-job": "network.1/4",
+      "geo-owner-3": "network.1/4",
+      "geo-owner-3-job": "network.1/4",
+      "network-fabric-network-vocabulary-title": "network.0/1",
+      "network-fabric-network-vocabulary-vlan": "network.0/1",
+      "network-fabric-network-vocabulary-bgp": "network.0/1",
+      "network-fabric-network-vocabulary-vrf": "network.0/1",
+      "network-fabric-network-vocabulary-vxlan": "network.0/1",
+      "network-fabric-network-vocabulary-acl": "network.0/1",
+      "network-fabric-network-vocabulary-sdn": "network.0/1",
+      "network-fabric-network-vocabulary-qos": "network.0/1",
+      "network-fabric-network-vocabulary-dns": "network.0/1",
+      "network-fabric-network-vocabulary-discovery": "network.0/1",
+      "network-fabric-network-vocabulary-mesh": "network.0/1",
+      "geo-cause-0": "network.1/4",
+      "geo-cause-1": "network.1/4",
+      "geo-cause-2": "network.1/4",
+      "geo-cause-3": "network.1/4",
+      "orders-cache-title": "application.2/2",
+      "orders-cache-context": "application.2/2",
+      "orders-client": "client.0/1",
+      "orders-client-titlebar": "client.0/1",
+      "orders-client-control-1": "client.0/1",
+      "orders-client-control-2": "client.0/1",
+      "orders-client-control-3": "client.0/1",
+      "orders-client-app": "client.0/1",
+      "orders-lb": "edge.0/1",
+      "orders-host-a": "application.2/2",
+      "orders-host-a-title": "application.2/2",
+      "orders-api-a": "application.2/2",
+      "orders-cache-a": "application.2/2",
+      "orders-host-b": "application.2/2",
+      "orders-host-b-title": "application.2/2",
+      "orders-api-b": "application.2/2",
+      "orders-cache-b": "application.2/2",
+      "orders-db": "storage.2/1",
+      "orders-local-sequence": "application.2/2",
+      "orders-shared-cache": "storage.0/2",
+      "orders-shared-outcome": "storage.0/2",
+      "topic-cache-concurrent-miss": "storage.0/2",
+      "topic-cache-invalidation": "application.2/2",
+      "orders-latency-observation": "application.2/2",
+      "throttle-title": "execution.4/5",
+      "throttle-context": "execution.4/5",
+      "throttle-timeline": "execution.4/5",
+      "throttle-ready": "execution.4/5",
+      "throttle-window": "execution.4/5",
+      "throttle-running": "execution.4/5",
+      "topic-throttle-contention": "execution.4/5",
+      "capacity-cpu-context": "capacity.0/1",
+      "storage-orders-context": "storage.0/1",
+      "shared-A": "storage.0/2",
+      "shared-B": "storage.0/2",
+      "shared-result": "storage.0/2",
+      "group-active": "execution.4/5",
+      "group-empty": "execution.4/5",
+      "group-more": "execution.4/5",
+      "api-thread": "execution.4/5",
+      "not-ready": "execution.4/5",
+      "tick0": "execution.4/5",
+      "tick100": "execution.4/5",
+      "tick104": "execution.4/5",
+      "answer": "execution.4/5",
+      "signal": "execution.4/5",
+      "admission-note": "execution.4/5",
+      "rep-a": "application.0/1",
+      "vm-a": "application.1/1",
+      "dict-a": "storage.2/1",
+      "code-a": "application.3/1",
+      "rep-b": "application.0/1",
+      "vm-b": "application.1/1",
+      "dict-b": "storage.2/1",
+      "code-b": "application.3/1",
+      "db-role": "storage.0/1",
+      "proxy-pool": "edge.1/1",
+      "json-42": "application.3/1",
+      "send-42": "application.3/1",
+      "boundary-http": "application.3/2",
+      "partial": "network.4/1",
+      "tcp-state": "network.4/4",
+      "host-physical": "hardware.2/1",
+      "cpu-wait": "execution.4/1",
+      "stop-check": "capacity.1/3",
+      "deny-check": "capacity.1/1",
+      "lb-tls": "edge.0/1",
+      "pool-order": "edge.1/1",
+      "wake-task": "runtime.4/1",
+      "asgi-body": "application.3/2",
+      "asgi-bytes": "application.3/2",
+      "miss-42": "application.3/1",
+      "hit-42": "application.3/1",
+      "proc-memory": "application.2/1",
+      "proc-syscall": "application.2/1",
+      "recv-boundary": "network.4/1",
+      "tcp-accept": "network.4/4",
+      "receive-dma": "network.5/1",
+      "rx-source": "network.4/1",
+      "failure-site": "infrastructure.0/1",
+      "failure-spread": "infrastructure.0/1",
+      "nic-tx": "network.5/1",
+      "old-v-new": "network.2/2",
+      "tcp-detail-state": "network.4/4",
+      "seq-state": "application.2/2",
+      "seq-cond": "application.2/2",
+      "shared-choice": "storage.0/2",
+      "local-result": "storage.0/2"
+    }
+  }
+}

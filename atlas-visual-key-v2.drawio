@@ -1,0 +1,274 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile>
+  <diagram id="visual-key" name="Обозначения">
+    <mxGraphModel grid="0" page="0" pageWidth="1536" pageHeight="1170" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <object id="canvas" label="">
+          <mxCell vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=1.8;fillColor=#ffffff;strokeColor=none;connectable=0;">
+            <mxGeometry x="0" y="0" width="1440" height="1130" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="brand" label="ENGINEERING ATLAS    /    ВИЗУАЛЬНЫЙ ЯЗЫК">
+          <mxCell vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=1.8;strokeColor=none;fillColor=none;align=left;fontSize=15;fontColor=#245daa;fontStyle=1;">
+            <mxGeometry x="40" y="23" width="780" height="24" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="revision" label="ПРОБНАЯ ЛЕГЕНДА     ·     02">
+          <mxCell vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=1.8;strokeColor=none;fillColor=none;align=right;fontSize=15;fontColor=#455b71;fontStyle=1;">
+            <mxGeometry x="900" y="23" width="500" height="24" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="title" label="Как читать систему на разных уровнях">
+          <mxCell vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=1.8;strokeColor=none;fillColor=none;align=left;fontSize=39;fontColor=#17283b;fontStyle=1;">
+            <mxGeometry x="40" y="56" width="1350" height="54" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="section1" label="01    Сервисы    /    Куда идёт запрос?">
+          <mxCell vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=1.8;strokeColor=none;fillColor=none;align=left;fontSize=23;fontColor=#17283b;fontStyle=1;">
+            <mxGeometry x="40" y="133" width="750" height="32" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="context" label="Учебный пример  ·  приложение заказов">
+          <mxCell vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=1.8;strokeColor=none;fillColor=none;align=right;fontSize=17;fontColor=#455b71;fontStyle=0;">
+            <mxGeometry x="870" y="134" width="530" height="30" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="client" label="" kind="application" role="client">
+          <mxCell vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=2;fillColor=#ffffff;strokeColor=#176b5a;container=1;collapsible=0;">
+            <mxGeometry x="40" y="205" width="160" height="78" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="gateway" label="&lt;b&gt;LB&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px&quot;&gt;балансировщик · ↗ ↘&lt;/span&gt;" kind="service" role="balancer">
+          <mxCell vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=2;shape=hexagon;perimeter=hexagonPerimeter2;size=0.12;fillColor=#f2eafb;strokeColor=#72529a;fontColor=#55357a;">
+            <mxGeometry x="300" y="201" width="190" height="86" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="orders" label="&lt;b&gt;Заказы · API&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px&quot;&gt;читает заказ&lt;/span&gt;" kind="service" role="api">
+          <mxCell vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=2;rounded=1;arcSize=18;fillColor=#e9f1fe;strokeColor=#245daa;">
+            <mxGeometry x="665" y="205" width="190" height="78" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="orders-port" label="" kind="interface" tooltip="HTTP-интерфейс сервиса заказов">
+          <mxCell vertex="1" parent="orders" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=2;fillColor=#ffffff;strokeColor=#245daa;strokeWidth=3;">
+            <mxGeometry x="-9" y="30" width="18" height="18" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="storage" label="&lt;b&gt;PostgreSQL&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px&quot;&gt;БД · заказы&lt;/span&gt;" kind="store" role="database">
+          <mxCell vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=2;shape=cylinder3;boundedLbl=1;size=13;fillColor=#e8edf3;strokeColor=#526880;">
+            <mxGeometry x="1190" y="315" width="205" height="94" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="req" edge="1" parent="1" source="client" target="gateway" value="HTTPS" style="html=1;strokeColor=#435870;strokeWidth=2;endArrow=block;endFill=1;fontSize=16;fontColor=#364b61;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="proxy" edge="1" parent="1" source="gateway" target="orders-port" value="GET /orders/42" style="html=1;strokeColor=#435870;strokeWidth=2;endArrow=block;endFill=1;fontSize=16;fontColor=#364b61;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="read" edge="1" parent="1" source="orders" target="storage" value="MISS · SQL SELECT" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#435870;strokeWidth=2;endArrow=block;endFill=1;fontSize=15;fontColor=#364b61;labelBackgroundColor=#ffffff;exitX=0.85;exitY=1;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array>
+              <mxPoint x="826.5" y="362" />
+              <mxPoint x="1150" y="362" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <object id="learn-lb" label="&lt;b&gt;＋ Рядом по смыслу&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px&quot;&gt;Как исключить недоступную реплику?&lt;/span&gt;" kind="topic" anchorId="gateway" origin="suggested" topicStatus="open" question="Как исключить недоступную реплику?" sourceRef="Учебный пример · предложение тьютора">
+          <mxCell vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=1.8;rounded=1;arcSize=15;dashed=1;dashPattern=4 3;strokeColor=#79549c;fillColor=#fbf9fe;fontColor=#55357a;align=left;spacingLeft=14;">
+            <mxGeometry x="365" y="512" width="425" height="74" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="learn-db" label="&lt;b&gt;… Упомянули&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px&quot;&gt;Когда индекс ускорит поиск заказа по ID?&lt;/span&gt;" kind="topic" anchorId="storage" origin="mentioned" topicStatus="open" question="Когда индекс ускорит поиск заказа по ID?" sourceRef="Учебный пример · индекс назван, устройство не разбирали">
+          <mxCell vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=1.8;rounded=1;arcSize=15;dashed=1;dashPattern=4 3;strokeColor=#79549c;fillColor=#fbf9fe;fontColor=#55357a;align=left;spacingLeft=14;">
+            <mxGeometry x="844" y="512" width="554" height="74" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="how" label="Следующие вопросы&lt;br&gt;рядом с механизмом">
+          <mxCell vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=1.8;strokeColor=none;fillColor=none;align=left;fontSize=19;fontColor=#684493;fontStyle=1;">
+            <mxGeometry x="40" y="516" width="295" height="66" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="line0" label="">
+          <mxCell vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=1.8;fillColor=#cad5df;strokeColor=none;">
+            <mxGeometry x="40" y="610.0" width="1358" height="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="line1" label="">
+          <mxCell vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=1.8;fillColor=#cad5df;strokeColor=none;">
+            <mxGeometry x="40" y="866.0" width="1358" height="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="section2" label="02    Исполнение    /    Что стоит за сервисом «Заказы»?">
+          <mxCell vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=1.8;strokeColor=none;fillColor=none;align=left;fontSize=23;fontColor=#17283b;fontStyle=1;">
+            <mxGeometry x="40" y="632.0" width="950" height="35" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="host" label="" kind="hardware" role="host">
+          <mxCell vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=1.8;fillColor=#f8fafc;strokeColor=#526880;strokeWidth=2.5;container=1;collapsible=0;">
+            <mxGeometry x="40" y="691.0" width="456" height="143" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="host-title" label="Хост   ·   машина A">
+          <mxCell vertex="1" parent="host" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=1.8;strokeColor=none;fillColor=none;align=left;fontSize=18;fontColor=#455b71;fontStyle=1;">
+            <mxGeometry x="16" y="10" width="420" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="isolation" label="" kind="boundary" role="container">
+          <mxCell vertex="1" parent="host" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=1.8;rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#146b59;container=1;collapsible=0;">
+            <mxGeometry x="17" y="48" width="421" height="79" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="isolation-title" label="Контейнер&lt;br&gt;&lt;b&gt;orders-1&lt;/b&gt;">
+          <mxCell vertex="1" parent="isolation" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=1.8;strokeColor=none;fillColor=none;align=left;fontSize=16;fontColor=#146b59;fontStyle=0;">
+            <mxGeometry x="13" y="11" width="174" height="56" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="api-process" label="&lt;b&gt;orders · PID 412&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px&quot;&gt;API  ·  процесс&lt;/span&gt;" kind="process" role="api">
+          <mxCell vertex="1" parent="isolation" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=1.8;ellipse;shape=ellipse;fillColor=#e1f4ed;strokeColor=#146b59;">
+            <mxGeometry x="176" y="9" width="230" height="61" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="compare" label="Одна роль API на двух уровнях">
+          <mxCell vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=1.8;strokeColor=none;fillColor=none;align=left;fontSize=20;fontColor=#245daa;fontStyle=1;">
+            <mxGeometry x="533" y="691.0" width="407" height="38" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="explain" label="Сверху виден интерфейс сервиса.&lt;br&gt;Здесь запрос исполняет процесс&lt;br&gt;в границах контейнера.">
+          <mxCell vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=1.8;strokeColor=none;fillColor=none;align=left;fontSize=18;fontColor=#455b71;fontStyle=0;">
+            <mxGeometry x="533" y="734.0" width="427" height="91" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="verify" label="" kind="question" evidence="unverified" anchorId="api-process">
+          <mxCell vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=1.8;rounded=1;arcSize=10;fillColor=#fffbef;strokeColor=#aa7822;">
+            <mxGeometry x="989" y="691.0" width="409" height="143" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="verify-title" label="?   Проверить реализацию">
+          <mxCell vertex="1" parent="verify" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=1.8;strokeColor=none;fillColor=none;align=left;fontSize=18;fontColor=#82530b;fontStyle=1;">
+            <mxGeometry x="18" y="14" width="366" height="28" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="verify-body" label="На каком узле завершается TLS?&lt;br&gt;Нужна конфигурация этой среды.">
+          <mxCell vertex="1" parent="verify" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=1.8;strokeColor=none;fillColor=none;align=left;fontSize=17;fontColor=#17283b;fontStyle=0;">
+            <mxGeometry x="18" y="49" width="372" height="74" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="section3" label="03    Ещё обозначения    /    Форма задаёт тип, подпись уточняет роль">
+          <mxCell vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=1.8;strokeColor=none;fillColor=none;align=left;fontSize=23;fontColor=#17283b;fontStyle=1;">
+            <mxGeometry x="40" y="888.0" width="1250" height="34" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="team" label="&lt;b&gt;Команда&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px&quot;&gt;владелец сервиса&lt;/span&gt;" kind="actor" role="team">
+          <mxCell vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=1.8;shape=umlActor;fillColor=#ffffff;strokeColor=#526880;labelPosition=right;align=left;whiteSpace=nowrap;spacingLeft=8;">
+            <mxGeometry x="43" y="961.0" width="44" height="68" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="access" label="&lt;b&gt;ACL&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px&quot;&gt;правило доступа&lt;/span&gt;" kind="rule" role="security">
+          <mxCell vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=1.8;shape=note;size=17;fillColor=#fff3d5;strokeColor=#926317;">
+            <mxGeometry x="268" y="954.0" width="192" height="83" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="switch" label="&lt;b&gt;Свитч&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px&quot;&gt;сетевой узел&lt;/span&gt;" kind="network" role="switch">
+          <mxCell vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=1.8;shape=hexagon;perimeter=hexagonPerimeter2;size=0.12;fillColor=#f2eafb;strokeColor=#72529a;">
+            <mxGeometry x="490" y="954.0" width="189" height="83" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="artifact" label="&lt;b&gt;orders.bin&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px&quot;&gt;программа&lt;/span&gt;" kind="program">
+          <mxCell vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=1.8;shape=process;size=0.08;fillColor=#e1f4ed;strokeColor=#146b59;">
+            <mxGeometry x="709" y="954.0" width="193" height="83" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="env" label="&lt;b&gt;Среда · stage&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px&quot;&gt;контекст&lt;/span&gt;" kind="context" role="environment">
+          <mxCell vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=1.8;rounded=1;arcSize=12;dashed=1;dashPattern=8 4;fillColor=#f8fafc;strokeColor=#526880;">
+            <mxGeometry x="932" y="954.0" width="214" height="83" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="command" label="&lt;b&gt;deploy orders&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px&quot;&gt;команда CLI&lt;/span&gt;" kind="command">
+          <mxCell vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=1.8;shape=parallelogram;perimeter=parallelogramPerimeter;size=0.1;fillColor=#fff3d5;strokeColor=#926317;">
+            <mxGeometry x="1176" y="954.0" width="222" height="83" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="footer" label="■   Малый квадрат на контуре обозначает интерфейс.     →   Сплошная стрелка показывает передачу данных.     …   Карточки «…» и «+» обозначают темы.">
+          <mxCell vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=1.8;strokeColor=none;fillColor=none;align=left;fontSize=16;fontColor=#455b71;fontStyle=0;">
+            <mxGeometry x="40" y="1063.0" width="1360" height="29" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="client-titlebar" label="&lt;b&gt;Клиент&lt;/b&gt;" kind="window-title">
+          <mxCell vertex="1" parent="client" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=2;fontSize=15;fillColor=#dcf4ea;strokeColor=#176b5a;strokeWidth=1;">
+            <mxGeometry x="0" y="0" width="160" height="22" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="client-control-1" label="" kind="window-control">
+          <mxCell vertex="1" parent="client" style="ellipse;shape=ellipse;fillColor=#ffffff;strokeColor=#176b5a;strokeWidth=1;">
+            <mxGeometry x="8" y="7" width="8" height="8" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="client-control-2" label="" kind="window-control">
+          <mxCell vertex="1" parent="client" style="ellipse;shape=ellipse;fillColor=#ffffff;strokeColor=#176b5a;strokeWidth=1;">
+            <mxGeometry x="22" y="7" width="8" height="8" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="client-control-3" label="" kind="window-control">
+          <mxCell vertex="1" parent="client" style="ellipse;shape=ellipse;fillColor=#ffffff;strokeColor=#176b5a;strokeWidth=1;">
+            <mxGeometry x="36" y="7" width="8" height="8" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="client-app" label="приложение" kind="application">
+          <mxCell vertex="1" parent="client" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=2;fontSize=16;fillColor=none;strokeColor=none;">
+            <mxGeometry x="10" y="32" width="140" height="34" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="cache-lookup" edge="1" parent="1" source="orders" target="cache" value="Поиск по ключу" style="html=1;strokeColor=#435870;strokeWidth=2;endArrow=block;endFill=1;fontSize=15;fontColor=#364b61;labelBackgroundColor=#ffffff;exitX=1;exitY=0.32;entryX=0;entryY=0.32;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cache-hit" edge="1" parent="1" source="cache" target="orders" value="HIT · заказ найден" style="html=1;strokeColor=#435870;strokeWidth=2;endArrow=block;endFill=1;fontSize=15;fontColor=#364b61;labelBackgroundColor=#ffffff;exitX=0;exitY=0.72;entryX=1;entryY=0.72;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="create-publish" edge="1" parent="1" source="orders" target="queue" value="OrderCreated" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#435870;strokeWidth=2;endArrow=block;endFill=1;fontSize=15;fontColor=#364b61;labelBackgroundColor=#ffffff;exitX=0.24;exitY=1;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <object id="cache" label="&lt;b&gt;◈ Кэш&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px&quot;&gt;ключ → значение&lt;/span&gt;" kind="store" role="cache" tooltip="Кэш: быстрый ответ по ключу; при miss API читает БД.">
+          <mxCell vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=2;rounded=1;arcSize=22;fillColor=#fff3d5;strokeColor=#a87416;fontColor=#68430b;">
+            <mxGeometry x="1045" y="203" width="205" height="82" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="queue" label="" kind="messaging" role="message-queue" tooltip="Очередь сообщений для асинхронной обработки событий.">
+          <mxCell vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=2;rounded=1;arcSize=8;fillColor=#fff7fb;strokeColor=#974870;container=1;collapsible=0;">
+            <mxGeometry x="860" y="421" width="300" height="76" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="queue-segment-1" label="1" kind="queue-segment">
+          <mxCell vertex="1" parent="queue" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=2;fontSize=15;rounded=0;fillColor=#f7dfec;strokeColor=#974870;strokeWidth=1.4;">
+            <mxGeometry x="9" y="8" width="90" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="queue-segment-2" label="2" kind="queue-segment">
+          <mxCell vertex="1" parent="queue" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=2;fontSize=15;rounded=0;fillColor=#f7dfec;strokeColor=#974870;strokeWidth=1.4;">
+            <mxGeometry x="105" y="8" width="90" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="queue-segment-3" label="3" kind="queue-segment">
+          <mxCell vertex="1" parent="queue" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=2;fontSize=15;rounded=0;fillColor=#f7dfec;strokeColor=#974870;strokeWidth=1.4;">
+            <mxGeometry x="201" y="8" width="90" height="27" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="queue-label" label="&lt;b&gt;Очередь сообщений&lt;/b&gt; · события" kind="caption">
+          <mxCell vertex="1" parent="queue" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=2;fontSize=16;fillColor=none;strokeColor=none;">
+            <mxGeometry x="17" y="41" width="266" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="read-path-caption" label="&lt;b&gt;Чтение · GET&lt;/b&gt;　Балансировщик выбирает реплику сервиса">
+          <mxCell vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=2;fontSize=17;align=left;fillColor=none;strokeColor=none;fontColor=#455b71;">
+            <mxGeometry x="40" y="169" width="740" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="write-path-caption" label="&lt;b&gt;Создание · POST /orders&lt;/b&gt;　API публикует событие в очередь">
+          <mxCell vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=18;fontColor=#17283b;strokeWidth=2;fontSize=17;align=left;fillColor=none;strokeColor=none;fontColor=#455b71;">
+            <mxGeometry x="40" y="396" width="690" height="26" as="geometry" />
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,12 @@
+name: it-geo-atlas
+services:
+  drawio:
+    build:
+      context: .
+      additional_contexts:
+        atlas_workspace: ..
+    ports:
+      - "127.0.0.1:${ATLAS_PORT:-8765}:8080"
+    environment:
+      DRAWIO_SERVER_URL: http://127.0.0.1:${ATLAS_PORT:-8765}/
+      DRAWIO_CONFIG: '{"fitDiagramOnLoad":true,"fitDiagramOnPage":true}'

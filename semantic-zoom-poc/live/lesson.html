@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Живой урок · IT Atlas</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;display:flex;flex-direction:column;height:100dvh;background:#f7f9fc;color:#17283b;font:15px/1.45 system-ui,sans-serif}
+header,footer{padding:12px 18px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+header{background:white;border-bottom:1px solid #d8e2ee}
+strong{font-size:18px}nav,form,#steps{display:flex;gap:6px;flex-wrap:wrap}
+button,a,input{font:inherit;font-size:14px;color:inherit;line-height:1.4;border-radius:8px;padding:7px 12px;border:1px solid #c4d2e2;background:#fff}
+button,a{cursor:pointer;text-decoration:none}
+a[aria-current],button[aria-pressed=true]{background:#e7f1ff;color:#174986;border-color:#8db7e9}
+button:hover,a:hover{border-color:#245daa}
+button:disabled{opacity:.45;cursor:default}
+#revision{margin-left:auto;color:#486077;font-size:13px}
+iframe{width:100%;flex:1;min-height:100px;border:0;background:#fff}
+footer{border-top:1px solid #d8e2ee}
+form{flex:1;min-width:min(100%,360px)}
+input{flex:1;min-width:120px}
+button[type=submit]{background:#2056a2;color:white}
+#status{width:100%;min-height:22px;color:#194c55;font-size:15px}
+#status.error{color:#a42838}
+@media(max-width:740px){header,footer{padding:7px;gap:6px}button,a,input{font-size:13px;padding:5px 8px}strong{font-size:15px}#revision{font-size:12px}#status{font-size:13px}}
+</style>
+<header>
+  <strong>Живой урок</strong>
+  <nav><a href="lesson.html" id="orders">Заказы</a><a href="?map=quota" id="quota">Квота · L0</a></nav>
+  <span id="revision">Рабочая копия</span>
+  <button id="focus" disabled>К примеру</button>
+  <button id="undo" disabled>Отменить</button><button id="reset" disabled>Сбросить</button>
+  <button id="download" disabled>Скачать копию</button>
+</header>
+<iframe title="Рабочая копия Draw.io"></iframe>
+<footer>
+  <div id="steps"></div>
+  <form>
+    <input aria-label="Команда урока" autocomplete="off" maxlength="180" required>
+    <button type="submit">Показать</button>
+  </form>
+  <div id="status" role="status">Загружаю схему…</div>
+</footer>
+<script>
+'use strict';
+const params = new URLSearchParams(location.search);
+const quota = params.get('map') === 'quota';
+const file = quota ? 'quotas.drawio' : 'orders.drawio';
+const presets = quota ? {'4':'квота 4','5':'квота 5','6':'квота 6'} :
+  {get:'запрос',hit:'попадание',miss:'промах',create:'создание'};
+let step = params.get('step');
+const names = new Map(Object.entries({
+  client:'Клиент',lb:'LB',api:'API',cache:'Кэш',db:'БД',queue:'Очередь',delivery:'Доставка'
+}));
+function drawing(hash) {
+  if (quota || !hash) return null;
+  const parts = new URLSearchParams(hash.slice(1));
+  if (!parts.has('draw')) return null;
+  const path = raw => raw.split(',').map(name => {
+    if (!/^[-\p{L}\p{N} ._]{1,22}$/u.test(name) || !name.trim()) throw new Error('Некорректное имя узла.');
+    return names.get(name.toLowerCase()) || name.trim();
+  }).join(' → ');
+  const command = 'схема '+path(parts.get('draw'))+(parts.has('branch') ? ' + '+path(parts.get('branch')) : '');
+  if (command.length>180) throw new Error('Слишком длинная команда рисунка.');
+  return command;
+}
+let pendingDrawing = null;
+const channel = window.BroadcastChannel && new BroadcastChannel('atlas-live-'+file);
+const tabId = crypto.randomUUID();
+const byId = id => document.getElementById(id);
+const field = document.querySelector('input');
+const frame = document.querySelector('iframe');
+const buttons = quota ? [['Запрос 6','квота 6'],['Запрос 5','квота 5'],['Запрос 4','квота 4']] :
+  [['Запрос','запрос'],['Попадание','попадание'],['Промах','промах'],['Создание','создание'],['Новая схема','схема Клиент → API → Кэш']];
+byId(quota ? 'quota' : 'orders').setAttribute('aria-current','page');
+field.placeholder = quota ? 'Например, квота 3' : 'схема Клиент → API → Кэш';
+function status(text,error=false) {
+  byId('status').textContent = text;
+  byId('status').classList.toggle('error',error);
+}
+let ready = false;
+function run(command) {
+  if (!ready) return status('Схема ещё загружается.',true);
+  try { frame.contentWindow.applyLesson(command); field.value=''; return true; }
+  catch (e) { status(e.message,true); }
+}
+for (const [name,command] of buttons) {
+  const button = document.createElement('button');
+  button.textContent = name;
+  button.dataset.command = command;
+  button.onclick = () => run(command);
+  byId('steps').append(button);
+}
+document.querySelector('form').onsubmit = e => { e.preventDefault(); run(field.value.trim()); };
+for (const id of ['focus','undo','reset','download']) byId(id).onclick = () => run(id);
+window.reportLesson = (text,version,command,changed,canUndo) => {
+  ready = true;
+  byId('undo').disabled = !canUndo;
+  byId('reset').disabled = !changed;
+  byId('download').disabled = false;
+  byId('focus').disabled = false;
+  byId('revision').textContent = 'Черновик · ' + version;
+  for (const button of byId('steps').children) button.setAttribute('aria-pressed',button.dataset.command === command);
+  status(text);
+  if (pendingDrawing) {
+    const pending = pendingDrawing;
+    pendingDrawing = null;
+    run(pending);
+  } else if (Object.hasOwn(presets,step)) {
+    const pending = presets[step];
+    step = null;
+    run(pending);
+  }
+};
+const source = new URL(file,location.href);
+async function load() {
+  const response = await fetch(source,{cache:'no-store'});
+  if (!response.ok) throw new Error('Не удалось получить карту.');
+  window.lessonSource = await response.text();
+  frame.src = '../?lightbox=1&atlasLive=1&viewer-ui=modern&layers=1&nav=1&tooltip-icons=1&splash=0&gapi=0&od=0&db=0&tr=0&gh=0&gl=0&math=0&stealth=1&dark=0#U'+encodeURIComponent(source.href);
+}
+async function start() {
+  const receivers = new Set();
+  let responseTimeout;
+  const hash = location.hash;
+  pendingDrawing = drawing(hash);
+  window.addEventListener('hashchange',()=>{
+    try {
+      const command = drawing(location.hash);
+      if (!command) return;
+      history.replaceState(null,'',location.pathname+location.search);
+      if (ready) run(command);
+      else pendingDrawing = command;
+    } catch (e) { status(e.message,true); }
+  });
+  if (channel) channel.onmessage = ({data}) => {
+    if (data.type === 'find' && ready) channel.postMessage({type:'ready',to:data.from,from:tabId,draw:true});
+    if (data.to !== tabId) return;
+    if (data.type === 'ready' && (!pendingDrawing || data.draw)) receivers.add(data.from);
+    if (data.type === 'show' && ready) {
+      let ok;
+      try {
+        const command = drawing(data.hash) || (Object.hasOwn(presets,data.step) && presets[data.step]);
+        if (!command) return;
+        ok = run(command);
+      } catch (e) { status(e.message,true); }
+      channel.postMessage({type:'result',to:data.from,text:byId('status').textContent,ok:!!ok});
+    }
+    if (data.type === 'result') {
+      clearTimeout(responseTimeout);
+      status((data.ok ? 'В открытой карте показан шаг. ' : 'Шаг не применён. ')+data.text,!data.ok);
+      if (data.ok) byId('revision').textContent='Вернитесь на вкладку с картой';
+    }
+  };
+  if (pendingDrawing || Object.hasOwn(presets,step)) {
+    params.delete('step');
+    history.replaceState(null,'',location.pathname+(params.size?'?'+params:''));
+    if (channel) {
+      channel.postMessage({type:'find',from:tabId});
+      await new Promise(resolve=>setTimeout(resolve,250));
+      if (receivers.size===1) {
+        frame.remove();
+        document.querySelector('form').remove();
+        document.querySelectorAll('button').forEach(b=>b.remove());
+        byId('revision').textContent='Команда из чата';
+        status('Жду подтверждения от открытой карты…');
+        responseTimeout = setTimeout(()=>status('Ответ не получен. Выберите карту выше и повторите шаг.',true),4000);
+        channel.postMessage({type:'show',from:tabId,to:[...receivers][0],step,hash});
+        return;
+      }
+    }
+  }
+  setTimeout(()=>{if(!ready)status('Нет связи с Draw.io. Обновите страницу после запуска контейнера урока.',true);},15000);
+  await load();
+}
+start().catch(e=>status(e.message,true));
+</script>
+</html>

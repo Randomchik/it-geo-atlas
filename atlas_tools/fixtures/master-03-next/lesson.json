@@ -1,0 +1,79 @@
+{
+  "source": "Приёмочный тест · отдельная копия",
+  "through": "Проверка авторазмещения без применения",
+  "unavailable": [],
+  "inventory": [
+    {
+      "fragment": "Приёмочный тест · отдельная копия",
+      "outcome": "Показать неполное чтение"
+    }
+  ],
+  "mechanisms": [
+    {
+      "question": "Сколько байтов вернёт recv(3)?",
+      "observation": "В буфере ABCDEF",
+      "path": "Сокет → процесс",
+      "variation": "Чтение ограничено тремя байтами",
+      "prediction": "Не более трёх байтов",
+      "alternatives": [],
+      "next_questions": [],
+      "evidence": [
+        {
+          "fragment": "Приёмочный тест · отдельная копия",
+          "distinction": "Размер буфера и чтения",
+          "ids": [
+            "atlas-extent",
+            "atlas-map-fit-4",
+            "go-network-4-5",
+            "section-network-4-5",
+            "link-home-network-4-5",
+            "smoke-recv",
+            "smoke-connection"
+          ],
+          "decision": "changed",
+          "reason": "Проверка размещения"
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "lod": 4,
+      "entry": "go-network-4-5",
+      "via": [],
+      "targets": [
+        "smoke-recv",
+        "link-home-network-4-5",
+        "section-network-4-5"
+      ]
+    },
+    {
+      "lod": 4,
+      "entry": "link-home-network-4-5",
+      "via": [
+        "go-network-4-5"
+      ],
+      "targets": [
+        "go-network-4-5"
+      ]
+    },
+    {
+      "lod": 4,
+      "entry": "atlas-map-fit-4",
+      "via": [],
+      "targets": [
+        "smoke-recv",
+        "network-receive-buffer"
+      ]
+    },
+    {
+      "lod": 4,
+      "entry": "@path",
+      "via": [],
+      "targets": [
+        "network-receive-buffer",
+        "smoke-recv"
+      ]
+    }
+  ]
+}

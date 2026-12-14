@@ -1,0 +1,23 @@
+{
+  "source": "ItAtlas.drawio · uvicorn, asgi",
+  "through": "Контракт вызова ASGI, до маршрутизации FastAPI",
+  "unavailable": ["История занятия не входит в этот срез миграции"],
+  "inventory": [{"fragment":"ItAtlas.drawio#asgi, #uvicorn", "outcome":"Объяснить момент вызова и получение тела частями"}],
+  "mechanisms": [{
+    "question": "Должно ли прийти всё тело до вызова ASGI-приложения?",
+    "observation": "Заголовки уже разобраны, клиент ещё отправляет данные.",
+    "path": "Парсер распознаёт заголовки → сервер вызывает app(scope, receive, send) → приложение получает события тела.",
+    "variation": "Тело приходит двумя частями.",
+    "prediction": "Возможен вызов до последней части. Входное событие с more_body=true не завершает чтение.",
+    "alternatives": ["Если обработчику нужно всё тело, он может ждать его на уровне приложения."],
+    "next_questions": [],
+    "evidence": [{
+      "fragment": "ItAtlas.drawio#asgi, #uvicorn",
+      "distinction": "Граница вызова не равна завершению получения тела",
+      "ids": ["network-receive-data-5", "network-receive-recv", "network-receive-asgi", "network-receive-parser"],
+      "decision": "changed",
+      "reason": "complete request создаёт ложное условие вызова"
+    }]
+  }],
+  "scenarios": [{"entry":"@path","via":[],"targets":["network-receive-parser","network-receive-asgi"],"lod":3}]
+}

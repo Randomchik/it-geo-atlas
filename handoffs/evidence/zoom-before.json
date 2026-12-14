@@ -1,0 +1,228 @@
+{
+  "origin": "http://127.0.0.1:8765",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "gesture": "Chrome DevTools Protocol synthetic pinch",
+  "cases": [
+    {
+      "target": "host-process",
+      "direction": "in",
+      "focus": {
+        "x": 1396,
+        "y": 455
+      },
+      "map": "ceee9d1a9d15066a0f615b8a14de5070f3636539676c7721787e82323c3dc018",
+      "plugin": "d33f081087a4eb1804d18c47b0df1bc45c8c366db317f2bf7bc13a20cc737fe5",
+      "series": [
+        {
+          "lod": "Auto LOD · lod-3",
+          "percent": 78,
+          "world": [
+            1483,
+            412
+          ],
+          "inOverview": true,
+          "navVisible": true
+        },
+        {
+          "lod": "Auto LOD · lod-3",
+          "percent": 143,
+          "world": [
+            1484,
+            414
+          ],
+          "inOverview": true,
+          "navVisible": true
+        },
+        {
+          "lod": "Auto LOD · lod-3",
+          "percent": 262,
+          "world": [
+            1483,
+            415
+          ],
+          "inOverview": true,
+          "navVisible": true
+        },
+        {
+          "lod": "Auto LOD · lod-4",
+          "percent": 81,
+          "world": [
+            1484,
+            415
+          ],
+          "inOverview": true,
+          "navVisible": true
+        }
+      ]
+    },
+    {
+      "target": "network-receive-buffer",
+      "direction": "in",
+      "focus": {
+        "x": 739,
+        "y": 394
+      },
+      "map": "ceee9d1a9d15066a0f615b8a14de5070f3636539676c7721787e82323c3dc018",
+      "plugin": "d33f081087a4eb1804d18c47b0df1bc45c8c366db317f2bf7bc13a20cc737fe5",
+      "series": [
+        {
+          "lod": "Auto LOD · lod-3",
+          "percent": 112,
+          "world": [
+            2687,
+            2775
+          ],
+          "inOverview": false,
+          "navVisible": false
+        },
+        {
+          "lod": "Auto LOD · lod-3",
+          "percent": 205,
+          "world": [
+            2686,
+            2775
+          ],
+          "inOverview": false,
+          "navVisible": false
+        },
+        {
+          "lod": "Auto LOD · lod-3",
+          "percent": 374,
+          "world": [
+            2686,
+            2775
+          ],
+          "inOverview": false,
+          "navVisible": false
+        },
+        {
+          "lod": "Auto LOD · lod-3",
+          "percent": 671,
+          "world": [
+            2686,
+            2775
+          ],
+          "inOverview": false,
+          "navVisible": false
+        }
+      ]
+    },
+    {
+      "target": "host-process",
+      "direction": "out",
+      "focus": {
+        "x": 1396,
+        "y": 455
+      },
+      "map": "ceee9d1a9d15066a0f615b8a14de5070f3636539676c7721787e82323c3dc018",
+      "plugin": "d33f081087a4eb1804d18c47b0df1bc45c8c366db317f2bf7bc13a20cc737fe5",
+      "series": [
+        {
+          "lod": "Auto LOD · lod-3",
+          "percent": 78,
+          "world": [
+            1483,
+            412
+          ],
+          "inOverview": true,
+          "navVisible": true
+        },
+        {
+          "lod": "Auto LOD · lod-3",
+          "percent": 43,
+          "world": [
+            1491,
+            409
+          ],
+          "inOverview": true,
+          "navVisible": true
+        },
+        {
+          "lod": "Auto LOD · lod-3",
+          "percent": 23,
+          "world": [
+            1535,
+            413
+          ],
+          "inOverview": true,
+          "navVisible": true
+        },
+        {
+          "lod": "Auto LOD · lod-2",
+          "percent": 96,
+          "world": [
+            1422,
+            416
+          ],
+          "inOverview": true,
+          "navVisible": true
+        }
+      ]
+    },
+    {
+      "target": "network-receive-buffer",
+      "direction": "out",
+      "focus": {
+        "x": 739,
+        "y": 394
+      },
+      "map": "ceee9d1a9d15066a0f615b8a14de5070f3636539676c7721787e82323c3dc018",
+      "plugin": "d33f081087a4eb1804d18c47b0df1bc45c8c366db317f2bf7bc13a20cc737fe5",
+      "series": [
+        {
+          "lod": "Auto LOD · lod-3",
+          "percent": 112,
+          "world": [
+            2687,
+            2775
+          ],
+          "inOverview": false,
+          "navVisible": false
+        },
+        {
+          "lod": "Auto LOD · lod-3",
+          "percent": 61,
+          "world": [
+            2684,
+            2778
+          ],
+          "inOverview": false,
+          "navVisible": false
+        },
+        {
+          "lod": "Auto LOD · lod-3",
+          "percent": 34,
+          "world": [
+            2724,
+            2800
+          ],
+          "inOverview": false,
+          "navVisible": false
+        },
+        {
+          "lod": "Auto LOD · lod-3",
+          "percent": 18,
+          "world": [
+            2661,
+            2745
+          ],
+          "inOverview": false,
+          "navVisible": false
+        },
+        {
+          "lod": "Auto LOD · lod-3",
+          "percent": 10,
+          "world": [
+            2420,
+            2600
+          ],
+          "inOverview": false,
+          "navVisible": true
+        }
+      ]
+    }
+  ]
+}

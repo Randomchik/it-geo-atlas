@@ -1,0 +1,131 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const os = require('node:os');
+const {pathToFileURL} = require('node:url');
+const {chromium} = require('playwright');
+
+const origin = require('../viewer-origin.cjs');
+const root = process.env.ATLAS_EXPORT_DIR || fs.mkdtempSync(path.join(os.tmpdir(), 'atlas-export-'));
+const versions = [
+    ['unified', 'minion-runner-atlas', 'minion-atlas', 'minion-recall'],
+    ['classic', 'ItAtlas', 'atlas-main', 'atlas-read-branch'],
+    ['demo', 'semantic-zoom-poc', 'workload-path', 'page-check']
+];
+
+async function checkOffline(browser, filename, source, key, first, next) {
+    const context = await browser.newContext({ offline: true, viewport: { width: 1920, height: 1080 } });
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('request', request => { if (/^https?:/.test(request.url())) errors.push(request.url()); });
+    page.on('console', line => { if (line.type() === 'error') errors.push(line.text().slice(0, 200)); });
+    page.setDefaultTimeout(6000);
+    const pages = page.getByLabel('Лист атласа');
+    const text = name => page.getByText(name, { exact: true }).first();
+    const level = lod => page.waitForFunction(n =>
+        document.querySelector('[aria-label="Auto LOD"]')?.textContent.endsWith('lod-' + n), lod);
+    try {
+        await page.goto(pathToFileURL(filename).href);
+        await pages.waitFor();
+        assert.equal(await pages.inputValue(), first);
+        const xml = await page.locator('#atlas-xml').textContent();
+        assert.ok(xml === source.replace(/\r\n?/g, '\n'), 'Embedded XML differs from selected map');
+        if (process.env.ATLAS_EXPORT_DIR) await page.screenshot({path: path.join(root, key + '.png')});
+        if (key === 'unified') {
+            assert.ok(await text('L0 · Система').evaluate(element => {
+                const r = element.getBoundingClientRect();
+                return r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth;
+            }), 'Opening overview outside viewport');
+            await page.mouse.move(960, 512);
+            await page.keyboard.down('Control');
+            try {
+                for (let step = 0; step < 20; step++) {
+                    await page.mouse.wheel(0, -70);
+                    await page.waitForTimeout(10);
+                }
+            } finally {
+                await page.keyboard.up('Control');
+            }
+            await level(1);
+            await page.waitForTimeout(650);
+            await text('L3 · Программа').click();
+            await level(3);
+            await page.waitForTimeout(600);
+            await page.getByText('HTTP → ASGI').first().click();
+            await page.waitForTimeout(550);
+            await page.getByText('HTTP parser').first().dblclick();
+            await page.getByRole('complementary', {name:'Properties'}).waitFor();
+            await page.keyboard.press('Escape');
+            await text('↓ L4 · Сокет → HTTP').click();
+            await level(4);
+            await page.waitForTimeout(600);
+            await text('↑ L3 · HTTP → ASGI').click();
+            await level(3);
+            await page.waitForTimeout(600);
+            await page.getByRole('button', {name:'Вернуться к обзору'}).click();
+            await text('L5 · Оборудование').click();
+            await level(5);
+            await page.waitForTimeout(600);
+            await page.getByText('Ядра и SMT').first().click();
+            await page.waitForTimeout(600);
+            await text('Посчитать логические CPU').click();
+            await page.locator('dialog[open] .lesson-result').waitFor();
+            await page.keyboard.press('Escape');
+        }
+        await pages.selectOption(next);
+        await page.waitForTimeout(450);
+        if (key === 'unified') {
+            await text('Самопроверка по уроку').waitFor();
+            await page.getByText(/1\. Квота и физическая ёмкость/).first().click();
+            await page.locator('.geNoteBox:visible').waitFor();
+            await page.keyboard.press('Escape');
+            await page.getByText('К схеме ↗').first().click();
+            await level(1);
+            await page.waitForFunction(() => document.querySelector('#atlas-controls select').value === 'minion-atlas');
+        }
+        await pages.selectOption(first);
+        assert.deepEqual(errors, []);
+    } catch (error) {
+        console.error(key, errors.slice(0, 6));
+        if (process.env.ATLAS_EXPORT_DIR) await page.screenshot({path:path.join(root, 'failure.png')});
+        throw error;
+    } finally {
+        await context.close();
+    }
+}
+
+(async () => {
+    const browser = await chromium.launch({channel:'chrome', chromiumSandbox:true});
+    try {
+        fs.mkdirSync(root, {recursive:true});
+        const page = await browser.newPage();
+        page.setDefaultTimeout(10000);
+        for (const [key, name, first, next] of versions) {
+            await page.goto(origin + '/atlas/open.html?atlas=' + key);
+            if (key === 'unified' && process.env.ATLAS_EXPORT_DIR) {
+                await page.screenshot({path: path.join(root, 'launcher.png')});
+            }
+            const button = page.getByRole('button', {name:'Экспорт HTML'});
+            if (key === 'unified') {
+                await page.route('**/js/viewer-static.min.js', r => r.fulfill({status:503}), {times:1});
+                await button.click();
+                await page.locator('#export-status[data-error]').waitFor();
+                assert.ok(await button.isEnabled());
+            }
+            const downloading = page.waitForEvent('download');
+            await button.click();
+            const download = await downloading;
+            assert.equal(download.suggestedFilename(), name + '.html');
+            const filename = path.join(root, name + '.html');
+            await download.saveAs(filename);
+            const source = await (await page.request.get(origin + '/atlas/' + name + '.drawio')).text();
+            await checkOffline(browser, filename, source, key, first, next);
+            console.log('PASS', key, fs.statSync(filename).size, 'bytes');
+        }
+    } finally {
+        await browser.close();
+        if (!process.env.ATLAS_EXPORT_DIR) fs.rmSync(root, {recursive:true, force:true});
+    }
+})().catch(error => {console.error(error);process.exitCode = 1;});

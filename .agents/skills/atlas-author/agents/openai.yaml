@@ -1,0 +1,4 @@
+interface:
+  display_name: "Автор Engineering Atlas"
+  short_description: "Перенос уроков и сверка схем Semantic Zoom"
+  default_prompt: "Используй $atlas-author для подготовки и проверки черновика единой карты по выбранному уроку."

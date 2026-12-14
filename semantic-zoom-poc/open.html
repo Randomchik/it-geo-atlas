@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f6fb">
+<title>IT Atlas · единая карта</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #14243b;
+    --muted: #60718a;
+    --line: #dce5f0;
+    --blue: #2463eb;
+    --blue-dark: #1749bd;
+    --paper: #fff;
+    --wash: #f3f6fb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 48px 22px;
+    background: radial-gradient(ellipse at 50% -15%, #e1ebff 0, transparent 54%), var(--wash);
+    color: var(--ink);
+    font: 15px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  main { width: min(760px, 100%); margin: 0 auto; }
+  h1 { margin: 0; font-size: clamp(32px, 6vw, 46px); line-height: 1.08; letter-spacing: -.045em; }
+  .intro { max-width: 590px; margin: 12px 0 28px; color: var(--muted); font-size: 16px; }
+  .section-title { margin: 0 0 10px; font-size: 13px; font-weight: 750; letter-spacing: .02em; }
+  .versions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 22px; }
+  .version {
+    display: block; min-height: 92px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 13px;
+    background: rgba(255,255,255,.72); color: inherit; text-decoration: none; transition: border-color .15s, box-shadow .15s, transform .15s;
+  }
+  .version:hover { transform: translateY(-1px); border-color: #9bb9f5; box-shadow: 0 5px 18px #193d7912; }
+  .version[aria-current="page"] { border-color: #8caff5; background: #edf4ff; box-shadow: inset 3px 0 var(--blue); }
+  .version strong { display: block; margin-bottom: 3px; font-size: 14px; }
+  .version span { display: block; color: var(--muted); font-size: 12px; line-height: 1.4; }
+  .active-map { padding: 21px; border: 1px solid var(--line); border-radius: 17px; background: var(--paper); box-shadow: 0 12px 36px #233e6510; }
+  h2 { margin: 0; font-size: 20px; letter-spacing: -.02em; }
+  #description { margin: 5px 0 18px; color: var(--muted); font-size: 13px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 9px; }
+  .actions :is(a, button) { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 13px; border: 1px solid var(--line); border-radius: 9px; color: #29415f; font-size: 13px; font-weight: 650; text-decoration: none; }
+  .actions :is(a, button):hover { border-color: #9bb9f5; background: #f6f9ff; }
+  .actions :is(a, button).primary { border-color: var(--blue); background: var(--blue); color: #fff; }
+  .actions :is(a, button).primary:hover { background: var(--blue-dark); }
+  .actions button { font-family: inherit; cursor: pointer; background: #fff; }
+  .actions button:disabled { cursor: progress; opacity: .65; }
+  #export-status[data-error] { color: #a12c2c; }
+  .hint { margin: 13px 0 0; color: #7a899d; font-size: 12px; }
+  @media (max-width: 560px) {
+    body { padding: 32px 16px; }
+    .versions { grid-template-columns: 1fr; gap: 8px; }
+    .version { min-height: 0; padding: 12px 14px; }
+    .active-map { padding: 17px; }
+    .actions :is(a, button) { flex: 1 1 calc(50% - 9px); }
+  }
+</style>
+<main>
+  <header>
+    <h1 id="title">IT Atlas</h1>
+    <p class="intro">Единая карта инженерных тем. Выберите версию атласа и откройте её в редакторе или в режиме просмотра.</p>
+  </header>
+
+  <section aria-labelledby="versions-title">
+    <h2 class="section-title" id="versions-title">Версии карты</h2>
+    <nav class="versions" aria-label="Версии IT Atlas">
+      <a class="version" id="version-unified" href="open.html">
+        <strong>Единая карта</strong>
+        <span>Смысловые уровни и переходы между областями</span>
+      </a>
+      <a class="version" id="version-classic" href="?atlas=classic">
+        <strong>Классическая версия</strong>
+        <span>Прежняя карта IT Atlas</span>
+      </a>
+      <a class="version" id="version-demo" href="?atlas=demo">
+        <strong>Эксперимент: Semantic Zoom</strong>
+        <span>Исходное демо масштабирования слоёв</span>
+      </a>
+    </nav>
+  </section>
+
+  <section class="active-map" aria-labelledby="active-title">
+    <h2 id="active-title">Единая карта с Semantic Zoom</h2>
+    <p id="description">Ctrl + колесо меняет уровень карты.</p>
+    <div class="actions" aria-label="Действия с выбранной картой">
+      <a class="primary" id="viewer">Открыть карту</a>
+      <a id="editor">Редактировать</a>
+      <a id="properties">Просмотр с Properties</a>
+      <button id="export-html" type="button" aria-describedby="export-status">Экспорт HTML</button>
+      <a id="download" download>Скачать .drawio</a>
+    </div>
+    <p class="hint" role="status" id="export-status">HTML откроется без сети. В файл войдут все листы и скрытые заметки выбранной карты.</p>
+    <p class="hint">Нажмите на блок, чтобы открыть заметку. Двойное нажатие открывает свойства справа.</p>
+  </section>
+</main>
+<script>
+  const requested = new URLSearchParams(location.search).get('atlas');
+  const versions = {
+    unified: {
+      file: 'minion-runner-atlas.drawio',
+      title: 'Единая карта с Semantic Zoom',
+      description: 'Ctrl + колесо меняет уровень карты. Используйте «Весь слой», чтобы увидеть её ветви.',
+    },
+    classic: {
+      file: 'ItAtlas.drawio',
+      title: 'Классическая версия IT Atlas',
+      description: 'Сети, архитектура приложений и облако. Разделы открываются через меню страниц.',
+    },
+    demo: {
+      file: 'semantic-zoom-poc.drawio',
+      title: 'Эксперимент: Semantic Zoom',
+      description: 'Исходная демонстрация переходов между масштабными уровнями Draw.io.',
+    },
+  };
+  const key = Object.hasOwn(versions, requested) ? requested : 'unified';
+  const version = versions[key];
+  const diagram = new URL(version.file, location.href);
+  const flags = 'splash=0&gapi=0&od=0&db=0&tr=0&gh=0&gl=0&math=0&stealth=1&dark=0';
+  const hash = '#U' + encodeURIComponent(diagram.href);
+  const viewerUrl = '../?' + flags + '&lightbox=1&viewer-ui=modern&layers=1&nav=1&tooltip-icons=1';
+
+  document.title = 'IT Atlas · ' + version.title;
+  document.getElementById('active-title').textContent = version.title;
+  document.getElementById('description').textContent = version.description;
+  document.getElementById('download').href = diagram.href;
+  document.getElementById('editor').href = '../?' + flags + '&ui=kennedy' + hash;
+  document.getElementById('viewer').href = viewerUrl + hash;
+  document.getElementById('properties').href = viewerUrl + '&p=props' + hash;
+  document.getElementById('version-' + key).setAttribute('aria-current', 'page');
+</script>
+
+<script src="export-html.js"></script>

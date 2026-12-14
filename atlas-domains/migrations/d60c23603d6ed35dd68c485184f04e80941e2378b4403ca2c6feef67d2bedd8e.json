@@ -1,0 +1,32 @@
+{
+  "hashes": {
+    "source": "ceee9d1a9d15066a0f615b8a14de5070f3636539676c7721787e82323c3dc018",
+    "sourceRegistry": "dd1210429229e60ff901e58f5e886034b8bfc1e8d7c697914dc971b03f5102c5",
+    "destination": "d60c23603d6ed35dd68c485184f04e80941e2378b4403ca2c6feef67d2bedd8e",
+    "destinationRegistry": "4a27139a8a6ef641800671177436e3fb8c9453a000b45f42fd91efe4624a53bb"
+  },
+  "participants": {
+    "cassandra": "storage.0/1",
+    "cluster-control-agent": "orchestration.2/1",
+    "cluster-control-scheduler": "orchestration.1/1",
+    "cpu-quota": "execution.4/1",
+    "cpu-thread": "execution.4/1",
+    "cpu-view": "execution.4/1",
+    "hardware-placement-racks": "infrastructure.1/1",
+    "hardware-placement-server-2": "infrastructure.1/1",
+    "host-container": "application.2/1",
+    "host-process": "application.2/1",
+    "host-runtime": "isolation.2/1",
+    "machine-execution-cpu": "hardware.5/1",
+    "machine-execution-cpu-topology": "hardware.5/1",
+    "master": "orchestration.1/2",
+    "network-packet-branch-title": "network.2/1",
+    "network-packet-nic": "network.2/1",
+    "network-packet-socket": "network.2/1",
+    "network-relocation-branch-title": "network.1/1",
+    "network-relocation-fib": "network.1/1",
+    "network-relocation-new-host": "network.1/1",
+    "product": "capacity.0/1",
+    "quota-setup": "capacity.0/1"
+  }
+}

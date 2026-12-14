@@ -1,0 +1,164 @@
+{
+  "domains": [
+    {
+      "id": "network",
+      "axisX": 2815,
+      "anchors": [
+        {
+          "id": "geo-network-2",
+          "lod": 2
+        },
+        {
+          "id": "geo-network-3",
+          "lod": 3
+        }
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "from": "route-after",
+      "to": "network-relocation-new-host"
+    },
+    {
+      "from": "network-fabric-host3",
+      "to": "network-relocation-new-host"
+    },
+    {
+      "from": "host-datapath",
+      "to": "network-receive-asgi"
+    },
+    {
+      "from": "geo-network-3",
+      "to": "osi-l1-role"
+    },
+    {
+      "from": "geo-network-3",
+      "to": "osi-l2-role"
+    },
+    {
+      "from": "geo-network-3",
+      "to": "osi-l3-role"
+    },
+    {
+      "from": "geo-network-3",
+      "to": "osi-l4-role"
+    },
+    {
+      "from": "geo-network-3",
+      "to": "osi-l5-role"
+    },
+    {
+      "from": "geo-network-3",
+      "to": "osi-l6-role"
+    },
+    {
+      "from": "geo-network-3",
+      "to": "osi-l7-role"
+    },
+    {
+      "from": "osi-l7-role",
+      "to": "pv-http"
+    },
+    {
+      "from": "osi-l4-role",
+      "to": "pv-stack"
+    },
+    {
+      "from": "network-receive-asgi",
+      "to": "pv-app"
+    },
+    {
+      "from": "network-receive-asgi",
+      "to": "network-reply-nic"
+    },
+    {
+      "from": "network-relocation-linked-new-socket",
+      "to": "network-receive-asgi"
+    },
+    {
+      "from": "network-receive-tcpip",
+      "to": "network-relocation-linked-reset"
+    },
+    {
+      "from": "pv-http",
+      "to": "pv-stack"
+    },
+    {
+      "from": "network-receive-example",
+      "to": "geo-bytes-left"
+    },
+    {
+      "from": "network-receive-boundaries",
+      "to": "geo-parsed"
+    },
+    {
+      "from": "network-packet-declaration",
+      "to": "geo-tc"
+    },
+    {
+      "from": "network-packet-socket",
+      "to": "geo-nft"
+    },
+    {
+      "from": "network-relocation-old-host",
+      "to": "geo-move-a3-out"
+    },
+    {
+      "from": "network-relocation-new-host",
+      "to": "geo-move-b2-out"
+    },
+    {
+      "from": "network-fabric-leaf3",
+      "to": "network-fabric-network-vocabulary"
+    },
+    {
+      "from": "network-fabric-network-vocabulary-dns",
+      "to": "network-fabric-network-vocabulary-mesh"
+    },
+    {
+      "from": "osi-l3-role",
+      "to": "network-packet-tcp"
+    },
+    {
+      "from": "network-relocation-new-host",
+      "to": "geo-owner-0-job"
+    },
+    {
+      "from": "network-relocation-new-host",
+      "to": "geo-owner-1-job"
+    },
+    {
+      "from": "network-relocation-new-host",
+      "to": "geo-owner-2-job"
+    },
+    {
+      "from": "network-relocation-new-host",
+      "to": "geo-owner-3-job"
+    },
+    {
+      "from": "container-runtime-app-process",
+      "to": "network-packet-nic"
+    },
+    {
+      "from": "hardware-placement-server-2",
+      "to": "network-relocation-new-host"
+    },
+    {
+      "from": "network-receive-buffer",
+      "to": "geo-bytes-user"
+    },
+    {
+      "from": "network-receive-parser",
+      "to": "geo-parsed"
+    },
+    {
+      "from": "network-packet-declaration",
+      "to": "network-packet-policy-overlay"
+    },
+    {
+      "from": "network-fabric-app",
+      "to": "network-relocation-new-host"
+    }
+  ]
+}

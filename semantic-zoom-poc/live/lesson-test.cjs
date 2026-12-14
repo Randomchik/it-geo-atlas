@@ -1,0 +1,126 @@
+const {chromium} = require('playwright');
+const assert = require('node:assert/strict');
+const fs = require('node:fs/promises');
+const os = require('node:os');
+const path = require('node:path');
+const {execFileSync} = require('node:child_process');
+
+const url = 'http://127.0.0.1:8766/atlas/lesson.html';
+async function test() {
+    const browser = await chromium.launch({channel:'chrome'});
+    try {
+        const context = await browser.newContext({viewport:{width:1512,height:1100}});
+        const page = await context.newPage();
+        page.setDefaultTimeout(8000);
+        const errors = [];
+        page.on('pageerror',e=>errors.push(e.message));
+        const status = page.locator('#status');
+        const frame = page.frameLocator('iframe');
+        const dir = await fs.mkdtemp(path.join(os.tmpdir(),'lesson-export-'));
+        async function open(href) {
+            await page.goto(href);
+            await page.waitForFunction(()=>!document.getElementById('download').disabled);
+            await page.waitForTimeout(650);
+        }
+        async function run(command, expected) {
+            await page.locator('input').fill(command);
+            await page.locator('input').press('Enter');
+            assert.match(await status.innerText(),expected);
+        }
+        async function save(name) {
+            const promise = page.waitForEvent('download');
+            await page.locator('#download').click();
+            const target = path.join(dir,name+'.drawio');
+            await (await promise).saveAs(target);
+            execFileSync('python3',[path.resolve(__dirname,'../../atlas_preview.py'),target]);
+            return fs.readFile(target,'utf8');
+        }
+        await open(url);
+        const location = () => frame.getByText('PostgreSQL',{exact:true}).first().boundingBox();
+        const before = await location();
+        const opened = page.frames()[1];
+        await run('попадание',/без чтения/);
+        assert.match(await save('hit'),/id="cache-hit"[^>]*strokeWidth=4|strokeWidth=4[^>]*id="cache-hit"/);
+        const step = await context.newPage();
+        await step.goto(url+'?step=miss');
+        await step.getByText(/В открытой карте показан шаг/).waitFor({timeout:4500});
+        assert.match(await status.innerText(),/из PostgreSQL/);
+        assert.equal(page.frames()[1],opened);
+        assert.deepEqual(await location(),before);
+        await step.close();
+        await page.locator('#undo').click();
+        assert.match(await status.innerText(),/без чтения/);
+        await run('создание',/публикует/);
+        await frame.getByText('POST /orders',{exact:true}).first().waitFor();
+        await run('схема Клиент → API → Кэш → БД',/из 4 узлов/);
+        await page.waitForTimeout(500);
+        const xml = await save('custom');
+        assert.equal((xml.match(/role="client"/g)||[]).length,2);
+        await run('схема API → <b>',/коротких названий/);
+        await page.locator('#undo').click();
+        await page.waitForTimeout(400);
+        assert.deepEqual(await location(),before);
+        assert.equal(((await save('restored')).match(/role="client"/g)||[]).length,1);
+        await page.reload();
+        await page.getByText(/публикует событие создания/).waitFor();
+        await page.locator('#undo').click();
+        assert.match(await status.innerText(),/без чтения/);
+        await page.locator('#reset').click();
+        assert.match(await status.innerText(),/Клиент читает/);
+        console.log('OK orders, browser relay, stable camera, export, custom drawing, invalid input, undo, reload, reset');
+        const draw = url+'?v=2#draw=client,lb,api,cache';
+        const refine = draw+'&branch=api,Delivery';
+        await page.setViewportSize({width:1080,height:760});
+        await open(draw);
+        assert.match(await status.innerText(),/из 4 узлов/);
+        const first = await save('chain');
+        const ids = xml=>[...xml.matchAll(/id="(live-(?:node|edge)-\d+)"/g)].map(m=>m[1]).sort();
+        assert.equal(ids(first).length,7);
+        await page.screenshot({path:path.join(dir,'before.png')});
+        const api = frame.getByText('Заказы · API',{exact:true}).last();
+        const pos = await api.boundingBox();
+        const target = page.frames()[1];
+        const next = await context.newPage();
+        await next.goto(refine);
+        await next.getByText(/Основная цепочка сохранена/).waitFor({timeout:4500});
+        await next.close();
+        await page.screenshot({path:path.join(dir,'after.png')});
+        assert.equal(page.frames()[1],target);
+        assert.deepEqual(await api.boundingBox(),pos);
+        const updated = await save('branch');
+        assert.deepEqual(ids(updated),ids(first));
+        assert.match(updated,/<mxCell (?=[^>]*id="live-branch-edge")(?=[^>]*source="live-node-2")(?=[^>]*target="live-branch")/);
+        const branch = frame.getByText('Доставка',{exact:true});
+        const bounds = await branch.boundingBox();
+        const area = await page.locator('iframe').boundingBox();
+        console.log('Branch',bounds,'viewport',area,dir);
+        assert.ok(bounds.y >= area.y && bounds.y+ bounds.height <= area.y+area.height);
+        await run('схема Клиент → API + LB → Доставка',/ровно один раз/);
+        await page.locator('#undo').click();
+        assert.equal(await branch.count(),0);
+        assert.deepEqual(ids(await save('undo-branch')),ids(first));
+        await page.goto(refine);
+        await branch.waitFor();
+        await page.reload();
+        await branch.waitFor();
+        await page.locator('#undo').click();
+        assert.equal(await branch.count(),0);
+        assert.deepEqual(ids(await save('after-reload')),ids(first));
+        console.log('OK drawing by link, anchored branch, same-tab link, stable geometry, undo and replay');
+        await page.setViewportSize({width:1512,height:1100});
+        await open(url+'?map=quota');
+        await run('квота 4',/достаточно/);
+        await frame.getByText('Проходит',{exact:true}).first().waitFor();
+        await run('квота 5',/достаточно/);
+        await run('квота 6',/Отказ/);
+        await run('квота 0',/от 1 до 999/);
+        await page.locator('#undo').click();
+        assert.match(await status.innerText(),/5 vCPU.*достаточно/);
+        const quota = await save('quota');
+        assert.match(quota,/minion-recall/);
+        assert.match(quota,/5 ≤ 5/);
+        assert.deepEqual(errors,[]);
+        console.log('OK quotas, threshold and preservation of recall. Exports in',dir);
+    } finally {await browser.close();}
+}
+test().catch(e=>{console.error(e);process.exitCode=1;});

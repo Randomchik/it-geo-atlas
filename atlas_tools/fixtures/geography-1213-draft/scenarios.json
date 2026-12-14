@@ -1,0 +1,267 @@
+[
+  {
+    "lod": 3,
+    "via": [
+      "network-receive-entry"
+    ],
+    "entry": "network-receive-branch-osi",
+    "targets": [
+      "osi-l7-role",
+      "osi-l1-role",
+      "geo-osi",
+      "osi-l4-link"
+    ]
+  },
+  {
+    "lod": 3,
+    "via": [],
+    "entry": "packet-detail",
+    "targets": [
+      "geo-network-3",
+      "geo-across-3",
+      "network-packet-nic",
+      "geo-tc"
+    ]
+  },
+  {
+    "lod": 2,
+    "via": [
+      "tcp-detail"
+    ],
+    "entry": "geo-across-2",
+    "targets": [
+      "geo-network-3",
+      "network-packet-socket",
+      "network-packet-nic"
+    ]
+  },
+  {
+    "lod": 3,
+    "via": [
+      "packet-detail"
+    ],
+    "entry": "geo-across-3",
+    "targets": [
+      "geo-network-2",
+      "network-relocation-new-host",
+      "geo-move-a2-out"
+    ]
+  },
+  {
+    "lod": 2,
+    "via": [],
+    "entry": "lesson-2-1",
+    "targets": [
+      "network-fabric-network-vocabulary-mesh",
+      "network-fabric-leaf3"
+    ]
+  },
+  {
+    "lod": 3,
+    "via": [],
+    "entry": "network-receive-entry",
+    "targets": [
+      "geo-parsed",
+      "network-receive-asgi",
+      "network-reply-nic",
+      "geo-bytes-left"
+    ]
+  },
+  {
+    "lod": 2,
+    "via": [],
+    "entry": "tcp-detail",
+    "targets": [
+      "network-relocation-old-host",
+      "network-relocation-new-host",
+      "network-relocation-linked-path"
+    ]
+  },
+  {
+    "lod": 2,
+    "via": [
+      "tcp-detail"
+    ],
+    "entry": "network-relocation-linked-path",
+    "targets": [
+      "network-relocation-linked-title",
+      "network-relocation-linked-old-data",
+      "network-relocation-linked-request",
+      "ip-next-lb"
+    ]
+  },
+  {
+    "lod": 2,
+    "via": [
+      "tcp-detail",
+      "network-relocation-linked-path"
+    ],
+    "entry": "network-relocation-linked-receive",
+    "targets": [
+      "network-receive-buffer",
+      "network-receive-boundaries",
+      "network-receive-migration-return"
+    ]
+  },
+  {
+    "lod": 3,
+    "via": [
+      "network-receive-entry"
+    ],
+    "entry": "network-receive-migration-return",
+    "targets": [
+      "network-relocation-linked-title",
+      "network-relocation-linked-old-data",
+      "network-relocation-linked-request",
+      "ip-next-lb"
+    ]
+  },
+  {
+    "lod": 3,
+    "via": [
+      "network-receive-entry",
+      "network-receive-migration-return"
+    ],
+    "entry": "network-relocation-linked-back",
+    "targets": [
+      "network-relocation-new-host",
+      "network-relocation-old-host",
+      "network-relocation-linked-path"
+    ]
+  },
+  {
+    "entry": "network-receive-branch-protocols",
+    "via": [
+      "network-receive-entry"
+    ],
+    "targets": [
+      "protocol-http-1-name",
+      "protocol-http-3-done"
+    ],
+    "lod": 3
+  },
+  {
+    "entry": "network-packet-branch-protocols",
+    "via": [
+      "network-receive-entry",
+      "network-receive-branch-packet"
+    ],
+    "targets": [
+      "protocol-http-1-name",
+      "protocol-http-3-done"
+    ],
+    "lod": 3
+  },
+  {
+    "entry": "osi-branch-protocols",
+    "via": [
+      "network-receive-entry",
+      "network-receive-branch-osi"
+    ],
+    "targets": [
+      "protocol-http-1-name",
+      "protocol-http-3-done"
+    ],
+    "lod": 3
+  },
+  {
+    "entry": "osi-l7-link",
+    "via": [
+      "network-receive-entry",
+      "network-receive-branch-osi"
+    ],
+    "targets": [
+      "protocol-http-1-name",
+      "protocol-http-3-done"
+    ],
+    "lod": 3
+  },
+  {
+    "entry": "osi-l4-link",
+    "via": [
+      "network-receive-entry",
+      "network-receive-branch-osi"
+    ],
+    "targets": [
+      "protocol-transport-tcp-name",
+      "protocol-transport-quic-foot"
+    ],
+    "lod": 3
+  },
+  {
+    "entry": "pv-http-to-stack",
+    "via": [
+      "network-receive-entry",
+      "network-receive-branch-protocols"
+    ],
+    "targets": [
+      "protocol-transport-tcp-name",
+      "protocol-transport-quic-foot"
+    ],
+    "lod": 3
+  },
+  {
+    "entry": "pv-http-to-tls",
+    "via": [
+      "network-receive-entry",
+      "network-receive-branch-protocols"
+    ],
+    "targets": [
+      "protocol-tls-server-client",
+      "protocol-tls-proxy-server"
+    ],
+    "lod": 3
+  },
+  {
+    "entry": "pv-http-to-app",
+    "via": [
+      "network-receive-entry",
+      "network-receive-branch-protocols"
+    ],
+    "targets": [
+      "protocol-interface-asgi-uvicorn",
+      "pv-wsgi-app"
+    ],
+    "lod": 3
+  },
+  {
+    "lod": 2,
+    "via": [],
+    "entry": "atlas-map-fit",
+    "targets": [
+      "atlas-map-fit"
+    ]
+  },
+  {
+    "lod": 3,
+    "via": [],
+    "entry": "atlas-map-fit",
+    "targets": [
+      "atlas-map-fit"
+    ]
+  },
+  {
+    "lod": 2,
+    "via": [
+      "tcp-detail"
+    ],
+    "entry": "geo-owners-open",
+    "targets": [
+      "geo-owner-0-job",
+      "geo-owner-3-job",
+      "geo-owners-return"
+    ]
+  },
+  {
+    "lod": 2,
+    "via": [
+      "tcp-detail",
+      "geo-owners-open"
+    ],
+    "entry": "geo-owners-return",
+    "targets": [
+      "geo-network-2",
+      "network-relocation-new-host"
+    ]
+  }
+]

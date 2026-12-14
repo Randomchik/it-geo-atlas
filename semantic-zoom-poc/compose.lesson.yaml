@@ -1,0 +1,17 @@
+name: atlas-lesson
+services:
+  viewer:
+    build:
+      context: .
+      additional_contexts:
+        atlas_workspace: ..
+    ports:
+      - "127.0.0.1:8766:8080"
+    environment:
+      DRAWIO_SERVER_URL: http://127.0.0.1:8766/
+      DRAWIO_CONFIG: '{"fitDiagramOnLoad":true,"fitDiagramOnPage":true}'
+    volumes:
+      - ./live/atlas-live.js:/usr/local/tomcat/webapps/draw/plugins/atlas-live.js:ro
+      - ./live/lesson.html:/usr/local/tomcat/webapps/draw/atlas/lesson.html:ro
+      - ../atlas-visual-key-v2.drawio:/usr/local/tomcat/webapps/draw/atlas/orders.drawio:ro
+      - ./minion-runner-atlas.drawio:/usr/local/tomcat/webapps/draw/atlas/quotas.drawio:ro

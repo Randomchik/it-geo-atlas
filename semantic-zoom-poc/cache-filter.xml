@@ -1,0 +1,16 @@
+  <filter>
+    <filter-name>AtlasCacheRevalidation</filter-name>
+    <filter-class>org.apache.catalina.filters.ExpiresFilter</filter-class>
+    <init-param>
+      <param-name>ExpiresDefault</param-name>
+      <param-value>access plus 0 seconds</param-value>
+    </init-param>
+  </filter>
+  <filter-mapping>
+    <filter-name>AtlasCacheRevalidation</filter-name>
+    <url-pattern>/atlas/*</url-pattern>
+    <url-pattern>/js/PostConfig.js</url-pattern>
+    <url-pattern>/plugins/semantic-zoom.js</url-pattern>
+    <url-pattern>/plugins/lesson-scenarios.js</url-pattern>
+    <url-pattern>/plugins/atlas-details.js</url-pattern>
+  </filter-mapping>

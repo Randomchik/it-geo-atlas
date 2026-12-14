@@ -1,0 +1,29 @@
+{
+  "description": "Engineering Atlas · проверка правок карт через apply_patch",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^apply_patch$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -B \"$(git rev-parse --show-toplevel)/atlas_tools/hook.py\"",
+            "timeout": 8
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^apply_patch$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -B \"$(git rev-parse --show-toplevel)/atlas_tools/hook.py\"",
+            "timeout": 8
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,3973 @@
+{
+  "version": "2.0",
+  "status": "proposed",
+  "sources": {
+    "base": {
+      "path": "atlas_tools/fixtures/master-03/before.drawio",
+      "sha256": "ceee9d1a9d15066a0f615b8a14de5070f3636539676c7721787e82323c3dc018"
+    },
+    "registry": {
+      "path": "atlas-domains.json",
+      "sha256": "dd1210429229e60ff901e58f5e886034b8bfc1e8d7c697914dc971b03f5102c5"
+    },
+    "net": {
+      "path": "atlas_tools/fixtures/geography-1213-draft/draft.drawio",
+      "sha256": "87f4b8e3d69a6be64da97dd6034757ce41ab4cfd1eac7b163d941a071ee9367f"
+    },
+    "orders": {
+      "path": "atlas_tools/fixtures/orders-reviewed/draft.drawio",
+      "sha256": "78e99a527b2de0916235656c992e7172e692cb901488e5d82c40969d1b36f6a0"
+    }
+  },
+  "levels": [
+    {
+      "name": "Система",
+      "question": "Как части системы вместе обеспечивают результат?",
+      "unit": "Роли, сервисы и целые площадки.",
+      "actors": "Клиент, API, брокер, две площадки.",
+      "counter": "Географическая репликация видна здесь, конкретный узел на L1."
+    },
+    {
+      "name": "Облако",
+      "question": "Как внутри площадки разместить и связать экземпляры?",
+      "unit": "Пул, реплика, узел, зона отказа, сетевой маршрут.",
+      "actors": "Балансировщик, контроллер, стойка, FIB.",
+      "counter": "Выбор хоста здесь. Выбор процесса на машине относится к L2."
+    },
+    {
+      "name": "Хост",
+      "question": "Что совместно работает на одной машине?",
+      "unit": "VM, контейнеры, процессы и их ресурсные требования.",
+      "actors": "HAProxy, Nginx, агент и Python workers.",
+      "counter": "Потребность в ядрах здесь, списание бюджета ОС на L4."
+    },
+    {
+      "name": "Программа",
+      "question": "Как устроена программа и что меняет код?",
+      "unit": "Компонент, алгоритм, интерфейс или структура данных.",
+      "actors": "React, middleware, обработчик, план запроса.",
+      "counter": "Смысл await в коде здесь. Возобновление задачи средой на L4."
+    },
+    {
+      "name": "Runtime и ОС",
+      "question": "Как код получает управление и ресурсы?",
+      "unit": "Состояние среды языка, системный вызов и механизм ядра.",
+      "actors": "Event loop, сокет, планировщик, виртуальная память.",
+      "counter": "Очередь драйвера здесь. Передача DMA устройством на L5."
+    },
+    {
+      "name": "Оборудование",
+      "question": "Какая физическая работа происходит?",
+      "unit": "Устройство, вычислительный блок, физическая память.",
+      "actors": "CPU, NIC, DMA, кэш процессора, SSD.",
+      "counter": "Число физических ядер не определяет лимит CPU группы."
+    }
+  ],
+  "domains": [
+    {
+      "id": "client",
+      "name": "Клиент и UI",
+      "axisX": 1024,
+      "owner": "Браузер и UI владеют документом, состоянием представления и кадром",
+      "boundary": "Очередь microtask исполняет runtime",
+      "mechanisms": [
+        "обновление дерева",
+        "композиция кадра"
+      ],
+      "neighbors": [
+        "identity",
+        "edge",
+        "network",
+        "application",
+        "runtime",
+        "concurrency",
+        "hardware"
+      ]
+    },
+    {
+      "id": "identity",
+      "name": "Доступ",
+      "axisX": 3072,
+      "owner": "Проверяющий хранит идентичность, права и решение о допуске субъекта",
+      "boundary": "Правило фильтра пакета ведёт network, бюджет проекта — capacity",
+      "mechanisms": [
+        "проверка токена",
+        "обновление сессии"
+      ],
+      "neighbors": [
+        "edge",
+        "application",
+        "build",
+        "isolation",
+        "client"
+      ]
+    },
+    {
+      "id": "edge",
+      "name": "Вход и прокси",
+      "axisX": 5120,
+      "owner": "Прокси владеет входной сессией и выбором upstream",
+      "boundary": "Перенос байтов принадлежит network, ограничение общей работы — concurrency",
+      "mechanisms": [
+        "терминация TLS",
+        "выбор backend"
+      ],
+      "neighbors": [
+        "network",
+        "application",
+        "concurrency",
+        "client",
+        "identity"
+      ]
+    },
+    {
+      "id": "network",
+      "name": "Сеть",
+      "axisX": 7168,
+      "owner": "Маршрутизатор и стек поддерживают путь и транспортное состояние",
+      "boundary": "Разбор метода ведёт application, действия контроллера NIC — hardware",
+      "mechanisms": [
+        "анонс маршрута",
+        "приём TCP"
+      ],
+      "neighbors": [
+        "application",
+        "isolation",
+        "execution",
+        "hardware",
+        "infrastructure",
+        "client",
+        "edge"
+      ]
+    },
+    {
+      "id": "application",
+      "name": "Приложение",
+      "axisX": 9216,
+      "owner": "Обработчик определяет семантику операции и управляет состоянием вызова",
+      "boundary": "Видимость записей ведёт storage. Конкуренция за общую запись связывает с concurrency",
+      "mechanisms": [
+        "маршрутизация запроса",
+        "сериализация"
+      ],
+      "neighbors": [
+        "concurrency",
+        "messaging",
+        "processing",
+        "storage",
+        "telemetry",
+        "runtime",
+        "isolation",
+        "orchestration",
+        "client",
+        "identity",
+        "edge",
+        "network"
+      ]
+    },
+    {
+      "id": "concurrency",
+      "name": "Конкурентность",
+      "axisX": 11264,
+      "owner": "Участники протокола согласуют доступ, порядок и число одновременно разрешённых работ",
+      "boundary": "Место очереди и конкретный исполнитель остаются у владельца. Здесь сравниваем гарантии координации",
+      "mechanisms": [
+        "взаимное исключение",
+        "ограничение числа задач"
+      ],
+      "neighbors": [
+        "messaging",
+        "processing",
+        "storage",
+        "runtime",
+        "execution",
+        "hardware",
+        "orchestration",
+        "client",
+        "edge",
+        "application"
+      ]
+    },
+    {
+      "id": "messaging",
+      "name": "Сообщения",
+      "axisX": 13312,
+      "owner": "Брокер и потребитель управляют подтверждениями, смещениями и повторной доставкой",
+      "boundary": "Облачная Queue с бюджетом относится к capacity. Смысл повторной операции определяет application",
+      "mechanisms": [
+        "ACK",
+        "повтор чтения"
+      ],
+      "neighbors": [
+        "processing",
+        "storage",
+        "telemetry",
+        "application",
+        "concurrency"
+      ]
+    },
+    {
+      "id": "processing",
+      "name": "Обработка данных",
+      "axisX": 15360,
+      "owner": "Вычислитель ведёт план, промежуточные наборы и прогресс преобразования",
+      "boundary": "Долговечность исходных строк относится к storage. Сумма как часть логики ручки — application",
+      "mechanisms": [
+        "агрегация",
+        "соединение наборов"
+      ],
+      "neighbors": [
+        "storage",
+        "telemetry",
+        "runtime",
+        "execution",
+        "application",
+        "concurrency",
+        "messaging"
+      ]
+    },
+    {
+      "id": "storage",
+      "name": "Хранение",
+      "axisX": 17408,
+      "owner": "Держатель данных отвечает за записи, их копии, сохранность и видимость",
+      "boundary": "Физическое устройство ведёт hardware. Состав плана запроса — processing",
+      "mechanisms": [
+        "MVCC",
+        "инвалидация"
+      ],
+      "neighbors": [
+        "execution",
+        "hardware",
+        "orchestration",
+        "application",
+        "concurrency",
+        "messaging",
+        "processing"
+      ]
+    },
+    {
+      "id": "telemetry",
+      "name": "Наблюдаемость",
+      "axisX": 19456,
+      "owner": "Инструментация и коллектор управляют контекстом трассы и рядами измерений",
+      "boundary": "Причину ожидания потока объясняет execution",
+      "mechanisms": [
+        "сопоставление span",
+        "сбор метрик"
+      ],
+      "neighbors": [
+        "runtime",
+        "execution",
+        "orchestration",
+        "application",
+        "messaging",
+        "processing"
+      ]
+    },
+    {
+      "id": "runtime",
+      "name": "Runtime языка",
+      "axisX": 21504,
+      "owner": "Интерпретатор или движок управляет объектами языка и очередью готовых задач",
+      "boundary": "Выбор потока ведёт execution, контейнер — isolation",
+      "mechanisms": [
+        "сборка мусора",
+        "возобновление coroutine"
+      ],
+      "neighbors": [
+        "isolation",
+        "execution",
+        "client",
+        "application",
+        "concurrency",
+        "processing",
+        "telemetry"
+      ]
+    },
+    {
+      "id": "isolation",
+      "name": "Изоляция",
+      "axisX": 23552,
+      "owner": "Контейнерная среда или гипервизор задаёт границы окружения и видимости ресурсов",
+      "boundary": "GC и цикл событий у runtime. Учёт CPU у execution",
+      "mechanisms": [
+        "запуск контейнера",
+        "разделение namespace"
+      ],
+      "neighbors": [
+        "execution",
+        "hardware",
+        "orchestration",
+        "build",
+        "identity",
+        "network",
+        "application",
+        "runtime"
+      ]
+    },
+    {
+      "id": "execution",
+      "name": "Ресурсы ОС",
+      "axisX": 25600,
+      "owner": "ОС ведёт состояние задач, память и бюджеты исполнения",
+      "boundary": "Резерв проекта у capacity. Физика устройства у hardware",
+      "mechanisms": [
+        "планирование потоков",
+        "возврат страниц"
+      ],
+      "neighbors": [
+        "hardware",
+        "capacity",
+        "network",
+        "concurrency",
+        "processing",
+        "storage",
+        "telemetry",
+        "runtime",
+        "isolation"
+      ]
+    },
+    {
+      "id": "hardware",
+      "name": "Устройства",
+      "axisX": 27648,
+      "owner": "Процессор, память и контроллеры хранят физическое состояние и выполняют операции",
+      "boundary": "Драйвер у execution или network. Ёмкость стойки у infrastructure",
+      "mechanisms": [
+        "DMA",
+        "исполнение инструкции"
+      ],
+      "neighbors": [
+        "infrastructure",
+        "client",
+        "network",
+        "concurrency",
+        "storage",
+        "isolation",
+        "execution"
+      ]
+    },
+    {
+      "id": "infrastructure",
+      "name": "Площадка",
+      "axisX": 29696,
+      "owner": "Инвентарь описывает ёмкость и границы физического отказа",
+      "boundary": "Назначение реплики на узел ведёт orchestration",
+      "mechanisms": [
+        "компоновка стоек",
+        "проверка вместимости"
+      ],
+      "neighbors": [
+        "orchestration",
+        "capacity",
+        "network",
+        "hardware"
+      ]
+    },
+    {
+      "id": "orchestration",
+      "name": "Оркестрация",
+      "axisX": 31744,
+      "owner": "Контроллер и агент владеют желаемым состоянием, назначениями и отчётами",
+      "boundary": "Принятый образ публикует build. Локальную изоляцию обеспечивает isolation",
+      "mechanisms": [
+        "назначение на узел",
+        "восстановление числа копий"
+      ],
+      "neighbors": [
+        "capacity",
+        "build",
+        "application",
+        "concurrency",
+        "storage",
+        "telemetry",
+        "isolation",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "capacity",
+      "name": "Бюджеты",
+      "axisX": 33792,
+      "owner": "Продукт и служба учёта владеют квотами и резервами",
+      "boundary": "Лимит работающей группы учитывает execution",
+      "mechanisms": [
+        "допуск по квоте",
+        "возврат резерва"
+      ],
+      "neighbors": [
+        "build",
+        "execution",
+        "infrastructure",
+        "orchestration"
+      ]
+    },
+    {
+      "id": "build",
+      "name": "Поставка",
+      "axisX": 35840,
+      "owner": "CI и реестр хранят происхождение, версию и состояние выпуска артефакта",
+      "boundary": "Поддержание реплик ведёт orchestration",
+      "mechanisms": [
+        "сборка",
+        "продвижение релиза"
+      ],
+      "neighbors": [
+        "identity",
+        "isolation",
+        "orchestration",
+        "capacity"
+      ]
+    }
+  ],
+  "areas": [
+    {
+      "id": "client.0",
+      "domain": "client",
+      "lod": 0,
+      "x": 104,
+      "y": 280,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        1024,
+        380
+      ],
+      "slots": [
+        {
+          "label": "Сценарий пользователя",
+          "y": 280,
+          "refs": [
+            {
+              "source": "orders",
+              "id": "orders-client",
+              "lod": 3
+            },
+            {
+              "source": "orders",
+              "id": "orders-response-lb-client",
+              "lod": 3
+            }
+          ]
+        },
+        {
+          "label": null,
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "identity.0",
+        "edge.0",
+        "network.0",
+        "application.0",
+        "concurrency.0"
+      ],
+      "up": null,
+      "down": "client.2"
+    },
+    {
+      "id": "client.2",
+      "domain": "client",
+      "lod": 2,
+      "x": 104,
+      "y": 280,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        1024,
+        380
+      ],
+      "slots": [
+        {
+          "label": "Процессы браузера и вкладки",
+          "y": 280,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "edge.2",
+        "network.2",
+        "application.2",
+        "concurrency.2",
+        "runtime.2",
+        "hardware.2"
+      ],
+      "up": "client.0",
+      "down": "client.3"
+    },
+    {
+      "id": "client.3",
+      "domain": "client",
+      "lod": 3,
+      "x": 104,
+      "y": 280,
+      "w": 1840,
+      "h": 6160,
+      "entry": [
+        1024,
+        380
+      ],
+      "slots": [
+        {
+          "label": "React и состояние компонентов",
+          "y": 280,
+          "refs": []
+        },
+        {
+          "label": "DOM, layout и отрисовка",
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": "HTTP-кэш браузера",
+          "y": 2840,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 4120,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 5400,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "identity.3",
+        "edge.3",
+        "network.3",
+        "application.3",
+        "concurrency.3",
+        "runtime.3"
+      ],
+      "up": "client.2",
+      "down": "client.4"
+    },
+    {
+      "id": "client.4",
+      "domain": "client",
+      "lod": 4,
+      "x": 104,
+      "y": 280,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        1024,
+        380
+      ],
+      "slots": [
+        {
+          "label": "Кадр и очереди браузера",
+          "y": 280,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "network.4",
+        "concurrency.4",
+        "runtime.4"
+      ],
+      "up": "client.3",
+      "down": null
+    },
+    {
+      "id": "identity.0",
+      "domain": "identity",
+      "lod": 0,
+      "x": 2152,
+      "y": 1560,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        3072,
+        1660
+      ],
+      "slots": [
+        {
+          "label": "Кто имеет доступ",
+          "y": 1560,
+          "refs": [
+            {
+              "source": "base",
+              "id": "acl",
+              "lod": 0
+            },
+            {
+              "source": "base",
+              "id": "cloud-service-perms",
+              "lod": 0
+            }
+          ]
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 4120,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "client.0",
+        "edge.0",
+        "application.0",
+        "build.0"
+      ],
+      "up": null,
+      "down": "identity.1"
+    },
+    {
+      "id": "identity.1",
+      "domain": "identity",
+      "lod": 1,
+      "x": 2152,
+      "y": 1560,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        3072,
+        1660
+      ],
+      "slots": [
+        {
+          "label": "Права сервиса и политики",
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 4120,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "edge.1",
+        "application.1",
+        "isolation.1",
+        "build.1"
+      ],
+      "up": "identity.0",
+      "down": "identity.3"
+    },
+    {
+      "id": "identity.3",
+      "domain": "identity",
+      "lod": 3,
+      "x": 2152,
+      "y": 1560,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        3072,
+        1660
+      ],
+      "slots": [
+        {
+          "label": "Токен, подпись и сессия",
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 4120,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "client.3",
+        "edge.3",
+        "application.3",
+        "build.3"
+      ],
+      "up": "identity.1",
+      "down": null
+    },
+    {
+      "id": "edge.0",
+      "domain": "edge",
+      "lod": 0,
+      "x": 4200,
+      "y": 280,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        5120,
+        380
+      ],
+      "slots": [
+        {
+          "label": "Внешний вход и TLS",
+          "y": 280,
+          "refs": [
+            {
+              "source": "orders",
+              "id": "orders-lb",
+              "lod": 3
+            },
+            {
+              "source": "base",
+              "id": "protocol-tls-proxy",
+              "lod": 3
+            },
+            {
+              "source": "base",
+              "id": "protocol-tls-server",
+              "lod": 3
+            }
+          ]
+        },
+        {
+          "label": null,
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "client.0",
+        "identity.0",
+        "network.0",
+        "application.0",
+        "concurrency.0"
+      ],
+      "up": null,
+      "down": "edge.1"
+    },
+    {
+      "id": "edge.1",
+      "domain": "edge",
+      "lod": 1,
+      "x": 4200,
+      "y": 280,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        5120,
+        380
+      ],
+      "slots": [
+        {
+          "label": "Балансировщик и пул реплик",
+          "y": 280,
+          "refs": [
+            {
+              "source": "orders",
+              "id": "orders-lb",
+              "lod": 3
+            },
+            {
+              "source": "orders",
+              "id": "orders-host-a",
+              "lod": 3
+            },
+            {
+              "source": "orders",
+              "id": "orders-host-b",
+              "lod": 3
+            }
+          ]
+        },
+        {
+          "label": null,
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "identity.1",
+        "network.1",
+        "application.1",
+        "concurrency.1"
+      ],
+      "up": "edge.0",
+      "down": "edge.2"
+    },
+    {
+      "id": "edge.2",
+      "domain": "edge",
+      "lod": 2,
+      "x": 4200,
+      "y": 280,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        5120,
+        380
+      ],
+      "slots": [
+        {
+          "label": "HAProxy и Nginx на хосте",
+          "y": 280,
+          "refs": [
+            {
+              "source": "base",
+              "id": "protocol-tls-proxy",
+              "lod": 3
+            }
+          ]
+        },
+        {
+          "label": null,
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "client.2",
+        "network.2",
+        "application.2",
+        "concurrency.2"
+      ],
+      "up": "edge.1",
+      "down": "edge.3"
+    },
+    {
+      "id": "edge.3",
+      "domain": "edge",
+      "lod": 3,
+      "x": 4200,
+      "y": 280,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        5120,
+        380
+      ],
+      "slots": [
+        {
+          "label": "Правила proxy и фильтры",
+          "y": 280,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "client.3",
+        "identity.3",
+        "network.3",
+        "application.3",
+        "concurrency.3"
+      ],
+      "up": "edge.2",
+      "down": null
+    },
+    {
+      "id": "network.0",
+      "domain": "network",
+      "lod": 0,
+      "x": 6248,
+      "y": 280,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        7168,
+        380
+      ],
+      "slots": [
+        {
+          "label": "Связность площадок и DNS",
+          "y": 280,
+          "refs": [
+            {
+              "source": "base",
+              "id": "network-fabric-network-vocabulary",
+              "lod": 2
+            }
+          ]
+        },
+        {
+          "label": null,
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "client.0",
+        "edge.0",
+        "application.0",
+        "infrastructure.0"
+      ],
+      "up": null,
+      "down": "network.1"
+    },
+    {
+      "id": "network.1",
+      "domain": "network",
+      "lod": 1,
+      "x": 6248,
+      "y": 280,
+      "w": 1840,
+      "h": 4880,
+      "entry": [
+        7168,
+        380
+      ],
+      "slots": [
+        {
+          "label": "BGP, FIB и переезд IP",
+          "y": 280,
+          "refs": [
+            {
+              "source": "base",
+              "id": "network-relocation-branch-title",
+              "lod": 2
+            },
+            {
+              "source": "net",
+              "id": "geo-network-2",
+              "lod": 2
+            },
+            {
+              "source": "base",
+              "id": "network-relocation-bgp",
+              "lod": 2
+            },
+            {
+              "source": "base",
+              "id": "network-relocation-fib",
+              "lod": 2
+            },
+            {
+              "source": "base",
+              "id": "network-relocation-new-host",
+              "lod": 2
+            }
+          ]
+        },
+        {
+          "label": "Фабрика и overlay",
+          "y": 1560,
+          "refs": [
+            {
+              "source": "base",
+              "id": "network-fabric-fabric",
+              "lod": 2
+            },
+            {
+              "source": "base",
+              "id": "network-fabric-underlay-overlay",
+              "lod": 2
+            }
+          ]
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 4120,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "edge.1",
+        "application.1",
+        "isolation.1",
+        "infrastructure.1"
+      ],
+      "up": "network.0",
+      "down": "network.2"
+    },
+    {
+      "id": "network.2",
+      "domain": "network",
+      "lod": 2,
+      "x": 6248,
+      "y": 280,
+      "w": 1840,
+      "h": 4880,
+      "entry": [
+        7168,
+        380
+      ],
+      "slots": [
+        {
+          "label": "Путь пакета на хосте",
+          "y": 280,
+          "refs": [
+            {
+              "source": "base",
+              "id": "network-packet-branch-title",
+              "lod": 3
+            },
+            {
+              "source": "net",
+              "id": "geo-network-3",
+              "lod": 3
+            },
+            {
+              "source": "base",
+              "id": "network-packet-socket",
+              "lod": 3
+            }
+          ]
+        },
+        {
+          "label": "Старое соединение и новый SYN",
+          "y": 1560,
+          "refs": [
+            {
+              "source": "net",
+              "id": "network-relocation-linked-old-data",
+              "lod": 3
+            },
+            {
+              "source": "net",
+              "id": "network-relocation-linked-syn",
+              "lod": 3
+            }
+          ]
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 4120,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "client.2",
+        "edge.2",
+        "application.2",
+        "isolation.2",
+        "execution.2",
+        "hardware.2",
+        "infrastructure.2"
+      ],
+      "up": "network.1",
+      "down": "network.3"
+    },
+    {
+      "id": "network.3",
+      "domain": "network",
+      "lod": 3,
+      "x": 6248,
+      "y": 280,
+      "w": 1840,
+      "h": 4880,
+      "entry": [
+        7168,
+        380
+      ],
+      "slots": [
+        {
+          "label": "Функции OSI",
+          "y": 280,
+          "refs": [
+            {
+              "source": "base",
+              "id": "osi-branch-title",
+              "lod": 3
+            },
+            {
+              "source": "base",
+              "id": "osi-l1",
+              "lod": 3
+            },
+            {
+              "source": "base",
+              "id": "osi-l7",
+              "lod": 3
+            }
+          ]
+        },
+        {
+          "label": "Потоки HTTP и потери",
+          "y": 1560,
+          "refs": [
+            {
+              "source": "net",
+              "id": "pv-http",
+              "lod": 3
+            },
+            {
+              "source": "base",
+              "id": "protocol-http-2",
+              "lod": 3
+            },
+            {
+              "source": "base",
+              "id": "protocol-http-3",
+              "lod": 3
+            }
+          ]
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 4120,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "client.3",
+        "edge.3",
+        "application.3"
+      ],
+      "up": "network.2",
+      "down": "network.4"
+    },
+    {
+      "id": "network.4",
+      "domain": "network",
+      "lod": 4,
+      "x": 6248,
+      "y": 280,
+      "w": 1840,
+      "h": 6160,
+      "entry": [
+        7168,
+        380
+      ],
+      "slots": [
+        {
+          "label": "Сокет, буфер и recv",
+          "y": 280,
+          "refs": [
+            {
+              "source": "base",
+              "id": "network-receive-buffer",
+              "lod": 3
+            },
+            {
+              "source": "base",
+              "id": "network-receive-recv",
+              "lod": 3
+            }
+          ]
+        },
+        {
+          "label": "TCP, UDP и QUIC",
+          "y": 1560,
+          "refs": [
+            {
+              "source": "base",
+              "id": "protocol-transport-tcp",
+              "lod": 3
+            },
+            {
+              "source": "base",
+              "id": "protocol-transport-quic",
+              "lod": 3
+            }
+          ]
+        },
+        {
+          "label": "Фильтры и драйвер",
+          "y": 2840,
+          "refs": [
+            {
+              "source": "base",
+              "id": "network-packet-hooks-table",
+              "lod": 3
+            },
+            {
+              "source": "base",
+              "id": "network-packet-policy-overlay",
+              "lod": 3
+            }
+          ]
+        },
+        {
+          "label": null,
+          "y": 4120,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 5400,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "client.4",
+        "isolation.4",
+        "execution.4"
+      ],
+      "up": "network.3",
+      "down": "network.5"
+    },
+    {
+      "id": "network.5",
+      "domain": "network",
+      "lod": 5,
+      "x": 6248,
+      "y": 280,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        7168,
+        380
+      ],
+      "slots": [
+        {
+          "label": "Приём на NIC",
+          "y": 280,
+          "refs": [
+            {
+              "source": "base",
+              "id": "network-receive-nic",
+              "lod": 3
+            }
+          ]
+        },
+        {
+          "label": null,
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "hardware.5"
+      ],
+      "up": "network.4",
+      "down": null
+    },
+    {
+      "id": "application.0",
+      "domain": "application",
+      "lod": 0,
+      "x": 8296,
+      "y": 280,
+      "w": 1840,
+      "h": 4880,
+      "entry": [
+        9216,
+        380
+      ],
+      "slots": [
+        {
+          "label": "Контракт API и обратный путь",
+          "y": 280,
+          "refs": [
+            {
+              "source": "orders",
+              "id": "orders-api-a",
+              "lod": 3
+            },
+            {
+              "source": "orders",
+              "id": "orders-db",
+              "lod": 3
+            },
+            {
+              "source": "orders",
+              "id": "orders-api-json-a",
+              "lod": 3
+            }
+          ]
+        },
+        {
+          "label": "Повторы и идемпотентность",
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 4120,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "client.0",
+        "identity.0",
+        "edge.0",
+        "network.0",
+        "concurrency.0",
+        "messaging.0",
+        "processing.0",
+        "storage.0",
+        "telemetry.0",
+        "orchestration.0"
+      ],
+      "up": null,
+      "down": "application.1"
+    },
+    {
+      "id": "application.1",
+      "domain": "application",
+      "lod": 1,
+      "x": 8296,
+      "y": 280,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        9216,
+        380
+      ],
+      "slots": [
+        {
+          "label": "Реплики на разных хостах",
+          "y": 280,
+          "refs": [
+            {
+              "source": "orders",
+              "id": "orders-host-a",
+              "lod": 3
+            },
+            {
+              "source": "orders",
+              "id": "orders-host-b",
+              "lod": 3
+            }
+          ]
+        },
+        {
+          "label": null,
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "identity.1",
+        "edge.1",
+        "network.1",
+        "concurrency.1",
+        "messaging.1",
+        "processing.1",
+        "storage.1",
+        "telemetry.1",
+        "isolation.1",
+        "orchestration.1"
+      ],
+      "up": "application.0",
+      "down": "application.2"
+    },
+    {
+      "id": "application.2",
+      "domain": "application",
+      "lod": 2,
+      "x": 8296,
+      "y": 280,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        9216,
+        380
+      ],
+      "slots": [
+        {
+          "label": "Состав процессов API",
+          "y": 280,
+          "refs": [
+            {
+              "source": "base",
+              "id": "host-process",
+              "lod": 3
+            },
+            {
+              "source": "orders",
+              "id": "orders-api-a",
+              "lod": 3
+            },
+            {
+              "source": "orders",
+              "id": "orders-api-b",
+              "lod": 3
+            }
+          ]
+        },
+        {
+          "label": null,
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "client.2",
+        "edge.2",
+        "network.2",
+        "concurrency.2",
+        "messaging.2",
+        "processing.2",
+        "storage.2",
+        "telemetry.2",
+        "runtime.2",
+        "isolation.2",
+        "orchestration.2"
+      ],
+      "up": "application.1",
+      "down": "application.3"
+    },
+    {
+      "id": "application.3",
+      "domain": "application",
+      "lod": 3,
+      "x": 8296,
+      "y": 280,
+      "w": 1840,
+      "h": 7440,
+      "entry": [
+        9216,
+        380
+      ],
+      "slots": [
+        {
+          "label": "Обработчик и JSON",
+          "y": 280,
+          "refs": [
+            {
+              "source": "orders",
+              "id": "orders-latency-observation",
+              "lod": 3
+            },
+            {
+              "source": "orders",
+              "id": "orders-api-a",
+              "lod": 3
+            }
+          ]
+        },
+        {
+          "label": "HTTP, ASGI и middleware",
+          "y": 1560,
+          "refs": [
+            {
+              "source": "base",
+              "id": "network-receive-parser",
+              "lod": 3
+            },
+            {
+              "source": "base",
+              "id": "network-receive-asgi",
+              "lod": 3
+            },
+            {
+              "source": "net",
+              "id": "pv-app",
+              "lod": 3
+            }
+          ]
+        },
+        {
+          "label": "Структуры данных и сложность",
+          "y": 2840,
+          "refs": []
+        },
+        {
+          "label": "Языковые конструкции и типы",
+          "y": 4120,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 5400,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 6680,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "client.3",
+        "identity.3",
+        "edge.3",
+        "network.3",
+        "concurrency.3",
+        "messaging.3",
+        "processing.3",
+        "storage.3",
+        "telemetry.3",
+        "runtime.3"
+      ],
+      "up": "application.2",
+      "down": null
+    },
+    {
+      "id": "concurrency.0",
+      "domain": "concurrency",
+      "lod": 0,
+      "x": 10344,
+      "y": 280,
+      "w": 1840,
+      "h": 4880,
+      "entry": [
+        11264,
+        380
+      ],
+      "slots": [
+        {
+          "label": "Конкурирующие записи и координация",
+          "y": 280,
+          "refs": []
+        },
+        {
+          "label": "Лидер и аренда",
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 4120,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "client.0",
+        "edge.0",
+        "application.0",
+        "messaging.0",
+        "processing.0",
+        "storage.0",
+        "orchestration.0"
+      ],
+      "up": null,
+      "down": "concurrency.1"
+    },
+    {
+      "id": "concurrency.1",
+      "domain": "concurrency",
+      "lod": 1,
+      "x": 10344,
+      "y": 280,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        11264,
+        380
+      ],
+      "slots": [
+        {
+          "label": "Лимит работ в пуле реплик",
+          "y": 280,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "edge.1",
+        "application.1",
+        "messaging.1",
+        "processing.1",
+        "storage.1",
+        "orchestration.1"
+      ],
+      "up": "concurrency.0",
+      "down": "concurrency.2"
+    },
+    {
+      "id": "concurrency.2",
+      "domain": "concurrency",
+      "lod": 2,
+      "x": 10344,
+      "y": 280,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        11264,
+        380
+      ],
+      "slots": [
+        {
+          "label": "Пул workers и параллелизм",
+          "y": 280,
+          "refs": [
+            {
+              "source": "orders",
+              "id": "orders-api-a",
+              "lod": 3
+            },
+            {
+              "source": "orders",
+              "id": "orders-api-b",
+              "lod": 3
+            }
+          ]
+        },
+        {
+          "label": null,
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "client.2",
+        "edge.2",
+        "application.2",
+        "messaging.2",
+        "processing.2",
+        "storage.2",
+        "runtime.2",
+        "execution.2",
+        "hardware.2",
+        "orchestration.2"
+      ],
+      "up": "concurrency.1",
+      "down": "concurrency.3"
+    },
+    {
+      "id": "concurrency.3",
+      "domain": "concurrency",
+      "lod": 3,
+      "x": 10344,
+      "y": 280,
+      "w": 1840,
+      "h": 4880,
+      "entry": [
+        11264,
+        380
+      ],
+      "slots": [
+        {
+          "label": "Синхронизация, гонки и блокировки",
+          "y": 280,
+          "refs": []
+        },
+        {
+          "label": "Отмена и границы задач",
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 4120,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "client.3",
+        "edge.3",
+        "application.3",
+        "messaging.3",
+        "processing.3",
+        "storage.3",
+        "runtime.3"
+      ],
+      "up": "concurrency.2",
+      "down": "concurrency.4"
+    },
+    {
+      "id": "concurrency.4",
+      "domain": "concurrency",
+      "lod": 4,
+      "x": 10344,
+      "y": 280,
+      "w": 1840,
+      "h": 4880,
+      "entry": [
+        11264,
+        380
+      ],
+      "slots": [
+        {
+          "label": "Кооперативность и вытеснение",
+          "y": 280,
+          "refs": [
+            {
+              "source": "base",
+              "id": "network-receive-loop",
+              "lod": 3
+            },
+            {
+              "source": "base",
+              "id": "cpu-thread",
+              "lod": 4
+            }
+          ]
+        },
+        {
+          "label": "Ожидание и пробуждение",
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 4120,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "client.4",
+        "processing.4",
+        "storage.4",
+        "runtime.4",
+        "execution.4"
+      ],
+      "up": "concurrency.3",
+      "down": "concurrency.5"
+    },
+    {
+      "id": "concurrency.5",
+      "domain": "concurrency",
+      "lod": 5,
+      "x": 10344,
+      "y": 280,
+      "w": 1840,
+      "h": 4880,
+      "entry": [
+        11264,
+        380
+      ],
+      "slots": [
+        {
+          "label": "Атомарность и когерентность",
+          "y": 280,
+          "refs": []
+        },
+        {
+          "label": "Параллельное исполнение",
+          "y": 1560,
+          "refs": [
+            {
+              "source": "base",
+              "id": "machine-execution-cpu",
+              "lod": 4
+            }
+          ]
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 4120,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "storage.5",
+        "hardware.5"
+      ],
+      "up": "concurrency.4",
+      "down": null
+    },
+    {
+      "id": "messaging.0",
+      "domain": "messaging",
+      "lod": 0,
+      "x": 12392,
+      "y": 1560,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        13312,
+        1660
+      ],
+      "slots": [
+        {
+          "label": "События и гарантии доставки",
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 4120,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "application.0",
+        "concurrency.0",
+        "processing.0",
+        "storage.0",
+        "telemetry.0"
+      ],
+      "up": null,
+      "down": "messaging.1"
+    },
+    {
+      "id": "messaging.1",
+      "domain": "messaging",
+      "lod": 1,
+      "x": 12392,
+      "y": 1560,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        13312,
+        1660
+      ],
+      "slots": [
+        {
+          "label": "Размещение партиций и реплик",
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 4120,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "application.1",
+        "concurrency.1",
+        "processing.1",
+        "storage.1",
+        "telemetry.1"
+      ],
+      "up": "messaging.0",
+      "down": "messaging.2"
+    },
+    {
+      "id": "messaging.2",
+      "domain": "messaging",
+      "lod": 2,
+      "x": 12392,
+      "y": 1560,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        13312,
+        1660
+      ],
+      "slots": [
+        {
+          "label": "Процесс брокера и потребители",
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 4120,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "application.2",
+        "concurrency.2",
+        "processing.2",
+        "storage.2",
+        "telemetry.2"
+      ],
+      "up": "messaging.1",
+      "down": "messaging.3"
+    },
+    {
+      "id": "messaging.3",
+      "domain": "messaging",
+      "lod": 3,
+      "x": 12392,
+      "y": 1560,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        13312,
+        1660
+      ],
+      "slots": [
+        {
+          "label": "Подтверждение, повтор и backpressure",
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 4120,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "application.3",
+        "concurrency.3",
+        "processing.3",
+        "storage.3",
+        "telemetry.3"
+      ],
+      "up": "messaging.2",
+      "down": null
+    },
+    {
+      "id": "processing.0",
+      "domain": "processing",
+      "lod": 0,
+      "x": 14440,
+      "y": 280,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        15360,
+        380
+      ],
+      "slots": [
+        {
+          "label": "Пакетная и потоковая обработка",
+          "y": 280,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "application.0",
+        "concurrency.0",
+        "messaging.0",
+        "storage.0",
+        "telemetry.0"
+      ],
+      "up": null,
+      "down": "processing.1"
+    },
+    {
+      "id": "processing.1",
+      "domain": "processing",
+      "lod": 1,
+      "x": 14440,
+      "y": 280,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        15360,
+        380
+      ],
+      "slots": [
+        {
+          "label": "Распределение запроса между узлами",
+          "y": 280,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "application.1",
+        "concurrency.1",
+        "messaging.1",
+        "storage.1",
+        "telemetry.1"
+      ],
+      "up": "processing.0",
+      "down": "processing.2"
+    },
+    {
+      "id": "processing.2",
+      "domain": "processing",
+      "lod": 2,
+      "x": 14440,
+      "y": 280,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        15360,
+        380
+      ],
+      "slots": [
+        {
+          "label": "Вычислители и рабочая память",
+          "y": 280,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "application.2",
+        "concurrency.2",
+        "messaging.2",
+        "storage.2",
+        "telemetry.2",
+        "runtime.2",
+        "execution.2"
+      ],
+      "up": "processing.1",
+      "down": "processing.3"
+    },
+    {
+      "id": "processing.3",
+      "domain": "processing",
+      "lod": 3,
+      "x": 14440,
+      "y": 280,
+      "w": 1840,
+      "h": 6160,
+      "entry": [
+        15360,
+        380
+      ],
+      "slots": [
+        {
+          "label": "План запроса и выбор доступа",
+          "y": 280,
+          "refs": []
+        },
+        {
+          "label": "Hash join и агрегаты",
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": "Окна и состояние потока",
+          "y": 2840,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 4120,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 5400,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "application.3",
+        "concurrency.3",
+        "messaging.3",
+        "storage.3",
+        "telemetry.3",
+        "runtime.3"
+      ],
+      "up": "processing.2",
+      "down": "processing.4"
+    },
+    {
+      "id": "processing.4",
+      "domain": "processing",
+      "lod": 4,
+      "x": 14440,
+      "y": 280,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        15360,
+        380
+      ],
+      "slots": [
+        {
+          "label": "Буферы, сброс на диск и векторизация",
+          "y": 280,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "concurrency.4",
+        "storage.4",
+        "telemetry.4",
+        "runtime.4",
+        "execution.4"
+      ],
+      "up": "processing.3",
+      "down": null
+    },
+    {
+      "id": "storage.0",
+      "domain": "storage",
+      "lod": 0,
+      "x": 16488,
+      "y": 280,
+      "w": 1840,
+      "h": 4880,
+      "entry": [
+        17408,
+        380
+      ],
+      "slots": [
+        {
+          "label": "Сервис БД, договор и видимость",
+          "y": 280,
+          "refs": [
+            {
+              "source": "base",
+              "id": "cassandra",
+              "lod": 1
+            },
+            {
+              "source": "orders",
+              "id": "orders-db",
+              "lod": 3
+            }
+          ]
+        },
+        {
+          "label": "Общий кэш",
+          "y": 1560,
+          "refs": [
+            {
+              "source": "orders",
+              "id": "orders-shared-cache",
+              "lod": 3
+            }
+          ]
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 4120,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "application.0",
+        "concurrency.0",
+        "messaging.0",
+        "processing.0",
+        "orchestration.0"
+      ],
+      "up": null,
+      "down": "storage.1"
+    },
+    {
+      "id": "storage.1",
+      "domain": "storage",
+      "lod": 1,
+      "x": 16488,
+      "y": 280,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        17408,
+        380
+      ],
+      "slots": [
+        {
+          "label": "Размещение копий, кворум и отказ",
+          "y": 280,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "application.1",
+        "concurrency.1",
+        "messaging.1",
+        "processing.1",
+        "orchestration.1"
+      ],
+      "up": "storage.0",
+      "down": "storage.2"
+    },
+    {
+      "id": "storage.2",
+      "domain": "storage",
+      "lod": 2,
+      "x": 16488,
+      "y": 280,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        17408,
+        380
+      ],
+      "slots": [
+        {
+          "label": "Граница локальных копий",
+          "y": 280,
+          "refs": [
+            {
+              "source": "orders",
+              "id": "orders-db",
+              "lod": 3
+            },
+            {
+              "source": "orders",
+              "id": "orders-cache-a",
+              "lod": 3
+            },
+            {
+              "source": "orders",
+              "id": "orders-cache-b",
+              "lod": 3
+            },
+            {
+              "source": "orders",
+              "id": "orders-local-sequence",
+              "lod": 3
+            },
+            {
+              "source": "orders",
+              "id": "orders-shared-cache",
+              "lod": 3
+            }
+          ]
+        },
+        {
+          "label": null,
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "application.2",
+        "concurrency.2",
+        "messaging.2",
+        "processing.2",
+        "execution.2",
+        "hardware.2",
+        "orchestration.2"
+      ],
+      "up": "storage.1",
+      "down": "storage.3"
+    },
+    {
+      "id": "storage.3",
+      "domain": "storage",
+      "lod": 3,
+      "x": 16488,
+      "y": 280,
+      "w": 1840,
+      "h": 7440,
+      "entry": [
+        17408,
+        380
+      ],
+      "slots": [
+        {
+          "label": "Ключи и инвалидация",
+          "y": 280,
+          "refs": [
+            {
+              "source": "orders",
+              "id": "orders-cache-a",
+              "lod": 3
+            },
+            {
+              "source": "orders",
+              "id": "orders-cache-b",
+              "lod": 3
+            }
+          ]
+        },
+        {
+          "label": "Индекс и структура страниц",
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": "MVCC, транзакции и блокировки",
+          "y": 2840,
+          "refs": []
+        },
+        {
+          "label": "WAL и восстановление",
+          "y": 4120,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 5400,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 6680,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "application.3",
+        "concurrency.3",
+        "messaging.3",
+        "processing.3"
+      ],
+      "up": "storage.2",
+      "down": "storage.4"
+    },
+    {
+      "id": "storage.4",
+      "domain": "storage",
+      "lod": 4,
+      "x": 16488,
+      "y": 280,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        17408,
+        380
+      ],
+      "slots": [
+        {
+          "label": "Файловая система, page cache и fsync",
+          "y": 280,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "concurrency.4",
+        "processing.4",
+        "execution.4"
+      ],
+      "up": "storage.3",
+      "down": "storage.5"
+    },
+    {
+      "id": "storage.5",
+      "domain": "storage",
+      "lod": 5,
+      "x": 16488,
+      "y": 280,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        17408,
+        380
+      ],
+      "slots": [
+        {
+          "label": "Носитель и запись",
+          "y": 280,
+          "refs": [
+            {
+              "source": "base",
+              "id": "machine-execution-ssd",
+              "lod": 4
+            }
+          ]
+        },
+        {
+          "label": null,
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "concurrency.5",
+        "hardware.5"
+      ],
+      "up": "storage.4",
+      "down": null
+    },
+    {
+      "id": "telemetry.0",
+      "domain": "telemetry",
+      "lod": 0,
+      "x": 18536,
+      "y": 2840,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        19456,
+        2940
+      ],
+      "slots": [
+        {
+          "label": "Цель доступности и задержки",
+          "y": 2840,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 4120,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 5400,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "application.0",
+        "messaging.0",
+        "processing.0",
+        "orchestration.0"
+      ],
+      "up": null,
+      "down": "telemetry.1"
+    },
+    {
+      "id": "telemetry.1",
+      "domain": "telemetry",
+      "lod": 1,
+      "x": 18536,
+      "y": 2840,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        19456,
+        2940
+      ],
+      "slots": [
+        {
+          "label": "Сбор метрик кластера",
+          "y": 2840,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 4120,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 5400,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "application.1",
+        "messaging.1",
+        "processing.1",
+        "orchestration.1"
+      ],
+      "up": "telemetry.0",
+      "down": "telemetry.2"
+    },
+    {
+      "id": "telemetry.2",
+      "domain": "telemetry",
+      "lod": 2,
+      "x": 18536,
+      "y": 2840,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        19456,
+        2940
+      ],
+      "slots": [
+        {
+          "label": "Агент наблюдаемости",
+          "y": 2840,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 4120,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 5400,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "application.2",
+        "messaging.2",
+        "processing.2",
+        "runtime.2",
+        "execution.2",
+        "orchestration.2"
+      ],
+      "up": "telemetry.1",
+      "down": "telemetry.3"
+    },
+    {
+      "id": "telemetry.3",
+      "domain": "telemetry",
+      "lod": 3,
+      "x": 18536,
+      "y": 2840,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        19456,
+        2940
+      ],
+      "slots": [
+        {
+          "label": "Контекст трассы и span",
+          "y": 2840,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 4120,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 5400,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "application.3",
+        "messaging.3",
+        "processing.3",
+        "runtime.3"
+      ],
+      "up": "telemetry.2",
+      "down": "telemetry.4"
+    },
+    {
+      "id": "telemetry.4",
+      "domain": "telemetry",
+      "lod": 4,
+      "x": 18536,
+      "y": 2840,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        19456,
+        2940
+      ],
+      "slots": [
+        {
+          "label": "Счётчики ядра и профилирование",
+          "y": 2840,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 4120,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 5400,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "processing.4",
+        "runtime.4",
+        "execution.4"
+      ],
+      "up": "telemetry.3",
+      "down": null
+    },
+    {
+      "id": "runtime.2",
+      "domain": "runtime",
+      "lod": 2,
+      "x": 20584,
+      "y": 1560,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        21504,
+        1660
+      ],
+      "slots": [
+        {
+          "label": "Конфигурация интерпретатора и VM языка",
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 4120,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "client.2",
+        "application.2",
+        "concurrency.2",
+        "processing.2",
+        "telemetry.2",
+        "isolation.2",
+        "execution.2"
+      ],
+      "up": null,
+      "down": "runtime.3"
+    },
+    {
+      "id": "runtime.3",
+      "domain": "runtime",
+      "lod": 3,
+      "x": 20584,
+      "y": 1560,
+      "w": 1840,
+      "h": 4880,
+      "entry": [
+        21504,
+        1660
+      ],
+      "slots": [
+        {
+          "label": "Модель языка и API среды",
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": "Семантика async и await",
+          "y": 2840,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 4120,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 5400,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "client.3",
+        "application.3",
+        "concurrency.3",
+        "processing.3",
+        "telemetry.3"
+      ],
+      "up": "runtime.2",
+      "down": "runtime.4"
+    },
+    {
+      "id": "runtime.4",
+      "domain": "runtime",
+      "lod": 4,
+      "x": 20584,
+      "y": 280,
+      "w": 1840,
+      "h": 6160,
+      "entry": [
+        21504,
+        380
+      ],
+      "slots": [
+        {
+          "label": "Event loop и готовность",
+          "y": 280,
+          "refs": [
+            {
+              "source": "base",
+              "id": "network-receive-loop",
+              "lod": 3
+            },
+            {
+              "source": "base",
+              "id": "network-receive-epoll",
+              "lod": 3
+            }
+          ]
+        },
+        {
+          "label": "CPython, GIL и GC",
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": "JIT и управление объектами",
+          "y": 2840,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 4120,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 5400,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "client.4",
+        "concurrency.4",
+        "processing.4",
+        "telemetry.4",
+        "isolation.4",
+        "execution.4"
+      ],
+      "up": "runtime.3",
+      "down": null
+    },
+    {
+      "id": "isolation.1",
+      "domain": "isolation",
+      "lod": 1,
+      "x": 22632,
+      "y": 1560,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        23552,
+        1660
+      ],
+      "slots": [
+        {
+          "label": "Границы VM и контейнерных нагрузок",
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 4120,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "identity.1",
+        "network.1",
+        "application.1",
+        "orchestration.1",
+        "build.1"
+      ],
+      "up": null,
+      "down": "isolation.2"
+    },
+    {
+      "id": "isolation.2",
+      "domain": "isolation",
+      "lod": 2,
+      "x": 22632,
+      "y": 1560,
+      "w": 1840,
+      "h": 4880,
+      "entry": [
+        23552,
+        1660
+      ],
+      "slots": [
+        {
+          "label": "Docker, VM и образы",
+          "y": 1560,
+          "refs": [
+            {
+              "source": "base",
+              "id": "host-runtime",
+              "lod": 3
+            },
+            {
+              "source": "base",
+              "id": "host-container",
+              "lod": 3
+            },
+            {
+              "source": "base",
+              "id": "container-runtime-registry",
+              "lod": 3
+            }
+          ]
+        },
+        {
+          "label": "Настройки и секреты окружения",
+          "y": 2840,
+          "refs": [
+            {
+              "source": "base",
+              "id": "cloud-configuration-inheritance",
+              "lod": 3
+            }
+          ]
+        },
+        {
+          "label": null,
+          "y": 4120,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 5400,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "network.2",
+        "application.2",
+        "runtime.2",
+        "execution.2",
+        "hardware.2",
+        "orchestration.2",
+        "build.2"
+      ],
+      "up": "isolation.1",
+      "down": "isolation.4"
+    },
+    {
+      "id": "isolation.4",
+      "domain": "isolation",
+      "lod": 4,
+      "x": 22632,
+      "y": 1560,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        23552,
+        1660
+      ],
+      "slots": [
+        {
+          "label": "Namespace, cgroup и граница VM",
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 4120,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "network.4",
+        "runtime.4",
+        "execution.4"
+      ],
+      "up": "isolation.2",
+      "down": null
+    },
+    {
+      "id": "execution.2",
+      "domain": "execution",
+      "lod": 2,
+      "x": 24680,
+      "y": 280,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        25600,
+        380
+      ],
+      "slots": [
+        {
+          "label": "Потребности процесса и лимит хоста",
+          "y": 280,
+          "refs": [
+            {
+              "source": "base",
+              "id": "cpu-quota",
+              "lod": 4
+            }
+          ]
+        },
+        {
+          "label": null,
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "network.2",
+        "concurrency.2",
+        "processing.2",
+        "storage.2",
+        "telemetry.2",
+        "runtime.2",
+        "isolation.2",
+        "hardware.2"
+      ],
+      "up": null,
+      "down": "execution.4"
+    },
+    {
+      "id": "execution.4",
+      "domain": "execution",
+      "lod": 4,
+      "x": 24680,
+      "y": 280,
+      "w": 1840,
+      "h": 7440,
+      "entry": [
+        25600,
+        380
+      ],
+      "slots": [
+        {
+          "label": "Потоки, CPU и throttling",
+          "y": 280,
+          "refs": [
+            {
+              "source": "base",
+              "id": "cpu-view",
+              "lod": 4
+            },
+            {
+              "source": "base",
+              "id": "cpu-thread",
+              "lod": 4
+            },
+            {
+              "source": "base",
+              "id": "cpu-quota",
+              "lod": 4
+            },
+            {
+              "source": "orders",
+              "id": "throttle-timeline",
+              "lod": 4
+            },
+            {
+              "source": "orders",
+              "id": "throttle-ready",
+              "lod": 4
+            },
+            {
+              "source": "orders",
+              "id": "throttle-running",
+              "lod": 4
+            }
+          ]
+        },
+        {
+          "label": "Страницы памяти и OOM",
+          "y": 1560,
+          "refs": [
+            {
+              "source": "base",
+              "id": "memory-max",
+              "lod": 4
+            },
+            {
+              "source": "base",
+              "id": "memory-oom",
+              "lod": 4
+            }
+          ]
+        },
+        {
+          "label": "PID, сигналы и завершение",
+          "y": 2840,
+          "refs": [
+            {
+              "source": "base",
+              "id": "pid-view",
+              "lod": 4
+            },
+            {
+              "source": "base",
+              "id": "cleanup-exit",
+              "lod": 4
+            }
+          ]
+        },
+        {
+          "label": "Системные вызовы и I/O",
+          "y": 4120,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 5400,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 6680,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "network.4",
+        "concurrency.4",
+        "processing.4",
+        "storage.4",
+        "telemetry.4",
+        "runtime.4",
+        "isolation.4"
+      ],
+      "up": "execution.2",
+      "down": null
+    },
+    {
+      "id": "hardware.2",
+      "domain": "hardware",
+      "lod": 2,
+      "x": 26728,
+      "y": 280,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        27648,
+        380
+      ],
+      "slots": [
+        {
+          "label": "Топология машины и NUMA",
+          "y": 280,
+          "refs": [
+            {
+              "source": "base",
+              "id": "hardware-placement-numa",
+              "lod": 2
+            }
+          ]
+        },
+        {
+          "label": null,
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "client.2",
+        "network.2",
+        "concurrency.2",
+        "storage.2",
+        "isolation.2",
+        "execution.2",
+        "infrastructure.2"
+      ],
+      "up": null,
+      "down": "hardware.5"
+    },
+    {
+      "id": "hardware.5",
+      "domain": "hardware",
+      "lod": 5,
+      "x": 26728,
+      "y": 280,
+      "w": 1840,
+      "h": 7440,
+      "entry": [
+        27648,
+        380
+      ],
+      "slots": [
+        {
+          "label": "Ядра и SMT",
+          "y": 280,
+          "refs": [
+            {
+              "source": "base",
+              "id": "machine-execution-cpu-topology",
+              "lod": 4
+            },
+            {
+              "source": "base",
+              "id": "machine-execution-cpu",
+              "lod": 4
+            }
+          ]
+        },
+        {
+          "label": "Шина, NIC и DMA",
+          "y": 1560,
+          "refs": [
+            {
+              "source": "base",
+              "id": "machine-execution-dma",
+              "lod": 4
+            },
+            {
+              "source": "base",
+              "id": "machine-execution-ssd",
+              "lod": 4
+            }
+          ]
+        },
+        {
+          "label": "Логика и память",
+          "y": 2840,
+          "refs": [
+            {
+              "source": "base",
+              "id": "cpu-logic-mosfet",
+              "lod": 4
+            },
+            {
+              "source": "base",
+              "id": "cpu-logic-register",
+              "lod": 4
+            },
+            {
+              "source": "base",
+              "id": "cpu-logic-ram-cell",
+              "lod": 4
+            }
+          ]
+        },
+        {
+          "label": "Исполнение инструкции",
+          "y": 4120,
+          "refs": [
+            {
+              "source": "base",
+              "id": "cpu-logic-instruction",
+              "lod": 4
+            }
+          ]
+        },
+        {
+          "label": null,
+          "y": 5400,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 6680,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "network.5",
+        "concurrency.5",
+        "storage.5"
+      ],
+      "up": "hardware.2",
+      "down": null
+    },
+    {
+      "id": "infrastructure.0",
+      "domain": "infrastructure",
+      "lod": 0,
+      "x": 28776,
+      "y": 280,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        29696,
+        380
+      ],
+      "slots": [
+        {
+          "label": "Площадки и границы отказа",
+          "y": 280,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 1560,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "network.0",
+        "orchestration.0",
+        "capacity.0"
+      ],
+      "up": null,
+      "down": "infrastructure.1"
+    },
+    {
+      "id": "infrastructure.1",
+      "domain": "infrastructure",
+      "lod": 1,
+      "x": 28776,
+      "y": 280,
+      "w": 1840,
+      "h": 4880,
+      "entry": [
+        29696,
+        380
+      ],
+      "slots": [
+        {
+          "label": "Стойки и ёмкость",
+          "y": 280,
+          "refs": [
+            {
+              "source": "base",
+              "id": "hardware-placement-racks",
+              "lod": 2
+            },
+            {
+              "source": "base",
+              "id": "hardware-placement-server-2",
+              "lod": 2
+            }
+          ]
+        },
+        {
+          "label": "Фрагментация",
+          "y": 1560,
+          "refs": [
+            {
+              "source": "base",
+              "id": "hardware-placement-fragmentation",
+              "lod": 2
+            }
+          ]
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 4120,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "network.1",
+        "orchestration.1",
+        "capacity.1"
+      ],
+      "up": "infrastructure.0",
+      "down": "infrastructure.2"
+    },
+    {
+      "id": "infrastructure.2",
+      "domain": "infrastructure",
+      "lod": 2,
+      "x": 28776,
+      "y": 1560,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        29696,
+        1660
+      ],
+      "slots": [
+        {
+          "label": "Физический хост и доступные устройства",
+          "y": 1560,
+          "refs": [
+            {
+              "source": "base",
+              "id": "hardware-placement-server-2",
+              "lod": 2
+            }
+          ]
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 4120,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "network.2",
+        "hardware.2",
+        "orchestration.2"
+      ],
+      "up": "infrastructure.1",
+      "down": null
+    },
+    {
+      "id": "orchestration.0",
+      "domain": "orchestration",
+      "lod": 0,
+      "x": 30824,
+      "y": 1560,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        31744,
+        1660
+      ],
+      "slots": [
+        {
+          "label": "Контур управления и желаемый сервис",
+          "y": 1560,
+          "refs": [
+            {
+              "source": "base",
+              "id": "manifest",
+              "lod": 0
+            },
+            {
+              "source": "base",
+              "id": "service",
+              "lod": 0
+            }
+          ]
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 4120,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "application.0",
+        "concurrency.0",
+        "storage.0",
+        "telemetry.0",
+        "infrastructure.0",
+        "capacity.0",
+        "build.0"
+      ],
+      "up": null,
+      "down": "orchestration.1"
+    },
+    {
+      "id": "orchestration.1",
+      "domain": "orchestration",
+      "lod": 1,
+      "x": 30824,
+      "y": 280,
+      "w": 1840,
+      "h": 4880,
+      "entry": [
+        31744,
+        380
+      ],
+      "slots": [
+        {
+          "label": "Выбор хоста и назначение",
+          "y": 280,
+          "refs": [
+            {
+              "source": "base",
+              "id": "cluster-control-scheduler",
+              "lod": 1
+            },
+            {
+              "source": "base",
+              "id": "cluster-control-agent",
+              "lod": 1
+            },
+            {
+              "source": "base",
+              "id": "dc",
+              "lod": 2
+            },
+            {
+              "source": "base",
+              "id": "fragment-fit",
+              "lod": 2
+            }
+          ]
+        },
+        {
+          "label": "Сверка состояния",
+          "y": 1560,
+          "refs": [
+            {
+              "source": "base",
+              "id": "cluster-control-reconciliation",
+              "lod": 1
+            },
+            {
+              "source": "base",
+              "id": "controller",
+              "lod": 1
+            }
+          ]
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 4120,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "application.1",
+        "concurrency.1",
+        "storage.1",
+        "telemetry.1",
+        "isolation.1",
+        "infrastructure.1",
+        "capacity.1",
+        "build.1"
+      ],
+      "up": "orchestration.0",
+      "down": "orchestration.2"
+    },
+    {
+      "id": "orchestration.2",
+      "domain": "orchestration",
+      "lod": 2,
+      "x": 30824,
+      "y": 1560,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        31744,
+        1660
+      ],
+      "slots": [
+        {
+          "label": "Агент узла и отчёт о запуске",
+          "y": 1560,
+          "refs": [
+            {
+              "source": "base",
+              "id": "cluster-control-agent",
+              "lod": 1
+            }
+          ]
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 4120,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "application.2",
+        "concurrency.2",
+        "storage.2",
+        "telemetry.2",
+        "isolation.2",
+        "infrastructure.2",
+        "build.2"
+      ],
+      "up": "orchestration.1",
+      "down": null
+    },
+    {
+      "id": "capacity.0",
+      "domain": "capacity",
+      "lod": 0,
+      "x": 32872,
+      "y": 1560,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        33792,
+        1660
+      ],
+      "slots": [
+        {
+          "label": "Квота продукта",
+          "y": 1560,
+          "refs": [
+            {
+              "source": "base",
+              "id": "quota-setup",
+              "lod": 0
+            },
+            {
+              "source": "base",
+              "id": "product",
+              "lod": 0
+            },
+            {
+              "source": "base",
+              "id": "admission-denied",
+              "lod": 0
+            }
+          ]
+        },
+        {
+          "label": null,
+          "y": 2840,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 4120,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "infrastructure.0",
+        "orchestration.0",
+        "build.0"
+      ],
+      "up": null,
+      "down": "capacity.1"
+    },
+    {
+      "id": "capacity.1",
+      "domain": "capacity",
+      "lod": 1,
+      "x": 32872,
+      "y": 1560,
+      "w": 1840,
+      "h": 6160,
+      "entry": [
+        33792,
+        1660
+      ],
+      "slots": [
+        {
+          "label": "Допуск и резерв",
+          "y": 1560,
+          "refs": [
+            {
+              "source": "base",
+              "id": "sch-admit",
+              "lod": 1
+            },
+            {
+              "source": "base",
+              "id": "sch-reserve",
+              "lod": 1
+            }
+          ]
+        },
+        {
+          "label": "Бюджет Queue",
+          "y": 2840,
+          "refs": [
+            {
+              "source": "base",
+              "id": "queue-placement-queue-budget",
+              "lod": 0
+            }
+          ]
+        },
+        {
+          "label": "STOP и возврат",
+          "y": 4120,
+          "refs": [
+            {
+              "source": "base",
+              "id": "stop-story",
+              "lod": 0
+            },
+            {
+              "source": "base",
+              "id": "nova-operations-quota",
+              "lod": 0
+            }
+          ]
+        },
+        {
+          "label": null,
+          "y": 5400,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 6680,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "infrastructure.1",
+        "orchestration.1",
+        "build.1"
+      ],
+      "up": "capacity.0",
+      "down": null
+    },
+    {
+      "id": "build.0",
+      "domain": "build",
+      "lod": 0,
+      "x": 34920,
+      "y": 2840,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        35840,
+        2940
+      ],
+      "slots": [
+        {
+          "label": "Версия продукта и выпуск",
+          "y": 2840,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 4120,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 5400,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "identity.0",
+        "orchestration.0",
+        "capacity.0"
+      ],
+      "up": null,
+      "down": "build.1"
+    },
+    {
+      "id": "build.1",
+      "domain": "build",
+      "lod": 1,
+      "x": 34920,
+      "y": 2840,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        35840,
+        2940
+      ],
+      "slots": [
+        {
+          "label": "Конвейер и окружения",
+          "y": 2840,
+          "refs": [
+            {
+              "source": "base",
+              "id": "cloud-service-ci",
+              "lod": 0
+            },
+            {
+              "source": "base",
+              "id": "cloud-service-runner",
+              "lod": 0
+            }
+          ]
+        },
+        {
+          "label": null,
+          "y": 4120,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 5400,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "identity.1",
+        "isolation.1",
+        "orchestration.1",
+        "capacity.1"
+      ],
+      "up": "build.0",
+      "down": "build.2"
+    },
+    {
+      "id": "build.2",
+      "domain": "build",
+      "lod": 2,
+      "x": 34920,
+      "y": 2840,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        35840,
+        2940
+      ],
+      "slots": [
+        {
+          "label": "Runner и артефакт",
+          "y": 2840,
+          "refs": [
+            {
+              "source": "base",
+              "id": "cloud-service-runner",
+              "lod": 0
+            }
+          ]
+        },
+        {
+          "label": null,
+          "y": 4120,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 5400,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "isolation.2",
+        "orchestration.2"
+      ],
+      "up": "build.1",
+      "down": "build.3"
+    },
+    {
+      "id": "build.3",
+      "domain": "build",
+      "lod": 3,
+      "x": 34920,
+      "y": 2840,
+      "w": 1840,
+      "h": 3600,
+      "entry": [
+        35840,
+        2940
+      ],
+      "slots": [
+        {
+          "label": "Сборка, зависимости и тесты",
+          "y": 2840,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 4120,
+          "refs": []
+        },
+        {
+          "label": null,
+          "y": 5400,
+          "refs": []
+        }
+      ],
+      "neighbors": [
+        "identity.3"
+      ],
+      "up": "build.2",
+      "down": null
+    }
+  ],
+  "absent": {
+    "client.1": "Доставку ведёт network, физическую отрисовку ведёт hardware.",
+    "client.5": "Доставку ведёт network, физическую отрисовку ведёт hardware.",
+    "identity.2": "Системную изоляцию раскрывает isolation, изменение права — identity.3.",
+    "identity.4": "Системную изоляцию раскрывает isolation, изменение права — identity.3.",
+    "identity.5": "Системную изоляцию раскрывает isolation, изменение права — identity.3.",
+    "edge.4": "Буферы и пакеты раскрывает network, устройства — hardware.",
+    "edge.5": "Буферы и пакеты раскрывает network, устройства — hardware.",
+    "application.4": "Исполнение кода раскрывают runtime и execution, физические действия — hardware.",
+    "application.5": "Исполнение кода раскрывают runtime и execution, физические действия — hardware.",
+    "messaging.4": "Ниже интерфейса брокера действуют storage, network и execution.",
+    "messaging.5": "Ниже интерфейса брокера действуют storage, network и execution.",
+    "processing.5": "Устройство вычислителя раскрывает hardware, общий принцип алгоритма — application.3.",
+    "telemetry.5": "Механизм аппаратных счётчиков относится к hardware.",
+    "runtime.0": "Потребность сервиса описывает application, команды процессора — hardware.",
+    "runtime.1": "Потребность сервиса описывает application, команды процессора — hardware.",
+    "runtime.5": "Потребность сервиса описывает application, команды процессора — hardware.",
+    "isolation.0": "Пользовательский контракт описывает application, настройку экземпляра — isolation.2, механизм — isolation.4.",
+    "isolation.3": "Пользовательский контракт описывает application, настройку экземпляра — isolation.2, механизм — isolation.4.",
+    "isolation.5": "Пользовательский контракт описывает application, настройку экземпляра — isolation.2, механизм — isolation.4.",
+    "execution.0": "До выбора хоста нужен бюджет capacity, внутри программы — runtime, на устройстве — hardware.",
+    "execution.1": "До выбора хоста нужен бюджет capacity, внутри программы — runtime, на устройстве — hardware.",
+    "execution.3": "До выбора хоста нужен бюджет capacity, внутри программы — runtime, на устройстве — hardware.",
+    "execution.5": "До выбора хоста нужен бюджет capacity, внутри программы — runtime, на устройстве — hardware.",
+    "hardware.0": "До L2 достаточно ёмкости infrastructure, интерфейсы ОС раскрывает execution.",
+    "hardware.1": "До L2 достаточно ёмкости infrastructure, интерфейсы ОС раскрывает execution.",
+    "hardware.3": "До L2 достаточно ёмкости infrastructure, интерфейсы ОС раскрывает execution.",
+    "hardware.4": "До L2 достаточно ёмкости infrastructure, интерфейсы ОС раскрывает execution.",
+    "infrastructure.3": "Внутреннее устройство хоста раскрывает hardware.",
+    "infrastructure.4": "Внутреннее устройство хоста раскрывает hardware.",
+    "infrastructure.5": "Внутреннее устройство хоста раскрывает hardware.",
+    "orchestration.3": "Локальный запуск раскрывает isolation, код контроллера — application.",
+    "orchestration.4": "Локальный запуск раскрывает isolation, код контроллера — application.",
+    "orchestration.5": "Локальный запуск раскрывает isolation, код контроллера — application.",
+    "capacity.2": "Бюджет проекта не управляет работающим потоком. Дальше см. execution.",
+    "capacity.3": "Бюджет проекта не управляет работающим потоком. Дальше см. execution.",
+    "capacity.4": "Бюджет проекта не управляет работающим потоком. Дальше см. execution.",
+    "capacity.5": "Бюджет проекта не управляет работающим потоком. Дальше см. execution.",
+    "build.4": "Выполнение артефакта переходит к runtime и execution.",
+    "build.5": "Выполнение артефакта переходит к runtime и execution."
+  },
+  "slotHeight": 1040
+}

@@ -1,0 +1,218 @@
+{
+  "origin": "http://127.0.0.1:8765",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "gesture": "Chrome DevTools Protocol synthetic pinch",
+  "cases": [
+    {
+      "target": "host-process",
+      "direction": "in",
+      "focus": {
+        "x": 1396,
+        "y": 455
+      },
+      "map": "ceee9d1a9d15066a0f615b8a14de5070f3636539676c7721787e82323c3dc018",
+      "plugin": "12e14cc7cf8ec4c453b0ccbe5ad616cf8018d58da4f4d08dab77f376aab13e0b",
+      "series": [
+        {
+          "lod": "Auto LOD · lod-3",
+          "percent": 78,
+          "world": [
+            1483,
+            412
+          ],
+          "inOverview": true,
+          "navVisible": true
+        },
+        {
+          "lod": "Auto LOD · lod-3",
+          "percent": 144,
+          "world": [
+            1477,
+            414
+          ],
+          "inOverview": true,
+          "navVisible": true
+        },
+        {
+          "lod": "Auto LOD · lod-3",
+          "percent": 265,
+          "world": [
+            1477,
+            413
+          ],
+          "inOverview": true,
+          "navVisible": true
+        },
+        {
+          "lod": "Auto LOD · lod-4",
+          "percent": 80,
+          "world": [
+            1480,
+            413
+          ],
+          "inOverview": true,
+          "navVisible": true
+        }
+      ]
+    },
+    {
+      "target": "network-receive-buffer",
+      "direction": "in",
+      "focus": {
+        "x": 739,
+        "y": 394
+      },
+      "map": "ceee9d1a9d15066a0f615b8a14de5070f3636539676c7721787e82323c3dc018",
+      "plugin": "12e14cc7cf8ec4c453b0ccbe5ad616cf8018d58da4f4d08dab77f376aab13e0b",
+      "series": [
+        {
+          "lod": "Auto LOD · lod-3",
+          "percent": 112,
+          "world": [
+            2687,
+            2775
+          ],
+          "inOverview": false,
+          "navVisible": false
+        },
+        {
+          "lod": "Auto LOD · lod-3",
+          "percent": 205,
+          "world": [
+            2690,
+            2773
+          ],
+          "inOverview": false,
+          "navVisible": false
+        },
+        {
+          "lod": "Auto LOD · lod-4",
+          "percent": 82,
+          "world": [
+            920,
+            484
+          ],
+          "inOverview": true,
+          "navVisible": true
+        }
+      ]
+    },
+    {
+      "target": "host-process",
+      "direction": "out",
+      "focus": {
+        "x": 1396,
+        "y": 455
+      },
+      "map": "ceee9d1a9d15066a0f615b8a14de5070f3636539676c7721787e82323c3dc018",
+      "plugin": "12e14cc7cf8ec4c453b0ccbe5ad616cf8018d58da4f4d08dab77f376aab13e0b",
+      "series": [
+        {
+          "lod": "Auto LOD · lod-3",
+          "percent": 78,
+          "world": [
+            1483,
+            412
+          ],
+          "inOverview": true,
+          "navVisible": true
+        },
+        {
+          "lod": "Auto LOD · lod-3",
+          "percent": 43,
+          "world": [
+            1482,
+            414
+          ],
+          "inOverview": true,
+          "navVisible": true
+        },
+        {
+          "lod": "Auto LOD · lod-3",
+          "percent": 23,
+          "world": [
+            1579,
+            404
+          ],
+          "inOverview": true,
+          "navVisible": true
+        },
+        {
+          "lod": "Auto LOD · lod-2",
+          "percent": 96,
+          "world": [
+            1418,
+            417
+          ],
+          "inOverview": true,
+          "navVisible": true
+        }
+      ]
+    },
+    {
+      "target": "network-receive-buffer",
+      "direction": "out",
+      "focus": {
+        "x": 739,
+        "y": 394
+      },
+      "map": "ceee9d1a9d15066a0f615b8a14de5070f3636539676c7721787e82323c3dc018",
+      "plugin": "12e14cc7cf8ec4c453b0ccbe5ad616cf8018d58da4f4d08dab77f376aab13e0b",
+      "series": [
+        {
+          "lod": "Auto LOD · lod-3",
+          "percent": 112,
+          "world": [
+            2687,
+            2775
+          ],
+          "inOverview": false,
+          "navVisible": false
+        },
+        {
+          "lod": "Auto LOD · lod-3",
+          "percent": 61,
+          "world": [
+            2676,
+            2772
+          ],
+          "inOverview": false,
+          "navVisible": false
+        },
+        {
+          "lod": "Auto LOD · lod-3",
+          "percent": 33,
+          "world": [
+            2688,
+            2785
+          ],
+          "inOverview": false,
+          "navVisible": false
+        },
+        {
+          "lod": "Auto LOD · lod-3",
+          "percent": 18,
+          "world": [
+            2673,
+            2783
+          ],
+          "inOverview": false,
+          "navVisible": false
+        },
+        {
+          "lod": "Auto LOD · lod-2",
+          "percent": 99,
+          "world": [
+            2770,
+            1704
+          ],
+          "inOverview": false,
+          "navVisible": false
+        }
+      ]
+    }
+  ]
+}

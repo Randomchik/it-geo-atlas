@@ -1,0 +1,366 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="Engineering Atlas">
+  <diagram id="workload-path" name="От workload до пакета">
+    <mxGraphModel grid="0" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="0" pageScale="1" pageWidth="1520" pageHeight="800">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="base" value="base" parent="0" />
+        <mxCell id="control" value="lod-0" parent="0" />
+        <mxCell id="host" value="lod-1" parent="0" visible="0" />
+        <mxCell id="kernel" value="lod-2" parent="0" visible="0" />
+        <mxCell id="notes" value="Заметки" parent="0" />
+        <mxCell parent="base" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F6F8FC;strokeColor=#D8E2EE;fontColor=#16243A;fontFamily=Helvetica;fontSize=18;fontStyle=0;align=left;verticalAlign=middle;spacing=12;locked=1;movable=0;resizable=0;" id="canvas" value="">
+          <mxGeometry x="0" y="0" width="1520" height="800" as="geometry" />
+        </mxCell>
+        <mxCell parent="base" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#16243A;fontFamily=Helvetica;fontSize=47;fontStyle=1;align=left;verticalAlign=middle;spacing=12;" id="title" value="От workload до пакета">
+          <mxGeometry x="32" y="20" width="980" height="65" as="geometry" />
+        </mxCell>
+        <mxCell parent="base" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#4B607A;fontFamily=Helvetica;fontSize=21;fontStyle=0;align=left;verticalAlign=middle;spacing=12;" id="subtitle" value="Kubernetes · Один ingress-пакет от соседнего пода до сокета api">
+          <mxGeometry x="35" y="84" width="1000" height="37" as="geometry" />
+        </mxCell>
+        <object id="detail" label="Приблизить фильтр" link="data:action/json,{&quot;actions&quot;:[{&quot;viewbox&quot;:{&quot;x&quot;:38,&quot;y&quot;:333,&quot;width&quot;:663,&quot;height&quot;:401,&quot;atlasLod&quot;:&quot;lod-2&quot;,&quot;smooth&quot;:true}}]}">
+          <mxCell parent="base" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1EBFA;strokeColor=#D5C4EF;fontColor=#62419B;fontFamily=Helvetica;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;spacing=2;rounded=1;arcSize=24;">
+            <mxGeometry x="1283" y="45" width="192" height="40" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="notes" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#4B607A;fontFamily=Helvetica;fontSize=18;fontStyle=0;align=left;verticalAlign=middle;spacing=12;" id="note" value="Сценарий · api и web на разных хостах. Policy разрешает ingress к api:8080 только от подов с меткой app=web.">
+          <mxGeometry x="32" y="745" width="1430" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="policy-area" value="" parent="control" vertex="1" style="rounded=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#DDD0ED;locked=1;">
+          <mxGeometry x="44" y="494" width="1431" height="237" as="geometry" />
+        </mxCell>
+        <mxCell id="placement-area" value="" parent="control" vertex="1" style="rounded=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#C4DED9;locked=1;">
+          <mxGeometry x="961" y="125" width="514" height="363" as="geometry" />
+        </mxCell>
+        <mxCell id="schedule-area" value="" parent="control" vertex="1" style="rounded=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#CFDDF0;locked=1;">
+          <mxGeometry x="44" y="125" width="908" height="363" as="geometry" />
+        </mxCell>
+        <mxCell parent="control" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#255CAA;fontFamily=Helvetica;fontSize=29;fontStyle=1;align=left;verticalAlign=middle;spacing=12;" id="c0-h" value="Выбор хоста">
+          <mxGeometry x="55" y="132" width="680" height="48" as="geometry" />
+        </mxCell>
+        <mxCell parent="control" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EAF2FF;strokeColor=#B6CEEF;fontColor=#255CAA;fontFamily=Helvetica;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;spacing=2;rounded=1;arcSize=27;" id="pod-spec" value="Pod api · requests: 500m CPU / 256 MiB">
+          <mxGeometry x="68" y="205" width="450" height="58" as="geometry" />
+        </mxCell>
+        <object id="filter" label="&lt;b&gt;Filter&lt;/b&gt; · Проверить requests, taints и ограничения размещения." role="kube-scheduler · filtering" scope="Несколько нод" tooltip="Двойной клик — сравнить две ноды."
+                noteTitle="Почему исключили ноду"
+                note="&lt;p&gt;Scheduler вычитает из allocatable уже учтённые requests. Даже при низкой текущей загрузке оставшегося бюджета может не хватить. До Score дойдут только подходящие ноды.&lt;/p&gt;"
+                sidebarTitle="Хватит ли 500m CPU?"
+                sidebar="&lt;p&gt;Условный пример. Памяти хватает на обеих нодах, остальные ограничения выполнены.&lt;/p&gt;&lt;table style=&quot;width:100%;text-align:left;&quot;&gt;&lt;tr&gt;&lt;th&gt;CPU&lt;/th&gt;&lt;th&gt;node-a&lt;/th&gt;&lt;th&gt;node-b&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Allocatable&lt;/td&gt;&lt;td&gt;2000m&lt;/td&gt;&lt;td&gt;2000m&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Учтено&lt;/td&gt;&lt;td&gt;1500m&lt;/td&gt;&lt;td&gt;1700m&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Осталось&lt;/td&gt;&lt;td&gt;&lt;b&gt;500m&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;300m&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;На node-a запрос помещается ровно. На node-b не хватает 200m. При запросе 300m этот фильтр пропустил бы обе ноды.&lt;/p&gt;">
+          <mxCell parent="control" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B6CEEF;fontColor=#16243A;fontFamily=Helvetica;fontSize=18;fontStyle=0;align=left;verticalAlign=middle;spacing=12;">
+            <mxGeometry x="68" y="313" width="266" height="87" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="control" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B6CEEF;fontColor=#16243A;fontFamily=Helvetica;fontSize=18;fontStyle=0;align=left;verticalAlign=middle;spacing=12;" id="score" value="&lt;b&gt;Score&lt;/b&gt; · Оценить подходящие ноды и выбрать победителя.">
+          <mxGeometry x="365" y="313" width="266" height="87" as="geometry" />
+        </mxCell>
+        <mxCell parent="control" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B6CEEF;fontColor=#16243A;fontFamily=Helvetica;fontSize=18;fontStyle=0;align=left;verticalAlign=middle;spacing=12;" id="bind" value="&lt;b&gt;Bind&lt;/b&gt; · Записать назначение пода на node-a через API.">
+          <mxGeometry x="662" y="313" width="269" height="87" as="geometry" />
+        </mxCell>
+        <mxCell id="schedule" parent="control" source="pod-spec" target="filter" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#255CAA;strokeWidth=2;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="progress-score" parent="control" source="filter" target="score" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#255CAA;strokeWidth=2;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="progress-bind" parent="control" source="score" target="bind" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#255CAA;strokeWidth=2;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell parent="control" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EAF2FF;strokeColor=#B6CEEF;fontColor=#16243A;fontFamily=Helvetica;fontSize=18;fontStyle=0;align=left;verticalAlign=middle;spacing=12;rounded=1;arcSize=12;" id="schedule-note" value="&lt;b&gt;Результат&lt;/b&gt; · kubelet на node-a получает назначение и запускает api.">
+          <mxGeometry x="68" y="425" width="863" height="49" as="geometry" />
+        </mxCell>
+        <mxCell parent="control" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#087A70;fontFamily=Helvetica;fontSize=29;fontStyle=1;align=left;verticalAlign=middle;spacing=12;" id="n0-h" value="Размещение подов">
+          <mxGeometry x="970" y="132" width="470" height="48" as="geometry" />
+        </mxCell>
+        <mxCell parent="control" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A5D7CC;fontColor=#16243A;fontFamily=Helvetica;fontSize=18;fontStyle=0;align=left;verticalAlign=middle;spacing=12;rounded=1;arcSize=10;" id="node-b" value="">
+          <mxGeometry x="984" y="190" width="201" height="116" as="geometry" />
+        </mxCell>
+        <mxCell parent="control" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#16243A;fontFamily=Helvetica;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;spacing=2;" id="node-b-header" value="node-b">
+          <mxGeometry x="993" y="193" width="182" height="34" as="geometry" />
+        </mxCell>
+        <mxCell parent="control" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E5F5F1;strokeColor=#A5D7CC;fontColor=#087A70;fontFamily=Helvetica;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;spacing=2;rounded=1;arcSize=27;" id="node-b-pod" value="web · Pod IP&lt;br&gt;10.244.2.8">
+          <mxGeometry x="998" y="232" width="173" height="55" as="geometry" />
+        </mxCell>
+        <mxCell parent="control" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A5D7CC;fontColor=#16243A;fontFamily=Helvetica;fontSize=18;fontStyle=0;align=left;verticalAlign=middle;spacing=12;rounded=1;arcSize=10;" id="node-a" value="">
+          <mxGeometry x="1247" y="190" width="201" height="116" as="geometry" />
+        </mxCell>
+        <mxCell parent="control" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#16243A;fontFamily=Helvetica;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;spacing=2;" id="node-a-header" value="node-a">
+          <mxGeometry x="1256" y="193" width="182" height="34" as="geometry" />
+        </mxCell>
+        <mxCell parent="control" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E5F5F1;strokeColor=#A5D7CC;fontColor=#087A70;fontFamily=Helvetica;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;spacing=2;rounded=1;arcSize=27;" id="node-a-pod" value="api · Pod IP&lt;br&gt;10.244.1.7">
+          <mxGeometry x="1261" y="232" width="173" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="pod-traffic" parent="control" source="node-b-pod" target="node-a-pod" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#087A70;strokeWidth=2;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell parent="control" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#087A70;fontFamily=Helvetica;fontSize=23;fontStyle=1;align=center;verticalAlign=middle;spacing=2;" id="traffic-port" value="web → api · TCP/8080">
+          <mxGeometry x="981" y="309" width="469" height="34" as="geometry" />
+        </mxCell>
+        <mxCell parent="control" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#16243A;fontFamily=Helvetica;fontSize=18;fontStyle=0;align=left;verticalAlign=middle;spacing=12;" id="traffic-spec" value="&lt;b&gt;Что настраивает кластер&lt;/b&gt;&lt;br&gt;Сетевой плагин подключает pod network. Маршрут между node-b и node-a зависит от реализации CNI.">
+          <mxGeometry x="977" y="345" width="480" height="86" as="geometry" />
+        </mxCell>
+        <mxCell parent="control" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E5F5F1;strokeColor=#A5D7CC;fontColor=#16243A;fontFamily=Helvetica;fontSize=18;fontStyle=0;align=left;verticalAlign=middle;spacing=12;rounded=1;arcSize=12;" id="workload-note" value="&lt;b&gt;Адрес назначения&lt;/b&gt; · Pod IP. Service и DNAT исключены из этого примера.">
+          <mxGeometry x="981" y="433" width="470" height="45" as="geometry" />
+        </mxCell>
+        <mxCell parent="control" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#62419B;fontFamily=Helvetica;fontSize=29;fontStyle=1;align=left;verticalAlign=middle;spacing=12;" id="p0-h" value="NetworkPolicy">
+          <mxGeometry x="55" y="496" width="505" height="49" as="geometry" />
+        </mxCell>
+        <object id="policy" label="&lt;b&gt;Назначение&lt;/b&gt; · podSelector: app=api&lt;br&gt;&lt;b&gt;Ingress from&lt;/b&gt; · app=web в том же namespace&lt;br&gt;&lt;b&gt;Port&lt;/b&gt; · TCP/8080" enforcedBy="CNI с поддержкой NetworkPolicy" tooltip="Правила разрешения складываются. Для pod-to-pod проверяется ingress назначения и egress источника.">
+          <mxCell parent="control" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1EBFA;strokeColor=#D5C4EF;fontColor=#16243A;fontFamily=Helvetica;fontSize=19;fontStyle=0;align=left;verticalAlign=middle;spacing=12;">
+            <mxGeometry x="68" y="550" width="610" height="116" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="control" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E5F5F1;strokeColor=#A5D7CC;fontColor=#087A70;fontFamily=Helvetica;fontSize=18;fontStyle=0;align=left;verticalAlign=middle;spacing=12;" id="policy-test-pass" value="&lt;b&gt;Разрешено&lt;/b&gt; · web → api:8080">
+          <mxGeometry x="714" y="551" width="736" height="48" as="geometry" />
+        </mxCell>
+        <mxCell parent="control" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FBEDEF;strokeColor=#EABAC0;fontColor=#A13E47;fontFamily=Helvetica;fontSize=18;fontStyle=0;align=left;verticalAlign=middle;spacing=12;" id="policy-test-fail" value="&lt;b&gt;Блокируется&lt;/b&gt; · batch → api:8080">
+          <mxGeometry x="714" y="611" width="736" height="48" as="geometry" />
+        </mxCell>
+        <mxCell parent="control" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#4B607A;fontFamily=Helvetica;fontSize=18;fontStyle=0;align=left;verticalAlign=middle;spacing=12;" id="policy-caption" value="При данной политике и отсутствии других разрешающих ingress-правил.">
+          <mxGeometry x="714" y="671" width="736" height="44" as="geometry" />
+        </mxCell>
+        <mxCell parent="control" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1EBFA;strokeColor=#D5C4EF;fontColor=#16243A;fontFamily=Helvetica;fontSize=17;fontStyle=0;align=left;verticalAlign=middle;spacing=12;arcSize=12;" id="policy-note" value="&lt;b&gt;Контракт&lt;/b&gt; · API хранит intent. Применение пакетов зависит от CNI.">
+          <mxGeometry x="68" y="679" width="610" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="cni-area" value="" parent="host" vertex="1" style="rounded=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#DDD0ED;locked=1;">
+          <mxGeometry x="1008" y="125" width="467" height="606" as="geometry" />
+        </mxCell>
+        <mxCell id="interfaces-area" value="" parent="host" vertex="1" style="rounded=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#C4DED9;locked=1;">
+          <mxGeometry x="44" y="418" width="953" height="313" as="geometry" />
+        </mxCell>
+        <mxCell id="runtime-area" value="" parent="host" vertex="1" style="rounded=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#CFDDF0;locked=1;">
+          <mxGeometry x="44" y="125" width="953" height="291" as="geometry" />
+        </mxCell>
+        <mxCell parent="host" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#255CAA;fontFamily=Helvetica;fontSize=29;fontStyle=1;align=left;verticalAlign=middle;spacing=12;" id="c1-h" value="Runtime и изоляция">
+          <mxGeometry x="55" y="132" width="650" height="48" as="geometry" />
+        </mxCell>
+        <mxCell parent="host" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B6CEEF;fontColor=#16243A;fontFamily=Helvetica;fontSize=18;fontStyle=0;align=left;verticalAlign=middle;spacing=12;rounded=1;arcSize=5;" id="host-frame" value="">
+          <mxGeometry x="59" y="187" width="920" height="221" as="geometry" />
+        </mxCell>
+        <mxCell parent="host-frame" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#255CAA;fontFamily=Helvetica;fontSize=21;fontStyle=1;align=left;verticalAlign=middle;spacing=12;" id="host-label" value="node-a · host userspace">
+          <mxGeometry x="12" y="3" width="620" height="40" as="geometry" />
+        </mxCell>
+        <mxCell parent="host-frame" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EAF2FF;strokeColor=#B6CEEF;fontColor=#255CAA;fontFamily=Helvetica;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;spacing=2;rounded=1;arcSize=27;" id="kubelet" value="kubelet">
+          <mxGeometry x="21" y="70" width="160" height="58" as="geometry" />
+        </mxCell>
+        <mxCell parent="host-frame" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EAF2FF;strokeColor=#B6CEEF;fontColor=#255CAA;fontFamily=Helvetica;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;spacing=2;rounded=1;arcSize=27;" id="cri" value="containerd">
+          <mxGeometry x="224" y="70" width="190" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="cri-call" parent="host-frame" source="kubelet" target="cri" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#255CAA;strokeWidth=2;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell parent="host-frame" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#4B607A;fontFamily=Helvetica;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=2;" id="cri-label" value="CRI">
+          <mxGeometry x="169" y="41" width="64" height="28" as="geometry" />
+        </mxCell>
+        <mxCell parent="host-frame" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#B6CEEF;fontColor=#16243A;fontFamily=Helvetica;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;spacing=2;" id="oci" value="runc · OCI">
+          <mxGeometry x="456" y="70" width="147" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="oci-call" parent="host-frame" source="cri" target="oci" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#255CAA;strokeWidth=2;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell parent="host-frame" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EAF2FF;strokeColor=#B6CEEF;fontColor=#16243A;fontFamily=Helvetica;fontSize=20;fontStyle=0;align=left;verticalAlign=middle;spacing=12;" id="container" value="&lt;b&gt;Контейнер api&lt;/b&gt;&lt;br&gt;PID и mount namespaces&lt;br&gt;Процесс api слушает TCP/8080">
+          <mxGeometry x="633" y="54" width="263" height="147" as="geometry" />
+        </mxCell>
+        <mxCell id="oci-start" parent="host-frame" source="oci" target="container" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#255CAA;strokeWidth=2;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell parent="host" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EAF2FF;strokeColor=#B6CEEF;fontColor=#16243A;fontFamily=Helvetica;fontSize=18;fontStyle=0;align=left;verticalAlign=middle;spacing=12;rounded=1;arcSize=12;" id="cgroup" value="&lt;b&gt;cgroup v2&lt;/b&gt; · cpu.max и memory.max применяют лимиты при их настройке.">
+          <mxGeometry x="80" y="326" width="600" height="68" as="geometry" />
+        </mxCell>
+        <mxCell parent="host" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#087A70;fontFamily=Helvetica;fontSize=29;fontStyle=1;align=left;verticalAlign=middle;spacing=12;" id="n1-h" value="Интерфейсы хоста">
+          <mxGeometry x="56" y="421" width="690" height="48" as="geometry" />
+        </mxCell>
+        <mxCell parent="host" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E5F5F1;strokeColor=#A5D7CC;fontColor=#087A70;fontFamily=Helvetica;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;spacing=2;rounded=1;arcSize=27;" id="eth-host" value="eth0 · интерфейс node-a">
+          <mxGeometry x="62" y="535" width="203" height="64" as="geometry" />
+        </mxCell>
+        <mxCell parent="host" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4FBF9;strokeColor=#A5D7CC;fontColor=#16243A;fontFamily=Helvetica;fontSize=18;fontStyle=0;align=left;verticalAlign=middle;spacing=12;dashed=1;" id="host-ns" value="">
+          <mxGeometry x="292" y="483" width="308" height="150" as="geometry" />
+        </mxCell>
+        <mxCell parent="host" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#087A70;fontFamily=Helvetica;fontSize=18;fontStyle=1;align=left;verticalAlign=middle;spacing=12;" id="host-ns-label" value="Host network namespace">
+          <mxGeometry x="300" y="488" width="291" height="37" as="geometry" />
+        </mxCell>
+        <mxCell parent="host" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E5F5F1;strokeColor=#A5D7CC;fontColor=#087A70;fontFamily=Helvetica;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;spacing=2;rounded=1;arcSize=27;" id="host-veth" value="veth-api · host endpoint">
+          <mxGeometry x="307" y="535" width="278" height="64" as="geometry" />
+        </mxCell>
+        <mxCell parent="host" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4FBF9;strokeColor=#A5D7CC;fontColor=#16243A;fontFamily=Helvetica;fontSize=18;fontStyle=0;align=left;verticalAlign=middle;spacing=12;dashed=1;" id="pod-ns" value="">
+          <mxGeometry x="653" y="483" width="326" height="150" as="geometry" />
+        </mxCell>
+        <mxCell parent="host" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#087A70;fontFamily=Helvetica;fontSize=18;fontStyle=1;align=left;verticalAlign=middle;spacing=12;" id="pod-ns-label" value="Pod network namespace">
+          <mxGeometry x="662" y="488" width="304" height="37" as="geometry" />
+        </mxCell>
+        <mxCell parent="host" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E5F5F1;strokeColor=#A5D7CC;fontColor=#087A70;fontFamily=Helvetica;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;spacing=2;rounded=1;arcSize=27;" id="pod-eth" value="eth0 · 10.244.1.7">
+          <mxGeometry x="677" y="535" width="281" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="host-route" parent="host" source="eth-host" target="host-veth" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#087A70;strokeWidth=2;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="peer-link" parent="host" source="host-veth" target="pod-eth" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#087A70;strokeWidth=2;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell parent="host" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#087A70;fontFamily=Helvetica;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;spacing=12;" id="veth-pair-label" value="veth pair →">
+          <mxGeometry x="550" y="632" width="198" height="35" as="geometry" />
+        </mxCell>
+        <mxCell parent="host" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E5F5F1;strokeColor=#A5D7CC;fontColor=#16243A;fontFamily=Helvetica;fontSize=18;fontStyle=0;align=left;verticalAlign=middle;spacing=12;rounded=1;arcSize=12;" id="veth-note" value="&lt;b&gt;Изоляция&lt;/b&gt; · У пода собственные интерфейсы, маршруты и сокеты.">
+          <mxGeometry x="62" y="678" width="917" height="43" as="geometry" />
+        </mxCell>
+        <mxCell parent="host" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#62419B;fontFamily=Helvetica;fontSize=29;fontStyle=1;align=left;verticalAlign=middle;spacing=12;" id="p1-h" value="Точка применения">
+          <mxGeometry x="1024" y="132" width="430" height="48" as="geometry" />
+        </mxCell>
+        <mxCell parent="host" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1EBFA;strokeColor=#D5C4EF;fontColor=#16243A;fontFamily=Helvetica;fontSize=19;fontStyle=0;align=left;verticalAlign=middle;spacing=12;" id="watch" value="&lt;b&gt;Агент CNI&lt;/b&gt;&lt;br&gt;Следит за подами, labels и NetworkPolicy.">
+          <mxGeometry x="1031" y="213" width="418" height="86" as="geometry" />
+        </mxCell>
+        <mxCell parent="host" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D5C4EF;fontColor=#16243A;fontFamily=Helvetica;fontSize=19;fontStyle=0;align=left;verticalAlign=middle;spacing=12;" id="projection" value="&lt;b&gt;Компиляция&lt;/b&gt;&lt;br&gt;Сопоставляет селекторы с адресами, генерирует правила.">
+          <mxGeometry x="1031" y="337" width="418" height="98" as="geometry" />
+        </mxCell>
+        <mxCell parent="host" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1EBFA;strokeColor=#D5C4EF;fontColor=#16243A;fontFamily=Helvetica;fontSize=19;fontStyle=0;align=left;verticalAlign=middle;spacing=12;" id="enforce" value="&lt;b&gt;Путь пакета&lt;/b&gt;&lt;br&gt;В этой модели фильтр работает в host namespace при маршрутизации к veth-api.">
+          <mxGeometry x="1031" y="473" width="418" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="watch-compile" parent="host" source="watch" target="projection" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#62419B;strokeWidth=2;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="install-rules" parent="host" source="projection" target="enforce" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#62419B;strokeWidth=2;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell parent="host" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1EBFA;strokeColor=#D5C4EF;fontColor=#16243A;fontFamily=Helvetica;fontSize=18;fontStyle=0;align=left;verticalAlign=middle;spacing=12;rounded=1;arcSize=12;" id="cni-note" value="&lt;b&gt;Допущение&lt;/b&gt; · Routed veth и Netfilter. Другие CNI могут применять eBPF.">
+          <mxGeometry x="1031" y="660" width="418" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="socket-area" value="" parent="kernel" vertex="1" style="rounded=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#CFDDF0;locked=1;">
+          <mxGeometry x="702" y="335" width="773" height="396" as="geometry" />
+        </mxCell>
+        <mxCell id="netfilter-area" value="" parent="kernel" vertex="1" style="rounded=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#DDD0ED;locked=1;">
+          <mxGeometry x="44" y="335" width="647" height="396" as="geometry" />
+        </mxCell>
+        <mxCell id="receive-area" value="" parent="kernel" vertex="1" style="rounded=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#C4DED9;locked=1;">
+          <mxGeometry x="44" y="125" width="1431" height="207" as="geometry" />
+        </mxCell>
+        <mxCell parent="kernel" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#255CAA;fontFamily=Helvetica;fontSize=29;fontStyle=1;align=left;verticalAlign=middle;spacing=12;" id="c2-h" value="Состояние сокета">
+          <mxGeometry x="711" y="342" width="738" height="47" as="geometry" />
+        </mxCell>
+        <object id="listen" label="&lt;b&gt;LISTEN&lt;/b&gt; · TCP/8080&lt;br&gt;Сокет принадлежит процессу api." namespace="Pod network namespace" state="TCP_LISTEN" tooltip="accept() возвращает отдельный connected socket. Слушающий сокет остаётся в LISTEN.">
+          <mxCell parent="kernel" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EAF2FF;strokeColor=#B6CEEF;fontColor=#16243A;fontFamily=Helvetica;fontSize=20;fontStyle=0;align=left;verticalAlign=middle;spacing=12;">
+            <mxGeometry x="722" y="404" width="310" height="91" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="kernel" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B6CEEF;fontColor=#16243A;fontFamily=Helvetica;fontSize=20;fontStyle=0;align=left;verticalAlign=middle;spacing=12;" id="accept" value="&lt;b&gt;Accept queue&lt;/b&gt;&lt;br&gt;Завершённые соединения ждут accept().">
+          <mxGeometry x="1083" y="404" width="367" height="91" as="geometry" />
+        </mxCell>
+        <mxCell parent="kernel" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EAF2FF;strokeColor=#B6CEEF;fontColor=#16243A;fontFamily=Helvetica;fontSize=20;fontStyle=0;align=left;verticalAlign=middle;spacing=12;" id="rx" value="&lt;b&gt;ESTABLISHED · connected socket&lt;/b&gt;&lt;br&gt;TCP складывает полезные данные в receive queue; приложение читает recv().">
+          <mxGeometry x="1046" y="539" width="404" height="107" as="geometry" />
+        </mxCell>
+        <mxCell id="tcp-handshake" parent="kernel" source="listen" target="accept" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#255CAA;strokeWidth=2;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tcp-accept" parent="kernel" source="accept" target="rx" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#255CAA;strokeWidth=2;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell parent="kernel" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EAF2FF;strokeColor=#B6CEEF;fontColor=#16243A;fontFamily=Helvetica;fontSize=18;fontStyle=0;align=left;verticalAlign=middle;spacing=12;rounded=1;arcSize=12;" id="socket-note" value="&lt;b&gt;Граница&lt;/b&gt; · Очередь accept хранит соединения. Receive queue хранит данные.">
+          <mxGeometry x="722" y="671" width="728" height="52" as="geometry" />
+        </mxCell>
+        <mxCell parent="kernel" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#087A70;fontFamily=Helvetica;fontSize=29;fontStyle=1;align=left;verticalAlign=middle;spacing=12;" id="n2-h" value="Приём пакета">
+          <mxGeometry x="55" y="132" width="830" height="48" as="geometry" />
+        </mxCell>
+        <mxCell parent="kernel" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E5F5F1;strokeColor=#A5D7CC;fontColor=#16243A;fontFamily=Helvetica;fontSize=19;fontStyle=0;align=left;verticalAlign=middle;spacing=12;" id="ring" value="&lt;b&gt;RX ring&lt;/b&gt;&lt;br&gt;NIC через DMA пишет пакет в буфер.">
+          <mxGeometry x="62" y="186" width="298" height="83" as="geometry" />
+        </mxCell>
+        <mxCell parent="kernel" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A5D7CC;fontColor=#16243A;fontFamily=Helvetica;fontSize=19;fontStyle=0;align=left;verticalAlign=middle;spacing=12;" id="napi" value="&lt;b&gt;NAPI poll&lt;/b&gt;&lt;br&gt;Драйвер извлекает RX и отдаёт пакет стеку.">
+          <mxGeometry x="393" y="186" width="290" height="83" as="geometry" />
+        </mxCell>
+        <mxCell parent="kernel" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A5D7CC;fontColor=#16243A;fontFamily=Helvetica;fontSize=19;fontStyle=0;align=left;verticalAlign=middle;spacing=12;" id="route" value="&lt;b&gt;Host routing&lt;/b&gt;&lt;br&gt;Назначение удалено от host stack: путь через FORWARD.">
+          <mxGeometry x="716" y="186" width="353" height="83" as="geometry" />
+        </mxCell>
+        <mxCell parent="kernel" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E5F5F1;strokeColor=#A5D7CC;fontColor=#16243A;fontFamily=Helvetica;fontSize=19;fontStyle=0;align=left;verticalAlign=middle;spacing=12;" id="pod-rx" value="&lt;b&gt;veth peer → TCP&lt;/b&gt;&lt;br&gt;Пакет попадает в сетевой стек пода.">
+          <mxGeometry x="1102" y="186" width="350" height="83" as="geometry" />
+        </mxCell>
+        <mxCell id="rx-napi" parent="kernel" source="ring" target="napi" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#087A70;strokeWidth=2;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="napi-route" parent="kernel" source="napi" target="route" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#087A70;strokeWidth=2;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="route-packet" parent="kernel" source="route" target="pod-rx" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#087A70;strokeWidth=2;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell parent="kernel" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E5F5F1;strokeColor=#A5D7CC;fontColor=#16243A;fontFamily=Helvetica;fontSize=17;fontStyle=0;align=left;verticalAlign=middle;spacing=12;arcSize=12;" id="rx-note" value="&lt;b&gt;Очереди&lt;/b&gt; · RX ring принадлежит устройству/драйверу, receive queue — сокету.">
+          <mxGeometry x="62" y="281" width="1390" height="43" as="geometry" />
+        </mxCell>
+        <mxCell parent="kernel" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#62419B;fontFamily=Helvetica;fontSize=29;fontStyle=1;align=left;verticalAlign=middle;spacing=12;" id="p2-h" value="Netfilter · forward">
+          <mxGeometry x="53" y="342" width="488" height="47" as="geometry" />
+        </mxCell>
+        <mxCell parent="kernel" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1EBFA;strokeColor=#D5C4EF;fontColor=#62419B;fontFamily=Helvetica;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;spacing=2;rounded=1;arcSize=27;" id="pre" value="PREROUTING → выбор маршрута">
+          <mxGeometry x="64" y="395" width="604" height="47" as="geometry" />
+        </mxCell>
+        <object id="forward" label="&lt;b&gt;FORWARD · правило CNI&lt;/b&gt;&lt;br&gt;Проверить направление, адреса, протокол, порт и состояние conntrack." hook="NF_INET_FORWARD" scope="Host network namespace" tooltip="FORWARD обрабатывает транзитные IP-пакеты. INPUT предназначен для локальной доставки.">
+          <mxCell parent="kernel" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1EBFA;strokeColor=#D5C4EF;fontColor=#16243A;fontFamily=Helvetica;fontSize=20;fontStyle=0;align=left;verticalAlign=middle;spacing=12;">
+            <mxGeometry x="64" y="462" width="604" height="86" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="preroute-forward" parent="kernel" source="pre" target="forward" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#62419B;strokeWidth=2;dashed=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell parent="kernel" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E5F5F1;strokeColor=#A5D7CC;fontColor=#087A70;fontFamily=Helvetica;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;spacing=2;rounded=1;arcSize=27;" id="accept-verdict" value="ACCEPT">
+          <mxGeometry x="64" y="575" width="260" height="46" as="geometry" />
+        </mxCell>
+        <mxCell parent="kernel" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FBEDEF;strokeColor=#EABAC0;fontColor=#A13E47;fontFamily=Helvetica;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;spacing=2;rounded=1;arcSize=27;" id="drop-verdict" value="DROP">
+          <mxGeometry x="408" y="575" width="260" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="accept-arrow" parent="kernel" source="forward" target="accept-verdict" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#087A70;strokeWidth=2;dashed=0;exitX=0.23;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="drop-arrow" parent="kernel" source="forward" target="drop-verdict" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#A13E47;strokeWidth=2;dashed=0;exitX=0.77;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell parent="kernel" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#087A70;fontFamily=Helvetica;fontSize=17;fontStyle=0;align=center;verticalAlign=middle;spacing=2;" id="accepted" value="POSTROUTING&lt;br&gt;→ veth-api">
+          <mxGeometry x="62" y="628" width="266" height="45" as="geometry" />
+        </mxCell>
+        <mxCell parent="kernel" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#A13E47;fontFamily=Helvetica;fontSize=17;fontStyle=0;align=center;verticalAlign=middle;spacing=2;" id="dropped" value="Доставка&lt;br&gt;прекращается">
+          <mxGeometry x="406" y="628" width="266" height="45" as="geometry" />
+        </mxCell>
+        <mxCell parent="kernel" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1EBFA;strokeColor=#D5C4EF;fontColor=#16243A;fontFamily=Helvetica;fontSize=17;fontStyle=0;align=left;verticalAlign=middle;spacing=12;arcSize=12;" id="conntrack" value="&lt;b&gt;Conntrack&lt;/b&gt; · Состояние потока помогает применять правила к ответному трафику.">
+          <mxGeometry x="64" y="681" width="604" height="42" as="geometry" />
+        </mxCell>
+        <object id="all" label="Обзор" link="data:action/json,{&quot;actions&quot;:[{&quot;viewbox&quot;:{&quot;x&quot;:0,&quot;y&quot;:0,&quot;width&quot;:1520,&quot;height&quot;:800,&quot;border&quot;:110,&quot;atlasLod&quot;:&quot;lod-0&quot;,&quot;smooth&quot;:true}}]}">
+          <mxCell parent="kernel" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D8E2EE;fontColor=#16243A;fontFamily=Helvetica;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;spacing=2;rounded=1;arcSize=24;">
+            <mxGeometry x="548" y="350" width="122" height="31" as="geometry" />
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-check" name="Проверка страниц">
+    <mxGraphModel grid="0" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="0" pageScale="1" pageWidth="1520" pageHeight="800">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="check-base" value="base" parent="0" />
+        <mxCell id="check-zero" value="lod-0" parent="0" />
+        <mxCell id="check-two" value="lod-2" parent="0" visible="0" />
+        <mxCell id="check-normal" value="Заметки" parent="0" />
+        <mxCell parent="check-base" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F6F8FC;strokeColor=#D8E2EE;fontColor=#16243A;fontFamily=Helvetica;fontSize=18;fontStyle=0;align=left;verticalAlign=middle;spacing=12;locked=1;" id="check-frame" value="">
+          <mxGeometry x="0" y="0" width="1360" height="720" as="geometry" />
+        </mxCell>
+        <mxCell parent="check-base" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#16243A;fontFamily=Helvetica;fontSize=43;fontStyle=1;align=left;verticalAlign=middle;spacing=12;" id="check-title" value="Регистрация готовности workload">
+          <mxGeometry x="36" y="34" width="1240" height="70" as="geometry" />
+        </mxCell>
+        <mxCell parent="check-zero" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EAF2FF;strokeColor=#B6CEEF;fontColor=#16243A;fontFamily=Helvetica;fontSize=25;fontStyle=0;align=left;verticalAlign=middle;spacing=12;" id="check-zero-a" value="&lt;b&gt;kubelet&lt;/b&gt;&lt;br&gt;Выполняет readiness probe и сообщает результат.">
+          <mxGeometry x="70" y="205" width="450" height="135" as="geometry" />
+        </mxCell>
+        <mxCell parent="check-zero" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E5F5F1;strokeColor=#A5D7CC;fontColor=#16243A;fontFamily=Helvetica;fontSize=25;fontStyle=0;align=left;verticalAlign=middle;spacing=12;" id="check-zero-b" value="&lt;b&gt;EndpointSlice&lt;/b&gt;&lt;br&gt;Endpoint получает условие ready.">
+          <mxGeometry x="835" y="205" width="450" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="ready" parent="check-zero" source="check-zero-a" target="check-zero-b" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#255CAA;strokeWidth=2;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell parent="check-two" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FBEDEF;strokeColor=#EABAC0;fontColor=#16243A;fontFamily=Helvetica;fontSize=24;fontStyle=0;align=left;verticalAlign=middle;spacing=12;" id="check-two-a" value="&lt;b&gt;Проба HTTP&lt;/b&gt;&lt;br&gt;Проверка возвращает 503. Последовательные ошибки достигают failureThreshold.">
+          <mxGeometry x="70" y="205" width="450" height="135" as="geometry" />
+        </mxCell>
+        <mxCell parent="check-two" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1EBFA;strokeColor=#D5C4EF;fontColor=#16243A;fontFamily=Helvetica;fontSize=24;fontStyle=0;align=left;verticalAlign=middle;spacing=12;" id="check-two-b" value="&lt;b&gt;Условие ready=false&lt;/b&gt;&lt;br&gt;Маршрутизация Service обычно исключает этот endpoint.">
+          <mxGeometry x="835" y="205" width="450" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="unready" parent="check-two" source="check-two-a" target="check-two-b" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#62419B;strokeWidth=2;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell parent="check-normal" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#4B607A;fontFamily=Helvetica;fontSize=22;fontStyle=0;align=left;verticalAlign=middle;spacing=12;" id="check-note" value="Readiness управляет готовностью к трафику. Для перезапуска контейнера предусмотрена liveness probe.">
+          <mxGeometry x="66" y="605" width="1200" height="53" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
