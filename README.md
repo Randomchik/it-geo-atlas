@@ -1,6 +1,6 @@
 # it-geo-atlas
 
-Engineering Atlas 2.0 — учебная карта веб-системы с уровнями L0–L5 и самопроверкой. [Лаунчер](semantic-zoom-poc/README.md) открывает [единую карту](semantic-zoom-poc/minion-runner-atlas.drawio), [классику](ItAtlas.drawio) или демо. [Методика](learning-methodology.md) · [Инструкция проекта](project-instructions.md) · [Справочник доменов](docs/web-architecture-v2/wiki/README.md) · [История решений](docs/history.md) · [История миграции](docs/master-03/README.md).
+Engineering Atlas 2.0 — универсальный инженерный атлас для веб-разработчиков. На одной карте можно проследить работу веб-системы от взаимодействия сервисов до оборудования (L0–L5) и проверить себя без исходных уроков. [Бизнес-требования и OpenSpec](openspec/changes/define-engineering-atlas/proposal.md). [Лаунчер](semantic-zoom-poc/README.md) открывает [единую карту](semantic-zoom-poc/minion-runner-atlas.drawio), [классику](ItAtlas.drawio) или демо. [Методика](learning-methodology.md) · [Инструкция проекта](project-instructions.md) · [Справочник доменов](docs/web-architecture-v2/wiki/README.md) · [История решений](docs/history.md) · [История миграции](docs/master-03/README.md).
 
 ## Установка и быстрые проверки
 
