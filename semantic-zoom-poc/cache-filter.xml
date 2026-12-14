@@ -10,6 +10,7 @@
     <filter-name>AtlasCacheRevalidation</filter-name>
     <url-pattern>/atlas/*</url-pattern>
     <url-pattern>/js/PostConfig.js</url-pattern>
+    <url-pattern>/plugins/atlas-sidebar.js</url-pattern>
     <url-pattern>/plugins/semantic-zoom.js</url-pattern>
     <url-pattern>/plugins/lesson-scenarios.js</url-pattern>
     <url-pattern>/plugins/atlas-details.js</url-pattern>

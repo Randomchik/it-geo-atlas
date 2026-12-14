@@ -29,11 +29,11 @@ function createCopy(name, negative) {
     return dir;
 }
 
-function runCase(name, negative) {
+function runCase(name, negative, legacy = false) {
     const dir = createCopy(name, negative);
     const output = path.join(dir, 'viewer');
     const result = spawnSync(process.execPath, [path.join(__dirname, 'viewer-check.cjs'), path.join(dir, 'draft.drawio'), output, path.join(dir, 'scenarios.json')], {
-        cwd: root, encoding: 'utf8', stdio: 'inherit'
+        cwd: root, encoding: 'utf8', stdio: 'inherit', env: { ...process.env, ATLAS_VIEWER_CHECK_LEGACY: legacy ? '1' : '0' }
     });
     const report = JSON.parse(fs.readFileSync(path.join(output, 'viewer.json'), 'utf8'));
     assert.equal(report.passed, !negative, `${name}: viewer.json passed`);
@@ -43,11 +43,12 @@ function runCase(name, negative) {
     else {
         assert.equal(report.spatial.passed, true, JSON.stringify(report.spatial.errors));
         assert.ok(report.results.some(item => item.entry === '@path' && item.passed), '@path endpoints are visibly checked');
+        assert.ok(report.results.every(item => item.checks.sidebarActiveMatches), 'sidebar follows the effective Auto LOD');
     }
     assert.equal(result.error, undefined);
     assert.equal(result.status, negative ? 1 : 0, `${name}: process status`);
 }
 
 runCase('positive', false);
-runCase('negative', true);
-console.log('PASS viewer-check positive and negative FHD cases');
+runCase('negative-legacy', true, true);
+console.log('PASS viewer-check sidebar positive and legacy negative FHD cases');

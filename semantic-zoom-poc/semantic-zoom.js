@@ -39,6 +39,19 @@ Draw.loadPlugin(function (ui) {
 
     const style = document.createElement('style');
     style.textContent = `
+        .atlas-branches { box-sizing: border-box; padding-inline: 10px; display: grid; gap: 14px 34px; height: 100%; align-items: center; }
+        .atlas-branches button {
+            position: relative; background: transparent; color: #204669; cursor: pointer;
+            border: none; border-left: 3px solid #a1c6c7; padding: 6px 8px 6px 25px;
+            text-align: left; font: 600 23px/1.24 system-ui, sans-serif;
+        }
+        .atlas-branches button::before {
+            content: ''; position: absolute; left: -8px; top: calc(50% - 7px);
+            width: 14px; height: 14px; background: #107d69; border-radius: 50%;
+        }
+        .atlas-branches button:hover, .atlas-branches button:focus-visible {
+            color: #006854; background: #dfefef; outline-color: #107d69;
+        }
         .geBtn[aria-label="Auto LOD"][hidden] { display: none; }
         [data-atlas-preview="outgoing"] { opacity: var(--atlas-preview-out); }
         [data-atlas-preview="incoming"] { opacity: var(--atlas-preview-in); }
@@ -108,6 +121,13 @@ Draw.loadPlugin(function (ui) {
     }
 
     graph.container.addEventListener('pointerdown', resetAnchor, true);
+    window.addEventListener('wheel', event => {
+        if (!auto || !active || !event.deltaX || event.ctrlKey || event.metaKey ||
+            Math.abs(event.deltaX) <= Math.abs(event.deltaY) || !graph.container.contains(event.target) ||
+            !graph.isLightboxView() || !overviewBounds()) return;
+        resetAnchor();
+        event.stopPropagation();
+    }, { capture: true, passive: true });
     graph.container.addEventListener('wheel', function (event) {
         if (!graph.isZoomWheelEvent(event)) {
             resetAnchor();
@@ -119,9 +139,12 @@ Draw.loadPlugin(function (ui) {
 
         const bounds = graph.container.getBoundingClientRect();
         const focus = { x: event.clientX - bounds.left, y: event.clientY - bounds.top };
-        if (!zoomAnchor || Math.hypot(focus.x - zoomAnchor.focus.x, focus.y - zoomAnchor.focus.y) > 12) {
+        const last = zoomAnchor?.settledCamera;
+        const current = camera();
+        const panned = last && last.scale === current.scale &&
+            Math.hypot(last.x - current.x, last.y - current.y) > 1;
+        if (!zoomAnchor || panned || Math.hypot(focus.x - zoomAnchor.focus.x, focus.y - zoomAnchor.focus.y) > 12) {
             resetAnchor();
-            const current = camera();
             const world = { x: (focus.x - current.x) / current.scale, y: (focus.y - current.y) / current.scale };
             zoomAnchor = { focus, world, hit: onLayer(world) };
         }
@@ -150,8 +173,141 @@ Draw.loadPlugin(function (ui) {
         pending = undefined;
     }
 
+    const frameIndex = new Map();
+    let sidebar;
+    let sidebarLevel;
+    const oldMenu = /^(?:atlas-header|atlas-title|nav-\d+|nav-recall|atlas-overview|atlas-map-fit(?:-\d+)?|go-.+)$/;
+
+    function atlasFrames(level) {
+        if (frameIndex.has(level)) return frameIndex.get(level);
+        const topics = [];
+        for (const cell of vertices(level)) {
+            if (!cell.id?.startsWith('go-')) continue;
+            const viewbox = branchLinks([cell], overviewBounds())[0]?.box;
+            if (viewbox?.atlasLod !== level) continue;
+            const text = graph.convertValueToString(cell).split(/<br\s*\/?>/i).at(-1);
+            const plain = document.createElement('textarea');
+            plain.innerHTML = text.replace(/<[^>]*>/g, '').replaceAll('<', '&lt;');
+            const label = plain.value.trim() || cell.id;
+            topics.push({ id: cell.id, label, viewbox });
+        }
+        frameIndex.set(level, topics);
+        return topics;
+    }
+
+    function follow(id) {
+        const cell = graph.getModel().getCell(id);
+        const link = cell && graph.getLinkForCell(cell);
+        if (link?.startsWith('data:action/json,')) {
+            graph.executeCustomActions(JSON.parse(link.slice('data:action/json,'.length)).actions, null, cell);
+        } else if (link && Graph.isPageLink(link)) {
+            graph.executeCustomActions([{ open: link }]);
+        }
+    }
+
+    let overviewMap;
+    function drawOverview() {
+        const topics = sidebar && atlasFrames(active);
+        if (!topics?.length) {
+            overviewMap?.remove();
+            overviewMap = undefined;
+            return;
+        }
+        const sheet = overviewBounds();
+        if (!sheet) return;
+        if (overviewMap?.topics !== topics || !overviewMap.isConnected) {
+            overviewMap?.remove();
+            const map = document.createElementNS('http://www.w3.org/2000/svg', 'foreignObject');
+            map.topics = topics;
+            map.setAttribute('width', '1620');
+            map.setAttribute('height', active === 'lod-0' ? '410' : '540');
+            const list = document.createElement('nav');
+            list.className = 'atlas-branches';
+            list.setAttribute('aria-label', 'Расположение ветвей');
+            const axis = name => [...new Set(topics.map(t => t.viewbox[name]))].sort((a,b) => a-b);
+            const xs = axis('x'), ys = axis('y');
+            list.style.gridTemplateColumns = 'repeat(' + xs.length + ', minmax(0,1fr))';
+            list.style.gridTemplateRows = 'repeat(' + ys.length + ', minmax(0,1fr))';
+            const frames = new Map();
+            for (const { id, label, viewbox } of topics) {
+                const position = (ys.indexOf(viewbox.y) + 1) + ' / ' + (xs.indexOf(viewbox.x) + 1);
+                if (!frames.has(position)) {
+                    const node = document.createElement('button');
+                    node.type = 'button';
+                    node.style.gridArea = position;
+                    node.addEventListener('pointerdown', event => { if (event.button === 0) event.stopPropagation(); });
+                    node.addEventListener('mousedown', event => { if (event.button === 0) event.stopPropagation(); });
+                    node.addEventListener('click', event => {
+                        event.stopPropagation();
+                        follow(id);
+                    });
+                    frames.set(position, node);
+                    list.append(node);
+                }
+                const node = frames.get(position);
+                const count = node.childElementCount;
+                const marker = document.createElement('span');
+                marker.dataset.atlasBranch = id;
+                marker.textContent = count ? ' · ' + label : label;
+                node.append(marker);
+            }
+            map.append(list);
+            view.getDrawPane().append(map);
+            overviewMap = map;
+        }
+        overviewMap.setAttribute('x', sheet.x + 110);
+        overviewMap.setAttribute('y', sheet.y + 335);
+    }
+
+    function syncSidebar() {
+        const model = graph.getModel();
+        const enabled = auto && active && ui.atlasSidebar && graph.isLightboxView() &&
+            ui.currentPage?.getId() === 'minion-atlas' && overviewBounds() &&
+            new URLSearchParams(location.search).get('sidebar') !== '0';
+        if (!enabled) {
+            sidebar?.destroy();
+            sidebar = sidebarLevel = undefined;
+            return;
+        }
+        if (sidebar && sidebarLevel === active) return;
+        const levels = available.map(id => ({
+            id, label: graph.convertValueToString(layerCells.get(id)[0]).split('·').slice(1).join('·').trim()
+        }));
+        const data = { active, levels, topics: atlasFrames(active) };
+        try {
+            if (sidebar) sidebar.update(data);
+            else sidebar = ui.atlasSidebar.mount({
+                ...data, graph,
+                onLevel: id => follow('nav-' + id.slice(4)),
+                onTopic: follow,
+                onResize: width => {
+                    const c = graph.container;
+                    if (!width || !c.clientWidth) return;
+                    const current = camera();
+                    const world = { x: (width / 2 - current.x) / current.scale,
+                        y: (c.clientHeight / 2 - current.y) / current.scale };
+                    resetAnchor();
+                    handOff(active, current.scale * c.clientWidth / width, world,
+                        { x: c.clientWidth / 2, y: c.clientHeight / 2 });
+                },
+                onOverview: () => follow('atlas-overview'),
+                onFit: () => {
+                    const id = 'atlas-map-fit-' + active.slice(4);
+                    follow(model.getCell(id) ? id : 'atlas-map-fit');
+                },
+                onRecall: () => follow('nav-recall')
+            });
+            sidebarLevel = active;
+        } catch (error) {
+            ui.atlasSidebar.destroy();
+            sidebar = undefined;
+            console.warn('Atlas sidebar unavailable', error);
+        }
+    }
+
     const isCellVisible = graph.isCellVisible;
     graph.isCellVisible = function (cell) {
+        if (sidebar && oldMenu.test(cell?.id)) return false;
         return visibility.has(cell) ? visibility.get(cell) : isCellVisible.apply(this, arguments);
     };
 
@@ -179,6 +335,8 @@ Draw.loadPlugin(function (ui) {
         if (pageChanged) {
             cancelNavigation();
             preview = undefined;
+            frameIndex.clear();
+            sidebarLevel = undefined;
             root = pageRoot;
             active = pageLevels.get(root);
         }
@@ -228,7 +386,9 @@ Draw.loadPlugin(function (ui) {
             ? 'Switch to Manual LOD to edit using the native Layers panel'
             : 'Resume semantic zoom at the current level';
 
-        const changed = visibility.size !== next.size ||
+        const wasMounted = Boolean(sidebar);
+        syncSidebar();
+        const changed = wasMounted !== Boolean(sidebar) || visibility.size !== next.size ||
             Array.from(next).some(([layer, visible]) => visibility.get(layer) !== visible);
         if (changed) {
             visibility = next;
@@ -316,6 +476,7 @@ Draw.loadPlugin(function (ui) {
             style.setProperty('--atlas-preview-in', progress);
             style.setProperty('--atlas-preview-out', 1 - progress);
             const ratio = incoming / scale;
+            if (overviewMap) mark(overviewMap, 'outgoing');
             levelNodes(active, false).forEach(node => mark(node, 'outgoing'));
             levelNodes(preview.level, false).forEach(node => mark(node, 'incoming', ratio));
             // The shared frame and annotations also meet the native camera
@@ -367,8 +528,10 @@ Draw.loadPlugin(function (ui) {
     }
 
     function onLayer(point) {
-        return graph.getCellAt((point.x + view.translate.x) * view.scale,
-            (point.y + view.translate.y) * view.scale, layerCells.get(active)[0]) != null;
+        const cell = graph.getCellAt((point.x + view.translate.x) * view.scale,
+            (point.y + view.translate.y) * view.scale, layerCells.get(active)[0]);
+        if (cell) return true;
+        return atlasFrames(active).some(topic => contains(topic.viewbox, point));
     }
 
     function vertices(level) {
@@ -634,6 +797,7 @@ Draw.loadPlugin(function (ui) {
             const current = camera();
             const world = { x: (focus.x - current.x) / current.scale,
                 y: (focus.y - current.y) / current.scale };
+            if (settled && zoomAnchor) zoomAnchor.settledCamera = current;
             const source = zoomAnchor?.world || world;
             const remote = overview && !contains(overview, source);
             if (remote && !(zoomAnchor?.hit ?? onLayer(source))) {
@@ -676,7 +840,7 @@ Draw.loadPlugin(function (ui) {
                 handOff(next, landingScale, target.world, landing);
                 if (remote || returnPoint) {
                     returnPoint = { level: origin, world: source, bounds: remote ? zoomAnchor?.bounds : overview };
-                    zoomAnchor = { focus, world: target.world, bounds: target.bounds, hit: true };
+                    zoomAnchor = { focus, world: target.world, bounds: target.bounds, hit: true, settledCamera: camera() };
                 } else {
                     resetAnchor();
                 }
@@ -705,6 +869,7 @@ Draw.loadPlugin(function (ui) {
         const previousScale = lastScale;
         lastScale = view.scale;
         const result = validate.apply(this, arguments);
+        drawOverview();
         paintPreview();
 
         if (changed && graph.getSelectionCount() > 0) {
@@ -781,7 +946,20 @@ Draw.loadPlugin(function (ui) {
         }
 
         const action = { ...step, viewbox: { ...box, border, smooth: false } };
-        void navigate(box.atlasLod, () => executeCustomActions.call(this, [action], done, cell), true);
+        void navigate(box.atlasLod, () => {
+            executeCustomActions.call(this, [action], () => {
+                if (sidebar && !isOverview && active === box.atlasLod) {
+                    const c = graph.container;
+                    const { x, y, scale } = camera();
+                    if (x + box.x * scale < -1 || y + box.y * scale < -1 ||
+                        x + (box.x + box.width) * scale > c.clientWidth + 1 ||
+                        y + (box.y + box.height) * scale > c.clientHeight + 1) {
+                        handOff(active, scale, center(box), { x: c.clientWidth / 2, y: c.clientHeight / 2 });
+                    }
+                }
+                done?.();
+            }, cell);
+        }, true);
     };
 
     toggle.addEventListener('click', function () {
@@ -795,6 +973,11 @@ Draw.loadPlugin(function (ui) {
         lastScale = view.scale;
     }
 
+    graph.getModel().addListener(mxEvent.CHANGE, () => {
+        frameIndex.clear();
+        sidebarLevel = undefined;
+        if (sidebar) view.validate();
+    });
     ui.editor.addListener('fileLoaded', finishPageFit);
     ui.editor.addListener('pageSelected', finishPageFit);
     view.validate();

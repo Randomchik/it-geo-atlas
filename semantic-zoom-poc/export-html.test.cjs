@@ -34,10 +34,10 @@ async function checkOffline(browser, filename, source, key, first, next) {
         assert.ok(xml === source.replace(/\r\n?/g, '\n'), 'Embedded XML differs from selected map');
         if (process.env.ATLAS_EXPORT_DIR) await page.screenshot({path: path.join(root, key + '.png')});
         if (key === 'unified') {
-            assert.ok(await text('L0 · Система').evaluate(element => {
+            assert.ok(await page.locator('[data-atlas-sidebar] [data-atlas-lod="0"]').evaluate(element => {
                 const r = element.getBoundingClientRect();
                 return r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth;
-            }), 'Opening overview outside viewport');
+            }), 'Opening sidebar level is outside viewport');
             await page.mouse.move(960, 512);
             await page.keyboard.down('Control');
             try {
@@ -50,10 +50,10 @@ async function checkOffline(browser, filename, source, key, first, next) {
             }
             await level(1);
             await page.waitForTimeout(650);
-            await text('L3 · Программа').click();
+            await page.locator('[data-atlas-sidebar] [data-atlas-lod="3"]').click();
             await level(3);
             await page.waitForTimeout(600);
-            await page.getByText('HTTP → ASGI').first().click();
+            await page.locator('[data-atlas-sidebar] [data-atlas-topic="go-application-3-2"]').click();
             await page.waitForTimeout(550);
             await page.getByText('HTTP parser').first().dblclick();
             await page.getByRole('complementary', {name:'Properties'}).waitFor();
@@ -64,11 +64,11 @@ async function checkOffline(browser, filename, source, key, first, next) {
             await text('↑ L3 · HTTP → ASGI').click();
             await level(3);
             await page.waitForTimeout(600);
-            await page.getByRole('button', {name:'Вернуться к обзору'}).click();
-            await text('L5 · Оборудование').click();
+            await page.locator('[data-atlas-sidebar] [data-atlas-action="overview"]').click();
+            await page.locator('[data-atlas-sidebar] [data-atlas-lod="5"]').click();
             await level(5);
             await page.waitForTimeout(600);
-            await page.getByText('Ядра и SMT').first().click();
+            await page.locator('[data-atlas-sidebar] [data-atlas-topic="go-hardware-5-1"]').click();
             await page.waitForTimeout(600);
             await text('Посчитать логические CPU').click();
             await page.locator('dialog[open] .lesson-result').waitFor();
@@ -84,6 +84,7 @@ async function checkOffline(browser, filename, source, key, first, next) {
             await page.getByText('К схеме ↗').first().click();
             await level(1);
             await page.waitForFunction(() => document.querySelector('#atlas-controls select').value === 'minion-atlas');
+            await require('./sidebar-route.cjs')(page, 'offline');
         }
         await pages.selectOption(first);
         assert.deepEqual(errors, []);

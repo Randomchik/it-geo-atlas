@@ -19,9 +19,12 @@ async function checkVersions(page) {
 async function checkMapDetails(page, entry) {
     await page.goto(launcher);
     await page.locator(entry).click();
-    await page.getByText('L0 · Система', { exact: true }).waitFor();
-    await page.getByText('L3 · Программа', { exact: true }).click();
+    await page.locator('[data-atlas-sidebar] [data-atlas-lod="0"]').waitFor();
+    await page.locator('[data-atlas-sidebar] [data-atlas-lod="3"]').click();
     await page.waitForFunction(() => document.querySelector('[aria-label="Auto LOD"]')?.textContent === 'Auto LOD · lod-3');
+    await page.locator('[data-atlas-sidebar] [data-atlas-topic="go-application-3-2"]').click();
+    await page.waitForFunction(() => !document.documentElement.classList.contains('atlas-lod-motion') &&
+        document.querySelector('[data-atlas-topic="go-application-3-2"]')?.getAttribute('aria-current') === 'true');
     const parser = page.getByText('HTTP parser', { exact: false }).first();
     await parser.waitFor({ timeout: 10000 });
     const properties = page.getByRole('complementary', { name: 'Properties' });
@@ -33,15 +36,15 @@ async function checkMapDetails(page, entry) {
 }
 
 async function checkRecall(page) {
-    await page.getByText('Самопроверка · 14 вопросов', { exact: true }).click();
+    await page.locator('[data-atlas-sidebar] [data-atlas-action="recall"]').click();
     await page.getByText('Самопроверка по уроку', { exact: true }).waitFor();
     assert.equal(await page.getByText('К схеме ↗', { exact: false }).count(), 14);
     await noteIcon(page, 'Критерий ответа').first().click();
     await page.locator('.geNoteBox').waitFor();
     await page.keyboard.press('Escape');
     await page.getByText('← К IT Atlas', { exact: true }).click();
-    await page.getByText('Самопроверка · 14 вопросов', { exact: true }).waitFor();
-    await page.getByText('Самопроверка · 14 вопросов', { exact: true }).click();
+    await page.locator('[data-atlas-sidebar] [data-atlas-action="recall"]').waitFor();
+    await page.locator('[data-atlas-sidebar] [data-atlas-action="recall"]').click();
     await page.getByText('Самопроверка по уроку', { exact: true }).waitFor();
     await page.getByText('К схеме ↗', { exact: false }).nth(12).click();
     await page.getByText('Сокет → HTTP · как байты становятся запросом', { exact: true }).waitFor();

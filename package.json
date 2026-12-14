@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "test": "python3 -B -m unittest discover -s atlas_tools -t .",
-    "test:browser": "node semantic-zoom-poc/atlas-interactions.cjs && node semantic-zoom-poc/zoom-regression.cjs && node semantic-zoom-poc/export-html.test.cjs && node atlas_tools/test_viewer_check.cjs"
+    "test:browser": "node semantic-zoom-poc/atlas-interactions.cjs && node semantic-zoom-poc/zoom-regression.cjs && node semantic-zoom-poc/zoom-controls.cjs && node semantic-zoom-poc/sidebar-route.cjs && node semantic-zoom-poc/export-html.test.cjs && node atlas_tools/test_viewer_check.cjs && node semantic-zoom-poc/zoom-horizontal.cjs"
   },
   "devDependencies": {"playwright": "1.64.1"}
 }

@@ -72,8 +72,8 @@
     }
 
     async function makeHtml() {
-        const [xml, runtime, zoom, lessons, details] = await Promise.all([
-            diagram, '../js/viewer-static.min.js', '../plugins/semantic-zoom.js',
+        const [xml, runtime, sidebar, zoom, lessons, details] = await Promise.all([
+            diagram, '../js/viewer-static.min.js', '../plugins/atlas-sidebar.js', '../plugins/semantic-zoom.js',
             '../plugins/lesson-scenarios.js', '../plugins/atlas-details.js'
         ].map(resource));
         const doc = new DOMParser().parseFromString(xml, 'application/xml');
@@ -95,6 +95,7 @@
                   box-shadow:0 3px 14px #16283e20}
                 #atlas-controls :is(button,select){font:600 14px system-ui;color:#234c74;border:0;border-radius:7px;
                   background:#fff;min-width:32px;max-width:48vw;height:32px;padding:0 8px;cursor:pointer}
+                body:has([data-atlas-sidebar]:not([hidden])) #atlas-controls button:last-child{display:none}
                 #atlas-controls :is(button,select):hover{background:#edf4fe}
             </style>`,
             '<main id="atlas">Открываем атлас…</main><textarea hidden id="atlas-xml">',
@@ -103,7 +104,7 @@
             '<!-- draw.io viewer-static.min.js · https://github.com/jgraph/drawio · bundled from local draw.io -->',
             script(runtime),
             script('window.Draw = {loadPlugin: fn => window.atlasPlugins.push(fn)};'),
-            script(zoom), script(lessons), script(details),
+            script(sidebar), script(zoom), script(lessons), script(details),
             script('(' + startViewer.toString() + ')();'), '</html>'
         ], { type: 'text/html;charset=utf-8' });
     }

@@ -108,28 +108,19 @@ async function main() {
                     page.on('response', async response => {
                         if (response.url() === MAP_URL) responseBytes = await response.body();
                     });
-                    await page.goto(ORIGIN + '/atlas/open.html?atlas=minion');
+                    const legacy = process.env.ATLAS_VIEWER_CHECK_LEGACY === '1';
+                    await page.goto(ORIGIN + '/atlas/open.html?atlas=minion' + (legacy ? '&sidebar=0' : ''));
                     await page.locator('#viewer').click();
                     await page.waitForFunction(() => window.atlasTest?.currentPage?.getId() === 'minion-atlas');
                     await page.waitForTimeout(250);
                     result.checks.servedBytesMatch = Boolean(responseBytes && responseBytes.equals(bytes));
                     result.checks.sha256 = digest;
                     if (!result.checks.servedBytesMatch) throw new Error('Bytes served to the viewer differ from the draft');
+                    const sidebarAvailable = await page.locator('[data-atlas-sidebar]').isVisible().catch(() => false);
                     const clickCell = async id => {
                         const actionLod = await page.evaluate(cellId => {
                             const g = window.atlasTest.editor.graph;
                             const cell = g.getModel().getCell(cellId);
-                            const state = g.getView().getState(cell);
-                            const text = state?.text?.node;
-                            const element = text?.querySelector('foreignObject div div div') || text?.querySelector('text') || state?.shape?.node;
-                            if (!element) throw new Error(`Cell has no rendered element: ${cellId}`);
-                            const r = element.getBoundingClientRect();
-                            const gRect = g.container.getBoundingClientRect();
-                            const left = Math.max(0, gRect.left), top = Math.max(0, gRect.top);
-                            const right = Math.min(innerWidth, gRect.right), bottom = Math.min(innerHeight, gRect.bottom);
-                            if (r.left < left || r.top < top || r.right > right || r.bottom > bottom || r.width <= 0 || r.height <= 0) {
-                                throw new Error(`Cell is outside viewport: ${cellId}`);
-                            }
                             const value = cell?.value;
                             const link = value?.getAttribute?.('link') || '';
                             let expected = null;
@@ -142,14 +133,34 @@ async function main() {
                             }
                             return expected;
                         }, id);
-                        const handle = await page.evaluateHandle(cellId => {
-                            const g = window.atlasTest.editor.graph, state = g.getView().getState(g.getModel().getCell(cellId));
-                            const text = state?.text?.node;
-                            return text?.querySelector('foreignObject div div div') || text?.querySelector('text') || state?.shape?.node;
-                        }, id);
-                        const element = handle.asElement();
-                        await element.click({ timeout: 2500 });
-                        await handle.dispose();
+                        let panelButton;
+                        if (sidebarAvailable && /^nav-(\d+)$/.test(id)) panelButton = page.locator(`[data-atlas-sidebar] [data-atlas-lod="${id.slice(4)}"]`);
+                        else if (sidebarAvailable && id.startsWith('go-')) panelButton = page.locator(`[data-atlas-sidebar] [data-atlas-topic="${id}"]`);
+                        else if (sidebarAvailable && /^atlas-overview(?:-\d+)?$/.test(id)) panelButton = page.locator('[data-atlas-sidebar] [data-atlas-action="overview"]');
+                        else if (sidebarAvailable && /^atlas-map-fit(?:-\d+)?$/.test(id)) panelButton = page.locator('[data-atlas-sidebar] [data-atlas-action="fit"]');
+                        if (panelButton && await panelButton.count()) {
+                            await panelButton.click({ timeout: 2500 });
+                            if (/^nav-(\d+)$/.test(id)) await page.waitForFunction(n => document.querySelector(`[data-atlas-sidebar] [data-atlas-lod="${n}"]`)?.getAttribute('aria-current') === 'true', id.slice(4));
+                        } else {
+                            const insideViewport = await page.evaluate(cellId => {
+                                const g = window.atlasTest.editor.graph, state = g.getView().getState(g.getModel().getCell(cellId));
+                                const text = state?.text?.node;
+                                const element = text?.querySelector('foreignObject div div div') || text?.querySelector('text') || state?.shape?.node;
+                                if (!element) return false;
+                                const r = element.getBoundingClientRect(), gRect = g.container.getBoundingClientRect();
+                                return r.left >= Math.max(0, gRect.left) && r.top >= Math.max(0, gRect.top) &&
+                                    r.right <= Math.min(innerWidth, gRect.right) && r.bottom <= Math.min(innerHeight, gRect.bottom) && r.width > 0 && r.height > 0;
+                            }, id);
+                            if (!insideViewport) throw new Error(`Cell is outside viewport: ${id}`);
+                            const handle = await page.evaluateHandle(cellId => {
+                                const g = window.atlasTest.editor.graph, state = g.getView().getState(g.getModel().getCell(cellId));
+                                const text = state?.text?.node;
+                                return text?.querySelector('foreignObject div div div') || text?.querySelector('text') || state?.shape?.node;
+                            }, id);
+                            const element = handle.asElement();
+                            await element.click({ timeout: 2500 });
+                            await handle.dispose();
+                        }
                         await page.waitForTimeout(500);
                         await page.waitForFunction(() => !document.documentElement.classList.contains('atlas-lod-motion') &&
                             !window.atlasTest.editor.graph.executingCustomActions);
@@ -166,6 +177,12 @@ async function main() {
                     if (!entryExists) throw new Error(`Entry cell not found: ${scenario.entry}`);
                     if (scenario.lod > 0) await clickCell(`nav-${scenario.lod}`);
                     result.checks.inputLevelReached = await page.evaluate(level => document.querySelector('[aria-label="Auto LOD"]')?.textContent?.trim() === `Auto LOD · lod-${level}`, scenario.lod);
+                    if (sidebarAvailable) {
+                        result.checks.sidebarLevelCurrent = await page.evaluate(level => {
+                            const buttons = [...document.querySelectorAll('[data-atlas-sidebar] [data-atlas-lod]')];
+                            return buttons.filter(button => button.getAttribute('aria-current') === 'true').map(button => button.dataset.atlasLod).join(',') === String(level);
+                        }, scenario.lod);
+                    }
                     if (!result.checks.inputLevelReached) throw new Error(`Could not reach input level lod-${scenario.lod}`);
                     result.checks.via = [];
                     let currentLod = await observedLod();
@@ -234,6 +251,15 @@ async function main() {
                         const cells = {};
                         for (const id of scenario.targets) {
                             const cell = g.getModel().getCell(id), s = cell && g.getView().getState(cell);
+                            if (!s && id.startsWith('go-')) {
+                                const node = c.querySelector('[data-atlas-branch="' + CSS.escape(id) + '"]')?.closest('button');
+                                const box = node?.getBoundingClientRect();
+                                if (box && box.width && box.height) {
+                                    cells[id] = { visible: true, bounds: box.toJSON(), inside: box.left >= viewport.left &&
+                                        box.top >= viewport.top && box.right <= viewport.right && box.bottom <= viewport.bottom };
+                                    continue;
+                                }
+                            }
                             if (!s) { cells[id] = { visible: false }; continue; }
                             const left = r.left + s.x - c.scrollLeft, top = r.top + s.y - c.scrollTop;
                             cells[id] = { visible: true, bounds: { left, top, right: left + s.width, bottom: top + s.height },
@@ -263,6 +289,13 @@ async function main() {
                         frameEntry: frames.length ? scenario.entry : null };
                     result.checks.entryTransition = { id: scenario.entry, expectedLod: expectedEntryLod, observedLod: state.lod,
                         passed: Boolean(expectedEntryLod) && state.lod === `Auto LOD · ${expectedEntryLod}` };
+                    if (sidebarAvailable) {
+                        result.checks.sidebarActiveMatches = await page.evaluate(() => {
+                            const active = document.querySelectorAll('[data-atlas-sidebar] [data-atlas-lod][aria-current="true"]');
+                            const status = document.querySelector('[aria-label="Auto LOD"]')?.textContent?.match(/lod-\d+/)?.[0];
+                            return active.length === 1 && active[0].dataset.atlasLod === status?.slice(4);
+                        });
+                    }
                     if (scenario.entry === '@path') result.checks.pathSupports = pathSupportMeasurements;
                     result.checks.lodMatches = result.checks.entryTransition.passed;
                     result.checks.targetsVisible = Object.values(state.cells).every(cell => cell.visible);
@@ -270,7 +303,8 @@ async function main() {
                     if (scenario.entry === '@path' && pathSupportsVisible) result.checks.targetsInsideViewport = true;
                     await page.screenshot({ path: screenshot });
                     result.screenshot = screenshot;
-                    result.passed = result.checks.servedBytesMatch && result.checks.viaPassed && result.checks.lodMatches && result.checks.targetsVisible && result.checks.targetsInsideViewport;
+                    result.passed = result.checks.servedBytesMatch && result.checks.viaPassed && result.checks.lodMatches && result.checks.targetsVisible && result.checks.targetsInsideViewport &&
+                        (!sidebarAvailable || result.checks.sidebarLevelCurrent && result.checks.sidebarActiveMatches);
                     if (!result.checks.lodMatches) result.errors.push(`Entry ${scenario.entry}: expected ${expectedEntryLod || 'LOD from data:action/json'}, observed ${state.lod}`);
                     for (const [id, cell] of Object.entries(state.cells)) if (!cell.visible || (!cell.inside && scenario.entry !== '@path')) result.errors.push(`Target ${id} is ${cell.visible ? 'outside viewport' : 'not visible'}`);
                 } catch (error) {

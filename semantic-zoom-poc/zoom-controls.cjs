@@ -16,7 +16,11 @@ const viewerUrl = async (page, map = 'minion') => {
     await page.waitForTimeout(500);
 };
 const lod = page => page.locator('[aria-label="Auto LOD"]');
-const settle = page => page.waitForTimeout(350);
+async function settle(page) {
+    await page.waitForTimeout(450);
+    await page.waitForFunction(() => !window.atlasTest.editor.graph.executingCustomActions &&
+        !document.documentElement.classList.contains('atlas-lod-motion'));
+}
 
 async function wheel(page, x, y, delta, count = 18) {
     await page.mouse.move(x, y);
@@ -55,11 +59,11 @@ async function checkUnified(page) {
     assert.match(await lod(page).innerText(), /lod-0/);
 
     // Fit the active level's whole canvas, then follow its overview link.
-    await page.getByText('Весь слой', { exact: true }).first().click();
+    await page.locator('[data-atlas-sidebar] [data-atlas-action="fit"]').click();
     await settle(page);
     assert.match(await lod(page).innerText(), /Auto LOD · lod-0/);
     assert.ok(await scale() < baseline, 'whole canvas fits at a smaller scale');
-    await page.getByText('Обзор', { exact: true }).first().click();
+    await page.locator('[data-atlas-sidebar] [data-atlas-action="overview"]').click();
     await settle(page);
     assert.match(await lod(page).innerText(), /Auto LOD · lod-0/);
 
@@ -77,7 +81,7 @@ async function checkUnified(page) {
     const canvas = page.locator('.geDiagramContainer');
     const box = await canvas.boundingBox();
     const px = box.x + box.width * .48;
-    const py = box.y + box.height * .48;
+    const py = box.y + box.height * .20;
     await page.mouse.move(px, py);
     await page.mouse.down({ button: 'middle' });
     await page.mouse.move(px - 110, py - 70, { steps: 6 });
@@ -88,22 +92,22 @@ async function checkUnified(page) {
     assert.ok(Math.abs(cameraAfterPan.x - cameraBeforePan.x) + Math.abs(cameraAfterPan.y - cameraBeforePan.y) > 1,
         'middle-button drag pans the canvas');
 
-    // Zoom outward at L0 and inward at L4: neither edge may wrap or overshoot.
-    await page.getByText('Обзор', { exact: true }).first().click();
+    // Zoom outward at L0 and inward at L5: neither edge may wrap or overshoot.
+    await page.locator('[data-atlas-sidebar] [data-atlas-action="overview"]').click();
     await settle(page);
     assert.match(await lod(page).innerText(), /lod-1/, 'overview action preserves the current LOD');
     await wheel(page, initial.x, initial.y, 70, 22);
     assert.match(await lod(page).innerText(), /Auto LOD · lod-0/);
-    await page.getByText('Обзор', { exact: true }).first().click();
+    await page.locator('[data-atlas-sidebar] [data-atlas-action="overview"]').click();
     await settle(page);
     await wheel(page, initial.x, initial.y, 70, 80);
     assert.match(await lod(page).innerText(), /lod-0/, 'L0 outward edge stays at L0');
-    for (let level = 1; level <= 4; level++) {
+    for (let level = 1; level <= 5; level++) {
         await wheel(page, initial.x, initial.y, -70, 32);
     }
-    assert.match(await lod(page).innerText(), /lod-4/);
+    assert.match(await lod(page).innerText(), /lod-5/);
     await wheel(page, initial.x, initial.y, -70, 80);
-    assert.match(await lod(page).innerText(), /lod-4/, 'L4 inward edge stays at L4');
+    assert.match(await lod(page).innerText(), /lod-5/, 'L5 inward edge stays at L5');
 }
 
 async function checkDemo(page) {
@@ -150,7 +154,7 @@ async function checkDemo(page) {
         await checkUnified(page);
         await checkDemo(page);
         await page.close();
-        console.log('zoom controls: Manual, Весь слой, Обзор, pan, L0/L4 edges, demo without atlas-sheet passed');
+        console.log('zoom controls: Manual, Весь слой, Обзор, pan, L0/L5 edges, demo without atlas-sheet passed');
     } finally {
         await browser.close();
     }

@@ -70,20 +70,12 @@ async function worldAt(page, point) {
 }
 
 async function openRemoteBranch(page, route) {
-    const clickCell = async id => {
-        const handle = await page.evaluateHandle(cellId => {
-            const g = window.atlasTest.editor.graph;
-            const s = g.getView().getState(g.getModel().getCell(cellId));
-            return s?.text?.node?.querySelector('foreignObject div div div') || s?.shape?.node;
-        }, id);
-        assert.ok(handle.asElement(), id);
-        await handle.asElement().click();
-        await handle.dispose();
-        await page.waitForTimeout(850);
-    };
-    await clickCell('nav-3');
+    await page.locator('[data-atlas-sidebar] [data-atlas-lod="3"]').click();
+    await page.waitForFunction(() => document.querySelector('[data-atlas-sidebar] [data-atlas-lod="3"]')?.getAttribute('aria-current') === 'true');
     if (route === 'link') {
-        await clickCell('go-application-3-2');
+        await page.locator('[data-atlas-sidebar] [data-atlas-topic="go-application-3-2"]').click();
+        await page.waitForFunction(() => !document.documentElement.classList.contains('atlas-lod-motion') &&
+            !window.atlasTest.editor.graph.executingCustomActions);
     } else {
         const scrolled = await page.evaluate(() => {
             const g = window.atlasTest.editor.graph;
@@ -149,7 +141,7 @@ async function checkRemoteBranchGestures(browser, input, route) {
                 }
             }
         }
-        await page.getByText('L5 · Оборудование', { exact: true }).click();
+        await page.locator('[data-atlas-sidebar] [data-atlas-lod="5"]').click();
         await page.waitForFunction(() => document.querySelector('[aria-label="Auto LOD"]')?.textContent === 'Auto LOD · lod-5');
         assert.equal((await camera(page)).lod, 'Auto LOD · lod-5', 'direct L3→L5 jump skips L4');
     } finally {
@@ -168,6 +160,7 @@ async function assertPreviewThreshold(page, scales, expectedPreviews, level) {
         }, scale);
         const result = await settledCamera(page);
         assert.equal(result.lod, 'Auto LOD · lod-' + level);
+        assert.equal(await page.locator('[data-atlas-lod][aria-current="true"]').getAttribute('data-atlas-lod'), String(level));
         assert.equal(result.preview, expectedPreviews[index], 'preview at ' + Math.round(scale * 100) + '%');
     }
     await page.evaluate(() => window.atlasTest.editor.graph.fireEvent(new mxEventObject('zoomPreviewComplete')));
@@ -241,18 +234,18 @@ async function check(browser, width, mode, reducedMotion) {
             await assertPreviewThreshold(page, [1.6, 1.79, 1.81, 1.79], [false, false, true, false], 3);
         }
 
-        await page.getByText('L5 · Оборудование', { exact: true }).click();
+        await page.locator('[data-atlas-sidebar] [data-atlas-lod="5"]').click();
         await page.waitForFunction(() => !document.documentElement.classList.contains('atlas-lod-motion') &&
             document.querySelector('[aria-label="Auto LOD"]')?.textContent === 'Auto LOD · lod-5');
         result = await settledCamera(page);
         assertLanding(result, 5, deeperScale, viewport);
 
-        await page.getByText('Весь слой', { exact: true }).first().click();
+        await page.locator('[data-atlas-sidebar] [data-atlas-action="fit"]').click();
         result = await settledCamera(page);
         assert.equal(result.lod, 'Auto LOD · lod-5');
         assert.ok(result.scale < deeperScale, 'Whole layer must include the remote branches');
         assert.ok((await branchFocus(page, 'cpu-logic-alu')).visible, 'far edge of L5');
-        await page.getByText('Обзор', { exact: true }).first().click();
+        await page.locator('[data-atlas-sidebar] [data-atlas-action="overview"]').click();
         await page.waitForTimeout(550);
         result = await settledCamera(page);
         assertLanding(result, 5, overviewScale, viewport);

@@ -16,6 +16,10 @@ Draw.loadPlugin(function (ui) {
             background: Canvas; color: CanvasText; box-shadow: 0 0 16px #0003;
             font: 14px/1.5 system-ui, sans-serif;
         }
+        body:has([data-atlas-sidebar]) .atlas-details-panel { width: min(390px, 55vw); }
+        body:has([data-atlas-sidebar]):has(.atlas-details-panel:not([hidden])) [aria-label="Auto LOD"] {
+            right: calc(min(390px, 55vw) + 12px) !important;
+        }
         .atlas-details-panel header { display: flex; align-items: center; justify-content: space-between; }
         .atlas-details-panel h2 { margin: 0; font-size: 18px; }
         .atlas-details-panel button { cursor: pointer; }
@@ -71,7 +75,9 @@ Draw.loadPlugin(function (ui) {
     header.append(title, close);
 
     function closePanel() {
+        if (panel.hidden) return;
         panel.hidden = true;
+        graph.container.dispatchEvent(new Event('atlas-properties'));
         panel.replaceChildren();
     }
 
@@ -148,6 +154,7 @@ Draw.loadPlugin(function (ui) {
         }
 
         panel.hidden = false;
+        graph.container.dispatchEvent(new Event('atlas-properties'));
         panel.scrollTop = 0;
         close.focus();
     }

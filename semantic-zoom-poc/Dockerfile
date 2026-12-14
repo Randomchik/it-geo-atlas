@@ -1,5 +1,6 @@
 FROM jgraph/drawio:32.8.0
 
+COPY atlas-sidebar.js /usr/local/tomcat/webapps/draw/plugins/atlas-sidebar.js
 COPY semantic-zoom.js /usr/local/tomcat/webapps/draw/plugins/semantic-zoom.js
 COPY lesson-scenarios.js /usr/local/tomcat/webapps/draw/plugins/lesson-scenarios.js
 COPY atlas-details.js /usr/local/tomcat/webapps/draw/plugins/atlas-details.js

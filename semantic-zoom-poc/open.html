@@ -119,7 +119,9 @@
   const diagram = new URL(version.file, location.href);
   const flags = 'splash=0&gapi=0&od=0&db=0&tr=0&gh=0&gl=0&math=0&stealth=1&dark=0';
   const hash = '#U' + encodeURIComponent(diagram.href);
-  const viewerUrl = '../?' + flags + '&lightbox=1&viewer-ui=modern&layers=1&nav=1&tooltip-icons=1';
+  const legacy = new URLSearchParams(location.search).get('sidebar') === '0';
+  const viewerUrl = '../?' + flags + '&lightbox=1&viewer-ui=modern&layers=1&nav=1&tooltip-icons=1' +
+    (legacy ? '&sidebar=0' : '');
 
   document.title = 'IT Atlas · ' + version.title;
   document.getElementById('active-title').textContent = version.title;
