@@ -40,6 +40,11 @@ def evaluate(event, root=ROOT):
                     if registry.get("compact", {}).get("version") == 2:
                         from atlas_tools.compact import validate
                         validate(after, registry)
+                        if draft in paths:
+                            from atlas_tools.canon import audit
+                            frames = audit(after, registry)
+                            feedback.extend(f"{frame['address']} · {message}" for frame in frames
+                                            for message in frame["findings"][:1])
                         feedback.append(f"Обновление карты после ручных правок: python3 -B -m scripts.geo10.refresh {folder.name}")
                     if before != after:
                         check_geography(folder, before, after, plan.get("scenarios", []))

@@ -45,7 +45,9 @@ window.createAtlasWorld = function ({ui, graph, view, layerCells, reducedMotion,
 .atlas-world[data-hit=map] [data-ink=map]:not([data-spot]),.atlas-world[data-hit=map] [data-ink=map]:not([data-spot]) * {pointer-events:none!important}
 .atlas-world [data-spot][data-tracked] rect {fill-opacity:.24!important}
 .atlas-world [data-spot][data-current=true] rect {stroke:#247978;stroke-width:10;stroke-dasharray:32 22}
-.atlas-world[data-highlighting] [data-arrow] {--emphasis:.43}
+.atlas-world [data-cross-frame] {--emphasis:.42}
+.atlas-world[data-highlighting] [data-arrow] {--emphasis:.32}
+.atlas-world[data-highlighting] [data-cross-frame] {--emphasis:.14}
 .atlas-world[data-highlighting] [data-arrow][data-tracked] {--emphasis:1;filter:drop-shadow(0 0 2px #fff) saturate(1.55)}
 .atlas-world [data-arrow][data-tracked] path[stroke]:not([stroke="none"]) {stroke-width:var(--weight)!important}
 .atlas-side-footer .geo-zoom {display:flex;gap:6px;align-items:center;justify-content:center}
@@ -422,6 +424,7 @@ window.createAtlasWorld = function ({ui, graph, view, layerCells, reducedMotion,
                     node.dataset.ink=kind;
                     if(c.edge){
                         node.dataset.arrow=c.id;
+                        node.toggleAttribute('data-cross-frame',c.getAttribute('atlasCrossFrame')==='1');
                         for(const end of [c.source,c.target]){
                             if(!end) continue;
                             if(!arrows.has(end.id)) arrows.set(end.id,[]);

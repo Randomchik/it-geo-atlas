@@ -34,14 +34,31 @@ def add_portal(tree,registry,uid,source,address,question):
     g=cell(nodes[source]).find('mxGeometry')
     x,y=(float(g.get(k,0)) for k in ('x','y'))
     width=float(g.get('width',0))
+    height=float(g.get('height',0))
     p=cell(nodes[source]).get('parent')
     while p!=parent:
         g=cell(nodes[p]).find('mxGeometry')
         x+=float(g.get('x',0))
         y+=float(g.get('y',0))
         p=cell(nodes[p]).get('parent')
-    x=x+width+4 if x+width+20<=source_box['x']+source_box['width'] else x-20
-    vertex(root,parent,uid,(x,y,16,16),'text;html=1;fillColor=none;strokeColor=none;fontSize=14;',
+    candidates=[]
+    for dx in (width+4,-20):
+        px=x+dx
+        for dy in range(-16, max(1,int(height)+1), 20):
+            py=y+dy
+            if (source_box['x']<=px and py>=source_box['y'] and
+                px+16<=source_box['x']+source_box['width'] and
+                py+16<=source_box['y']+source_box['height']):
+                candidates.append((px,py))
+    occupied=[]
+    for node in nodes.values():
+        if node.get('atlasSource')!=source: continue
+        pg=cell(node).find('mxGeometry')
+        occupied.append((float(pg.get('x',0)),float(pg.get('y',0))))
+    position=next((p for p in candidates if all(abs(p[0]-q[0])>=16 or abs(p[1]-q[1])>=16 for q in occupied)),None)
+    if position is None:
+        raise ValueError('В кадре нет места для непересекающегося маркера перехода')
+    vertex(root,parent,uid,(*position,16,16),'text;html=1;fillColor=none;strokeColor=none;fontSize=14;',
            '↗',link=PREFIX+pack(target),atlasSource=source,atlasWhy=question.strip())
 
 

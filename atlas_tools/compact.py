@@ -329,13 +329,13 @@ def plan(data: bytes, registry: dict, domain: str, lod: int, width: float, heigh
             preferred_radius = radius
         else:
             origins = [(2, 2)]
-            preferred_radius = 0.0
+            preferred_radius = None
         distances = _hex_distances(origins)
         candidates = []
         for (col, row), ring in distances:
             if candidates and ring > candidates[0][0]:
                 break
-            if (ring == 0 and own) or (col, row) in occupied:
+            if (ring == 0 and (own or not same_domain)) or (col, row) in occupied:
                 continue
             x0, y0 = _slot_xy(col, row, layout, version)
             projection = (col+0.5*(row%2)-2)*dc + (row-2)*dr
@@ -346,7 +346,8 @@ def plan(data: bytes, registry: dict, domain: str, lod: int, width: float, heigh
                        and top < y0+height+gap and top+h+gap > y0]
             if not overlap:
                 cross = abs((col+0.5*(row%2)-2)*dr - (row-2)*dc)
-                expansion = abs(projection - preferred_radius)
+                expansion = (math.atan2(cross, projection) if preferred_radius is None
+                             else abs(projection - preferred_radius))
                 candidates.append((ring, expansion, cross, col, row, x0, y0))
         if not candidates:
             raise ValueError("Не найдено свободное место в географии map")

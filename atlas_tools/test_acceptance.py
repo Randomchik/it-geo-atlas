@@ -20,7 +20,8 @@ class Acceptance(TestCase):
         plan=json.loads((ROOT / "atlas_tools/evals/socket.lesson.json").read_bytes())
         tree=ET.fromstring(raw)
         for uid in ("network-receive-data-5","network-receive-data-3"):
-            tree.find(f".//mxCell[@id='{uid}']").set("value","test")
+            node=tree.find(f".//*[@id='{uid}']")
+            node.set("value" if node.tag=="mxCell" else "label","test")
         with self.assertRaisesRegex(ValueError,"network-receive-data-3"):
             coverage(plan,raw,ET.tostring(tree,encoding="utf-8"))
 

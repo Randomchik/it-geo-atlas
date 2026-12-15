@@ -1,0 +1,57 @@
+acl cloud-service-perms	Кто вправе запустить сервис?	Management ACL сверяет действие и права субъекта до допуска к API.
+quota-setup reservation-entity	Хватит ли квоты на 6 vCPU?	Из 170 учтено 165. Остатка 5 недостаточно даже при свободном сервере.
+geo11-cloud-demand geo11-cloud-utilized-stop	Что можно заключить из STOP в Nova?	Исполнение остановилось, показанное выделение не изменилось. Резерв хоста нужно проверить отдельно.
+network-fabric-network-vocabulary-dns network-fabric-network-vocabulary-vrf network-fabric-network-vocabulary-acl	Хватит ли правильного IP для доставки?	После разрешения имени нужны маршрут к сети реплики и разрешение политики.
+orders-client rep-a rep-b db-role	Почему для четырёх запросов достаточно двух SELECT?	LB чередует процессы. Каждый впервые читает БД и затем попадает в свой кэш.
+service manifest workload-class	Что определяет запуск сервиса?	Manifest задаёт желаемое состояние. Имя определяет сервис, Queue и класс.
+failure-site failure-spread	Почему двух хостов недостаточно для отказоустойчивости?	Общая площадка или питание могут вывести из строя обе копии.
+shared-A orders-shared-cache shared-B	Что изменит общий ключ при последовательных GET?	После записи A следующая реплика B получает HIT. При одновременном старте это не гарантировано.
+cloud-service-queue cloud-service-replica cloud-service-host	Где работает экземпляр?	Queue определяет правила группы, физическое место экземпляра — Minion.
+stop-before stop-after stop-check	Вернёт ли STOP квоту?	Число работающих экземпляров упало до нуля. В наблюдении allocation остался.
+admission admission-denied sch-reserve	Почему проверка квоты предшествует резервированию?	Превышение лимита останавливает запуск до выбора места.
+queue-placement-service-a queue-placement-service-b	Почему два сервиса делят бюджет?	Принадлежность к одной Queue связывает сервисы правилами, независимо от выбранных хостов.
+network-relocation-stale-packet geo-move-a2-out geo-move-b2-out	Что случится с пакетом на прежнем хосте?	Возможны перенаправление, сброс или потеря. При тихом drop отправитель ждёт таймаута.
+geo-owner-0 geo-owner-1 geo-owner-3	Кто меняет путь при сохранении IP?	Таблица пересылки определяет новый хоп, имя может остаться тем же.
+controller desired observed	Зачем повторять сверку после команды?	Нужно три копии, видно две. Назначение третьей ещё требует подтверждения запуска.
+queue-placement-instance-b queue-placement-instance-b2	Можно ли разнести копии одной Queue?	Две копии testing работают на разных Minion, один сервер принимает и production.
+network-fabric-leaf1 network-fabric-spine1 network-fabric-leaf2	Как связаны стойки и overlay?	Leaf и spine дают пути между стойками. В туннельном варианте фабрика доставляет пакет между концами туннеля.
+network-relocation-bird network-relocation-fib network-relocation-new-host	Как новый путь к B попадёт в FIB?	Анонс BGP распространяется через reflector, после выбора пути меняется следующий хоп.
+proxy-pool vm-a vm-b	Куда попадёт следующий запрос при round robin?	После A запрос идёт на B, у которого своя память.
+filter score cluster-control-candidates	Когда Score не рассматривает хост?	Filter исключает B с двумя свободными CPU при требовании четырёх. Packing показан отдельно.
+hardware-placement-server-0 hardware-placement-rack-impact	Сколько копий переживёт отказ Rack A?	При сосредоточении трёх копий в A не останется ни одной. При разнесении останутся две.
+fragment-fit frag-reject frag-success	Почему четыре плюс четыре не дают места запросу на шесть CPU?	Нужен один хост с шестью свободными CPU. Перенос нагрузки освобождает такое место.
+net-policy host-filter host-listen host-backlog	Что произойдёт с запрещённым SYN?	Фильтр может отбросить пакет до передачи слушающему сокету. Для разрешённого соединения отдельно действует лимит очереди accept.
+rack-a-host selected-host rack-risk	Как связаны размещение и граница отказа?	Общая стойка связывает судьбу разных физических серверов.
+host-agent cluster-control-agent-report	Чем подтверждается запуск на Minion?	Локальный агент сообщает наблюдаемое состояние, которое может запаздывать.
+runner build-image cloud-service-minion	Почему успешная сборка ещё не означает запуск?	Runner публикует образ, а Master поручает запуск агенту после получения intent.
+network-relocation-linked-demux network-relocation-linked-new-socket	Почему новый SYN проходит, а старый поток рвётся?	Слушатель принимает новые подключения, у ядра B отсутствует состояние старого потока.
+network-packet-eth0 network-packet-veth network-packet-policy network-packet-nic	Как пакет выходит из контейнера?	Через пару veth пакет попадает на хост, где маршрут и фильтр определяют передачу к NIC.
+host-process proc-memory proc-syscall	Общее ли у процессов адресное пространство?	В примере у каждого свой словарь, системные вызовы обслуживает общее ядро.
+orders-cache-a orders-cache-b orders-local-sequence	Когда прогреется словарь B?	При втором запросе B впервые читает БД, четвёртый запрос попадает в его кэш.
+dict-a dict-b orders-db	Почему оба словаря читают одну БД?	Общий источник данных не синхронизирует локальные копии автоматически.
+hardware-placement-cpu0 hardware-placement-ram1	Чем отличается доступ к удалённой RAM?	До другого NUMA-узла требуется межсокетная связь в данном примере.
+host-runtime host-kernel host-code	Какой код обслуживает системный вызов контейнера?	Процесс использует общее ядро хоста. У VM есть гостевое ядро.
+cloud-configuration-product cloud-configuration-run	Как найти источник настройки запуска?	Сверяют наследование Product и Queue, manifest и идентификатор запуска.
+image-tag image-registry image-rootfs	Зачем фиксировать digest?	Tag может измениться, digest привязывает запуск к содержимому образа.
+container-runtime-agent container-runtime-app-process container-runtime-kernel	Кто создаёт среду процесса?	Агент поручает запуск runtime, ядро предоставляет механизмы изоляции.
+osi-l7-role osi-l4-role osi-l2-role	Как разложить GET по функциям OSI?	HTTP задаёт смысл запроса, транспорт доставляет данные, на локальном участке передаётся кадр.
+code-a code-b json-42	Остаётся ли работа после HIT?	Объект нужно сериализовать в JSON и вернуть ответ через LB.
+protocol-http-1-lost protocol-http-2-lost protocol-http-3-done	Когда потеря A блокирует B?	HTTP/2 делит упорядоченный TCP-поток, в QUIC другой поток может продолжать доставку.
+network-receive-parser network-receive-asgi asgi-body	Когда у приложения уже есть путь, но ещё нет всего тела?	Метод и путь доступны в scope, части тела приходят через receive.
+protocol-tls-server-server protocol-tls-proxy-edge	Где заканчивается TLS?	На сервере либо прокси. После прокси начинается независимое соединение.
+protocol-interface-asgi-uvicorn pv-wsgi-app	Чем различаются интерфейсы ASGI и WSGI?	В ASGI приложение получает события и отправляет ответ, в WSGI возвращает iterable.
+tcp-state tcp-accept	Продолжит ли LISTEN старое соединение?	Установленному потоку нужно своё состояние. accept возвращает отдельный сокет.
+cpu-view cpu-quota cpu-thread	Почему готовый поток не выполняется?	На выбор планировщика влияют допустимые CPU, бюджет времени и конкуренция.
+throttle-window throttle-running answer	Откуда 64 мс при HIT?	Из них 60 мс поток ждёт пополнения бюджета и 4 мс занимает CPU.
+protocol-transport-tcp-mid protocol-transport-quic-recovery	Кто восстанавливает потерю данных?	TCP и QUIC восстанавливают данные, у UDP встроенных повторов нет.
+network-receive-buffer network-receive-epoll network-receive-recv	Что означает готовность сокета?	Это повод попробовать чтение. recv может вернуть лишь часть запроса.
+cpu-class linux-controls-share-example	Что меняется в пике prod?	В примере доля batch уменьшается с 14 до 8 CPU.
+memory-max memory-reclaim memory-oom	Всегда ли на пределе памяти случается OOM kill?	Если reclaim освободил достаточно памяти, выделение продолжается.
+network-packet-declaration network-packet-hooks geo-tc	Где применяется сетевое правило?	На хосте правила исполняются в точках фильтрации. Netfilter и eBPF показаны как варианты.
+network-receive-loop loop-recv loop-wait	Что делать, если после пробуждения нет данных?	При EAGAIN неблокирующая задача снова ждёт готовности.
+python-A python-B cleanup-exit	Как два процесса могут иметь PID 1?	У них разные пространства PID. Наблюдатель с хоста видит разные номера.
+machine-execution-core0 machine-execution-threads1	Сколько логических CPU видит Linux?	Два сокета по восемь ядер с двумя аппаратными потоками дают 32.
+network-receive-nic receive-dma network-reply-nic	Как кадр попадает в RAM?	Приёмная NIC пишет данные в подготовленный буфер через DMA, стек ОС обрабатывает кадр.
+machine-execution-device machine-execution-io-buffer	Кто копирует блок при DMA?	Драйвер подготавливает операцию, устройство передаёт данные в RAM и сообщает о завершении.
+cpu-logic-operands cpu-logic-writeback	Что останется после ADD?	ALU вычисляет 5 + 3, при записи результата R3 получает 8.
+cpu-logic-logic-block cpu-logic-register cpu-logic-capacitor	Где сохраняется состояние между тактами?	Комбинационная схема вычисляет новое значение, регистр фиксирует его по такту.

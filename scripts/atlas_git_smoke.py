@@ -75,10 +75,11 @@ def main():
         lesson["scenarios"] = [
             dict(lod=4,via=[],entry=target,targets=["smoke-recv","section-network-4-5"]),
             dict(lod=4,via=[target],entry="link-smoke-return",targets=["network-receive-buffer"]),
+            dict(lod=4,via=[target],entry="map-recv-loop",targets=["network-receive-loop"]),
             dict(lod=4,via=[target],entry="atlas-overview",targets=["pin-"+address,"pin-network.4/1"]),
             dict(lod=4,via=[],entry="@path",targets=["network-receive-buffer","smoke-recv"]),
         ]
-        lesson["mechanisms"][0]["evidence"][0]["ids"].extend(["link-smoke-return","atlas-margin"])
+        lesson["mechanisms"][0]["evidence"][0]["ids"].extend(["link-smoke-return","map-recv-loop","atlas-margin"])
     (work / "lesson.json").write_text(json.dumps(lesson,ensure_ascii=False,indent=2))
 
     run(sys.executable, "-B", "-m", "atlas_tools.compact", key, "bind", address,
@@ -86,6 +87,8 @@ def main():
     if registry["compact"]["version"] == 2:
         run(sys.executable,"-B","-m","scripts.geo10.refresh",key,"--portal",
             "link-smoke-return","smoke-recv","network.4/1","Где ждут оставшиеся байты?")
+        run(sys.executable,"-B","-m","scripts.geo10.refresh",key,"--portal",
+            "map-recv-loop","smoke-recv","runtime.4/1","Что возобновит чтение сокета?")
     run(sys.executable, "-B", "-m", "atlas_tools", "check", key)
     run("node", "atlas_tools/viewer-check.cjs", work / "draft.drawio", work / "viewer",
         work / "scenarios.json")

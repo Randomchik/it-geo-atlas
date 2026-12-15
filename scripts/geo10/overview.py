@@ -125,12 +125,11 @@ def connections(topics,layout,nodes):
         src,dst=(owner.get(layout['addresses'].get(c.get(k))) for k in ('source','target'))
         if not src or not dst or src==dst: continue
         kind=o.get('relationKind') or c.get('relationKind','related')
-        grouped[src,dst,kind].append(uid)
+        text=label(o) or c.get('value','')
+        grouped[src,dst,kind,text].append(uid)
     result=[]
     names={t['address']:t['label'] for t in topics}
-    for (src,dst,kind),ids in grouped.items():
-        o=nodes[ids[0]]
-        text=label(o) or cell(o).get('value','')
+    for (src,dst,kind,text),ids in grouped.items():
         result.append(dict(source=src,target=dst,kind=kind,ids=ids,
                            label=text or names[src]+' → '+names[dst]))
     return result
@@ -156,11 +155,15 @@ def draw(root,n,topics,relations):
                'rounded=1;arcSize=10;fillColor=#ffffff;fillOpacity=0;strokeColor=none;',link=action)
     for r in relations:
         a,b,kind=r['source'],r['target'],r['kind']
-        colour={'control':'#186456','cause':'#9a5930','data':'#2359ac'}.get(kind,'#47677c')
-        style=f'edgeStyle=none;noEdgeStyle=1;strokeWidth=13;strokeColor={colour};endArrow=block;endSize=45;pointerEvents=0;'
-        if kind in ('control','related','branch'): style+='dashed=1;dashPattern=4 3;'
-        if kind=='related': style+='endArrow=open;endFill=0;'
-        if kind=='cause': style+='startArrow=oval;startSize=22;'
+        colour,pattern,marker={
+            'data':('#245daa',None,'endArrow=block;endSize=45;'),
+            'control':('#72529a','4 3','endArrow=block;endSize=45;'),
+            'cause':('#b54736',None,'startArrow=oval;startFill=0;startSize=22;endArrow=block;endSize=45;'),
+            'branch':('#16836f','1 3','endArrow=block;endSize=45;'),
+            'related':('#6b7280','4 2 1 2','endArrow=open;endFill=0;endSize=45;')
+        }.get(kind,('#6b7280','4 2 1 2','endArrow=open;endFill=0;endSize=45;'))
+        style=f'edgeStyle=none;noEdgeStyle=1;strokeWidth=13;strokeColor={colour};{marker}pointerEvents=0;'
+        if pattern: style+=f'dashed=1;dashPattern={pattern};'
         e=ET.SubElement(root,'mxCell',id='overview-edge-'+r['ids'][0],parent=layer,edge='1',
                         source='pin-'+a,target='pin-'+b,relationKind=kind,style=style)
         geo=ET.SubElement(e,'mxGeometry',relative='1',**{'as':'geometry'})
@@ -199,12 +202,35 @@ def draw(root,n,topics,relations):
                    f'fontSize=76;fontColor={ink};labelBackgroundColor={fill};',t['hint'])
 
 
+def overview_ids(root):
+    children=defaultdict(list)
+    layers={f'map-{n}' for n in range(6)}
+    for o in root:
+        uid=o.get('id')
+        parent=cell(o).get('parent')
+        if uid in layers and (parent!='0' or o.tag!='mxCell'):
+            raise ValueError(f'Конфликт ID слоя обзора: {uid}')
+        children[parent].append(uid)
+    pending=list(layers)
+    while pending:
+        for uid in children[pending.pop()]:
+            if uid not in layers:
+                layers.add(uid)
+                pending.append(uid)
+    return layers
+
+
 def rebuild(tree,registry):
     root=tree.find("diagram[@id='minion-atlas']/mxGraphModel/root")
     layout=registry['compact']
+    seen=set()
+    for o in root:
+        uid=o.get('id')
+        if uid in seen: raise ValueError(f'Конфликт ID в карте: {uid}')
+        seen.add(uid)
+    doomed=overview_ids(root)
     for o in list(root):
-        if (cell(o).get('parent') or '').startswith('map-') or o.get('id','').startswith('map-'):
-            root.remove(o)
+        if o.get('id') in doomed: root.remove(o)
     nodes={o.get('id'):o for o in root}
     bounds=[]
     for n in range(6):
@@ -230,6 +256,10 @@ def rebuild(tree,registry):
             payload=link(fit)
             payload['actions'][0]['viewbox'].update(box)
             fit.set('link',PREFIX+pack(payload))
+    ids=[o.get('id') for o in root if o.get('id') is not None]
+    if len(ids)!=len(set(ids)):
+        duplicate=next(uid for uid in ids if ids.count(uid)>1)
+        raise ValueError(f'Конфликт ID после сборки обзора: {duplicate}')
     for uid,sign in [('atlas-margin',-1),('atlas-extent',1)]:
         geo=cell(nodes[uid]).find('mxGeometry')
         for k,d in [('x','width'),('y','height')]:
@@ -242,10 +272,11 @@ def verify_projection(data,registry):
     tree=ET.ElementTree(ET.fromstring(data))
     def projection():
         root=tree.find("diagram[@id='minion-atlas']/mxGraphModel/root")
+        selected=overview_ids(root)
         result={}
         for node in root:
             uid=node.get('id')
-            if uid.startswith('map-') or cell(node).get('parent','').startswith('map-'):
+            if uid in selected:
                 node.tail=None
                 result[uid]=ET.tostring(node,encoding='unicode')
         return result

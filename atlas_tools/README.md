@@ -15,6 +15,7 @@ python3 -B -m atlas_tools locate tcp-42
 python3 -B -m atlas_tools locate tcp-42 cpu-view host-process
 python3 -B -m atlas_tools space tcp-42 4 120 1050 1600 980
 # После заполнения lesson.json, geography.json и изменения draft.drawio
+python3 -B -m atlas_tools.canon tcp-42
 python3 -B -m atlas_tools check tcp-42
 d=atlas-work/tcp-42
 npm ci

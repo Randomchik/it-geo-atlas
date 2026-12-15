@@ -5,6 +5,17 @@ Draw.loadPlugin(function (ui) {
     graph.tooltipHandler.delay = 200;
     if (!graph.isLightboxView()) return;
 
+    graph.getTooltipForCell = function (cell) {
+        const explicit = this.getAttributeForCell(cell, 'tooltip', '').trim();
+        if (explicit) return explicit;
+        if (!cell?.edge) return '';
+        const type = this.getAttributeForCell(cell, 'relationKind', '');
+        const meaning = {data:'Данные', control:'Управление', cause:'Причина и следствие',
+            branch:'Ветвь разбора', related:'Связанная тема'}[type];
+        const text = this.getAttributeForCell(cell, 'label', '') || this.getLabel(cell);
+        return [meaning, text].filter(Boolean).join(' · ');
+    };
+
     let noteTimer;
 
     const style = document.createElement('style');

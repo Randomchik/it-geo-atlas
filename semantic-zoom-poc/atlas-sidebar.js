@@ -57,6 +57,23 @@ Draw.loadPlugin(function (ui) {
             [data-atlas-sidebar] .atlas-side-action { width: 100%; min-height: 36px; padding: 6px 9px; text-align: left;
                 border: 0; border-radius: 5px; background: transparent; }
             [data-atlas-sidebar] .atlas-side-action:hover { background: #303c49; }
+            [data-atlas-legend][hidden] { display: none !important; }
+            [data-atlas-legend] { position: fixed; z-index: 10003; top: 10px; left: 262px; right: 12px;
+                max-height: min(48vh, 390px); overflow: auto; padding: 12px 16px 14px; border: 1px solid #c8d3df;
+                border-radius: 10px; color: #17283b; background: Canvas; box-shadow: 0 8px 28px #15283d38;
+                font: 13px/1.35 system-ui,sans-serif; pointer-events:auto; }
+            [data-atlas-legend] header { position:sticky; top:0; background:Canvas; display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+            [data-atlas-legend] h2 { margin:0; font-size:16px; }
+            [data-atlas-legend] button { color:inherit; background:transparent; border:0; border-radius:4px; font:inherit; cursor:pointer; pointer-events:auto; }
+            [data-atlas-legend] button:focus-visible { outline:2px solid #2582bd; }
+            [data-atlas-legend] .atlas-legend-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px 16px; }
+            [data-atlas-legend] .atlas-legend-item { min-width:0; display:flex; align-items:center; gap:8px; }
+            [data-atlas-legend] .atlas-legend-sample { width:46px; height:30px; flex:none; display:grid; place-items:center; }
+            [data-atlas-legend] .atlas-legend-sample svg { width:44px; height:28px; overflow:visible; }
+            [data-atlas-legend] .atlas-legend-line svg { width:46px; height:16px; }
+            [data-atlas-legend] .atlas-legend-item { min-height:30px; }
+            @media(max-width:850px) { [data-atlas-legend] { left:66px; right:8px; max-height:55vh; } [data-atlas-legend] .atlas-legend-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+            @media(max-width:520px) { [data-atlas-legend] { left:62px; top:6px; right:6px; padding:10px; } [data-atlas-legend] .atlas-legend-grid { grid-template-columns:1fr; } }
             [data-atlas-sidebar][data-collapsed="true"] .atlas-side-brand,
             [data-atlas-sidebar][data-collapsed="true"] .atlas-side-section h2,
             [data-atlas-sidebar][data-collapsed="true"] .atlas-side-copy,
@@ -69,6 +86,7 @@ Draw.loadPlugin(function (ui) {
             [data-atlas-sidebar][data-collapsed="true"] .atlas-side-level { width: 34px; height: 30px; }
             [data-atlas-sidebar][data-collapsed="true"] .atlas-side-action { text-align: center; padding: 6px 0; }
             [data-atlas-sidebar][data-collapsed="true"] .atlas-side-action-icon { display: inline; }
+            [data-atlas-sidebar][data-collapsed="true"] [data-atlas-action="legend"] .atlas-side-action-icon { display: inline; }
             .atlas-side-action-icon { display: none; }
             @media (prefers-reduced-motion: reduce) { [data-atlas-sidebar] { transition: none; } }
         `;
@@ -208,6 +226,12 @@ Draw.loadPlugin(function (ui) {
 
         const footer = document.createElement('div');
         footer.className = 'atlas-side-footer';
+        const legendButton = makeButton('Легенда', { 'data-atlas-action': 'legend', 'aria-expanded': 'false' }, 'atlas-side-action');
+        const legendIcon = document.createElement('span'); legendIcon.className = 'atlas-side-action-icon'; legendIcon.setAttribute('aria-hidden', 'true'); legendIcon.textContent = 'ⓘ';
+        const legendLabel = document.createElement('span'); legendLabel.className = 'atlas-side-action-label'; legendLabel.textContent = 'Легенда';
+        legendButton.append(legendIcon, legendLabel);
+        legendButton.addEventListener('click', toggleLegend);
+        footer.appendChild(legendButton);
         const icons = { back: '↩', overview: '⌂', fit: '▧', recall: '✓' };
         const menu = state.world ? { overview: 'Карта уровня', fit: 'Вместить схему', back: 'Назад', recall: actions.recall } : actions;
         for (const [action, label] of Object.entries(menu)) {
@@ -225,7 +249,90 @@ Draw.loadPlugin(function (ui) {
         }
         root.append(header, scroll, footer);
         document.body.appendChild(root);
+        buildLegend();
         render(levelList, topicTitle, topicList);
+    }
+
+    function buildLegend() {
+        const panel = document.createElement('section');
+        panel.dataset.atlasLegend = '';
+        panel.hidden = true;
+        panel.setAttribute('aria-label', 'Условные обозначения');
+        const samples = [
+            ['client','Клиент · окно приложения'], ['balancer','Балансировщик · LB и развилка'], ['api','Сервис · API'],
+            ['interface','Интерфейс · порт на границе'], ['cache','Кэш · ключ и значение'], ['queue','Очередь сообщений'],
+            ['storage','Хранилище · долговременное состояние'], ['program','Программа · артефакт'], ['process','Процесс · PID'],
+            ['host','Хост · физическая машина'], ['container','Контейнер · граница исполнения'], ['environment','Среда · контекст'],
+            ['switch','Сетевой узел · свитч'], ['team','Команда людей · владелец'], ['command','CLI · команда'],
+            ['security','Правило · политика доступа'], ['trust','Граница доверия · зона'],
+            ['mentioned','Тема · упомянута'], ['suggested','Тема · предложена'], ['verify','Проверить реализацию'], ['portal','Переход к связанному разбору']
+        ];
+        const shapes = {
+            client:'<rect x="4" y="3" width="36" height="22" rx="2" fill="#fff" stroke="#176b5a" stroke-width="2"/><path d="M4 9h36" stroke="#176b5a" stroke-width="5"/><circle cx="9" cy="6" r="1" fill="#fff"/><circle cx="13" cy="6" r="1" fill="#fff"/><circle cx="17" cy="6" r="1" fill="#fff"/>',
+            balancer:'<path d="M12 3h20l8 11-8 11H12L4 14z" fill="#f2eafb" stroke="#72529a" stroke-width="2"/><path d="M15 14h9m0 0-4-4m4 4-4 4m4-4h6" fill="none" stroke="#72529a" stroke-width="2"/>',
+            api:'<rect x="5" y="4" width="34" height="20" rx="3" fill="#e7f0fb" stroke="#245daa" stroke-width="2"/><path d="M16 14h13" stroke="#245daa" stroke-width="2"/>',
+            interface:'<rect x="4" y="4" width="36" height="20" rx="3" fill="#e7f0fb" stroke="#245daa" stroke-width="2"/><rect x="1" y="10" width="7" height="7" fill="#fff" stroke="#245daa" stroke-width="2"/>',
+            cache:'<rect x="4" y="4" width="36" height="20" rx="5" fill="#fff3d5" stroke="#a87416" stroke-width="2"/><path d="m18 9 5 5-5 5-5-5z" fill="none" stroke="#926317" stroke-width="2"/>',
+            queue:'<rect x="4" y="4" width="36" height="20" rx="2" fill="#fff7fb" stroke="#974870" stroke-width="2"/><path d="M6 13h10v6H6zm11 0h10v6H17zm11 0h10v6H28z" fill="#f7dfec" stroke="#974870"/>',
+            storage:'<path d="M5 7c0-5 34-5 34 0v14c0 5-34 5-34 0z" fill="#edf0f3" stroke="#687789" stroke-width="2"/><path d="M5 7c0 5 34 5 34 0M5 14c0 5 34 5 34 0" fill="none" stroke="#687789" stroke-width="2"/>',
+            program:'<path d="M5 4h34v20H5z" fill="#e1f4ed" stroke="#146b59" stroke-width="2"/><path d="M10 4v20M34 4v20" stroke="#146b59" stroke-width="2"/>',
+            process:'<ellipse cx="22" cy="14" rx="19" ry="10" fill="#e1f4ed" stroke="#146b59" stroke-width="2"/><text x="22" y="17" text-anchor="middle" font-size="8" fill="#146b59">PID</text>',
+            host:'<rect x="5" y="4" width="34" height="21" rx="1" fill="#edf0f3" stroke="#526880" stroke-width="3"/><path d="M12 9h20M12 14h20M12 19h20" stroke="#526880" stroke-width="2"/>',
+            container:'<rect x="4" y="4" width="36" height="21" rx="4" fill="#fff" stroke="#146b59" stroke-width="2"/><path d="M7 9h30" stroke="#146b59" stroke-width="1" stroke-dasharray="3 2"/>',
+            environment:'<rect x="4" y="4" width="36" height="20" rx="3" fill="#f8fafc" stroke="#526880" stroke-width="2" stroke-dasharray="5 3"/>',
+            switch:'<path d="M12 3h20l8 11-8 11H12L4 14z" fill="#f2eafb" stroke="#72529a" stroke-width="2"/>',
+            team:'<circle cx="14" cy="8" r="4" fill="#fff" stroke="#526880" stroke-width="2"/><circle cx="29" cy="8" r="4" fill="#fff" stroke="#526880" stroke-width="2"/><path d="M5 24v-5c0-6 18-6 18 0v5m0-5c0-6 16-6 16 0v5" fill="none" stroke="#526880" stroke-width="2"/>',
+            command:'<path d="M9 4h31l-7 20H2z" fill="#fff3d5" stroke="#926317" stroke-width="2"/><path d="m12 11 4 3-4 3m7 0h8" fill="none" stroke="#926317" stroke-width="2"/>',
+            security:'<path d="M7 4h22l7 7v13H7zM29 4v7h7" fill="#fff3d5" stroke="#926317" stroke-width="2"/><path d="M12 10h17m-17 5h13" stroke="#926317" stroke-width="2"/>',
+            trust:'<rect x="3" y="3" width="38" height="23" rx="3" fill="#f8fafc" fill-opacity=".65" stroke="#526880" stroke-width="2" stroke-dasharray="5 3"/>',
+            mentioned:'<path d="M5 5h34v19H18l-8 5v-5H5z" fill="#fff" stroke="#526880" stroke-width="2"/><circle cx="15" cy="14" r="1.5" fill="#526880"/><circle cx="22" cy="14" r="1.5" fill="#526880"/><circle cx="29" cy="14" r="1.5" fill="#526880"/>',
+            suggested:'<path d="M5 5h34v19H18l-8 5v-5H5z" fill="#f2eafb" stroke="#72529a" stroke-width="2"/><path d="M22 9v10m-5-5h10" stroke="#72529a" stroke-width="2"/>',
+            verify:'<path d="M22 3 41 25H3z" fill="#fffbef" stroke="#aa7822" stroke-width="2"/><text x="22" y="20" text-anchor="middle" font-size="14" font-weight="bold" fill="#82530b">?</text>',
+            portal:'<path d="M12 21 31 5m0 0H18m13 0v13" fill="none" stroke="#245daa" stroke-width="3"/>'
+        };
+        const svg = body => `<svg viewBox="0 0 44 30" aria-hidden="true" focusable="false">${body}</svg>`;
+        const relation = (kind) => {
+            const color = {data:'#245daa',control:'#72529a',cause:'#b54736',branch:'#16836f',related:'#6b7280'}[kind];
+            const dash = {data:'',control:'6 4',cause:'',branch:'2 3',related:'8 3 2 3'}[kind];
+            const marker = kind === 'cause' ? `<circle cx="5" cy="8" r="4" fill="white" stroke="${color}" stroke-width="2"/>` : '';
+            const end = kind === 'related' ? `<path d="m36 3 7 5-7 5" fill="none" stroke="${color}" stroke-width="2"/>` : `<path d="m35 3 8 5-8 5z" fill="${color}"/>`;
+            return `<svg viewBox="0 0 46 16" aria-hidden="true"><path d="M${kind === 'cause' ? 9 : 2} 8H37" fill="none" stroke="${color}" stroke-width="2" ${dash ? `stroke-dasharray="${dash}"` : ''}/>${marker}${end}</svg>`;
+        };
+        panel.innerHTML = `<header><h2>Условные обозначения</h2><button type="button" aria-label="Закрыть легенду" data-legend-close>×</button></header><div class="atlas-legend-grid"></div>`;
+        const grid = panel.querySelector('.atlas-legend-grid');
+        for (const [key, label] of samples) {
+            const item = document.createElement('div'); item.className = 'atlas-legend-item';
+            const mark = document.createElement('span'); mark.className = 'atlas-legend-sample'; mark.innerHTML = svg(shapes[key]);
+            const text = document.createElement('span'); text.textContent = label;
+            item.append(mark, text); grid.append(item);
+        }
+        for (const [kind, label] of [['data','Данные · сплошная стрелка'],['control','Управление · штрих'],['cause','Причина · круг в начале, стрелка в конце'],['branch','Ветвление · мелкий пунктир'],['related','Связанный разбор · штрих-точка и открытая стрелка']]) {
+            const item = document.createElement('div'); item.className = 'atlas-legend-item';
+            const mark = document.createElement('span'); mark.className = 'atlas-legend-sample atlas-legend-line'; mark.innerHTML = relation(kind);
+            const text = document.createElement('span'); text.textContent = label;
+            item.append(mark, text); grid.append(item);
+        }
+        panel.querySelector('[data-legend-close]').addEventListener('click', closeLegend);
+        document.body.appendChild(panel);
+        observers.push(() => panel.remove());
+    }
+
+    function toggleLegend() {
+        const panel = document.querySelector('[data-atlas-legend]');
+        if (!panel) return;
+        if (!panel.hidden) return closeLegend();
+        panel.hidden = false;
+        root.querySelector('[data-atlas-action="legend"]').setAttribute('aria-expanded', 'true');
+        panel.querySelector('[data-legend-close]').focus();
+    }
+
+    function closeLegend() {
+        const panel = document.querySelector('[data-atlas-legend]');
+        if (!panel || panel.hidden) return;
+        panel.hidden = true;
+        const button = root.querySelector('[data-atlas-action="legend"]');
+        button.setAttribute('aria-expanded', 'false');
+        button.focus();
     }
 
     function render(levelList, topicTitle, topicList) {
@@ -281,6 +388,8 @@ Draw.loadPlugin(function (ui) {
         graph = options.graph;
         callbacks = options;
         collapsed = false;
+        document.addEventListener('keydown', onLegendKey);
+        observers.push(() => document.removeEventListener('keydown', onLegendKey));
         build();
         if (graph?.container) {
             const canvas = graph.container;
@@ -302,6 +411,8 @@ Draw.loadPlugin(function (ui) {
         }
         return api;
     }
+
+    function onLegendKey(event) { if (event.key === 'Escape') closeLegend(); }
 
     function update(next) {
         state = { ...state, ...next };

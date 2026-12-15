@@ -43,7 +43,10 @@ class LintMapTests(unittest.TestCase):
 
     def test_typed_plain_edge(self):
         def mark(root):
-            edge = root.find(".//mxCell[@id='network-packet-socket-tcp']")
+            graph = root.find("diagram/mxGraphModel/root")
+            edge = ET.SubElement(graph, "mxCell", id="plain-edge", parent="layer-2", edge="1",
+                                 source="network-packet-socket", target="network-packet-tcp")
+            ET.SubElement(edge, "mxGeometry", relative="1", **{"as": "geometry"})
             edge.set("relationKind", "data")
             edge.set("style","dashed=1;endArrow=block;strokeColor=#245daa")
         self.mutate(mark)

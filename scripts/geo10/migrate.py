@@ -28,6 +28,18 @@ def direct(c):
         g.remove(points)
 
 
+def midpoint(nodes, uid, parent):
+    g=cell(nodes[uid]).find('mxGeometry')
+    x,y=(float(g.get(d,0))/2 for d in ('width','height'))
+    while uid!=parent:
+        c=cell(nodes[uid])
+        g=c.find('mxGeometry')
+        x+=float(g.get('x',0))
+        y+=float(g.get('y',0))
+        uid=c.get('parent')
+    return x,y
+
+
 def migrate():
     if (WORK/'applied.json').exists():
         raise ValueError('Рабочая копия уже применена')
@@ -63,9 +75,6 @@ def migrate():
         c=cell(o)
         if c.get('edge'):
             pairs[frozenset((c.get('source'),c.get('target')))].append(c)
-    def midpoint(uid):
-        g=cell(nodes[uid]).find('mxGeometry')
-        return tuple(float(g.get(k,0))+float(g.get(d,0))/2 for k,d in [('x','width'),('y','height')])
     for uid,o in nodes.items():
         c=cell(o)
         parent=c.get('parent','')
@@ -104,8 +113,8 @@ def migrate():
         if len(peers)<2: continue
         for c in peers:
             if 'noEdgeStyle' not in c.get('style',''): continue
-            x,y=midpoint(c.get('source'))
-            u,v=midpoint(c.get('target'))
+            x,y=midpoint(nodes,c.get('source'),c.get('parent'))
+            u,v=midpoint(nodes,c.get('target'),c.get('parent'))
             offset=0.16
             if peers[0].get('source') in ('db-role','shared-A'):
                 offset=0.48 if c.get('source')=='db-role' else 0.21

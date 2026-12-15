@@ -1,0 +1,1082 @@
+{
+  "acl-api": [
+    "control",
+    "разрешает запуск через API"
+  ],
+  "admin-quota": [
+    "branch",
+    "задаёт лимит"
+  ],
+  "alloc-reserve": [
+    "control",
+    "размещение на хосте"
+  ],
+  "capacity-cpu-link": [
+    "branch",
+    "когда процесс получит CPU?"
+  ],
+  "network-fabric-network-vocabulary-vlan-vxlan": [
+    "related",
+    "растянуть L2 поверх IP"
+  ],
+  "network-fabric-network-vocabulary-bgp-vrf": [
+    "control",
+    "установить маршрут"
+  ],
+  "network-fabric-network-vocabulary-sdn-acl": [
+    "control",
+    "задаёт доступ"
+  ],
+  "network-fabric-network-vocabulary-sdn-qos": [
+    "control",
+    "задаёт класс"
+  ],
+  "network-fabric-network-vocabulary-dns-discovery": [
+    "related",
+    "где искать адреса?"
+  ],
+  "network-fabric-network-vocabulary-discovery-mesh": [
+    "data",
+    "адреса реплик"
+  ],
+  "storage-orders-link": [
+    "branch",
+    "состояние управления"
+  ],
+  "lb-boundary": [
+    "related",
+    "граница TLS"
+  ],
+  "cloud-service-branch-edge": [
+    "branch",
+    "состав сервиса"
+  ],
+  "name-service-edge": [
+    "branch",
+    "сервис"
+  ],
+  "name-queue-edge": [
+    "branch",
+    "группа"
+  ],
+  "name-class-edge": [
+    "branch",
+    "режим"
+  ],
+  "manifest-service": [
+    "control",
+    "описывает сервис"
+  ],
+  "class-priority-edge": [
+    "branch",
+    "очерёдность"
+  ],
+  "class-sharing-edge": [
+    "branch",
+    "доля CPU"
+  ],
+  "choose-private": [
+    "related",
+    "свой словарь"
+  ],
+  "choose-shared": [
+    "related",
+    "общий ключ"
+  ],
+  "cloud-service-follow-queue": [
+    "branch",
+    "выделяет бюджет"
+  ],
+  "cloud-service-follow-service": [
+    "branch",
+    "объединяет"
+  ],
+  "cloud-service-follow-replica": [
+    "control",
+    "задаёт копии"
+  ],
+  "cloud-service-runs-on": [
+    "related",
+    "работает на"
+  ],
+  "instance-usage": [
+    "data",
+    "измеряем расход"
+  ],
+  "stop-event": [
+    "control",
+    "STOP"
+  ],
+  "nova-operations-stop-run": [
+    "control",
+    "STOP"
+  ],
+  "admit-controller": [
+    "control",
+    "запрос допущен"
+  ],
+  "quota-denied": [
+    "cause",
+    "6 > 5"
+  ],
+  "queue-placement-place-instance-a": [
+    "control",
+    "разместить A"
+  ],
+  "queue-placement-place-instance-b": [
+    "control",
+    "разместить B"
+  ],
+  "queue-placement-place-instance-p": [
+    "control",
+    "разместить prod"
+  ],
+  "queue-placement-place-instance-b2": [
+    "control",
+    "вторая копия B"
+  ],
+  "geo-network-relocation-stale-packet--geo-move-a0": [
+    "branch",
+    "маршрут"
+  ],
+  "geo-geo-move-a0--geo-move-a0-out": [
+    "cause",
+    "нет пути"
+  ],
+  "geo-network-relocation-preservation--geo-move-b0": [
+    "branch",
+    "адрес"
+  ],
+  "geo-geo-move-b0--geo-move-b0-out": [
+    "related",
+    "имя"
+  ],
+  "geo-network-relocation-stale-packet--geo-move-a1": [
+    "branch",
+    "TCP"
+  ],
+  "geo-geo-move-a1--geo-move-a1-out": [
+    "cause",
+    "порт закрыт"
+  ],
+  "geo-network-relocation-preservation--geo-move-b1": [
+    "branch",
+    "таблица"
+  ],
+  "geo-geo-move-b1--geo-move-b1-out": [
+    "related",
+    "путь"
+  ],
+  "geo-network-relocation-stale-packet--geo-move-a2": [
+    "branch",
+    "фильтр"
+  ],
+  "geo-geo-move-a2--geo-move-a2-out": [
+    "cause",
+    "нет ответа"
+  ],
+  "geo-network-relocation-preservation--geo-move-b2": [
+    "branch",
+    "поток"
+  ],
+  "geo-geo-move-b2--geo-move-b2-out": [
+    "related",
+    "память"
+  ],
+  "geo-network-relocation-stale-packet--geo-move-a3": [
+    "branch",
+    "пересылка"
+  ],
+  "geo-geo-move-a3--geo-move-a3-out": [
+    "data",
+    "к B"
+  ],
+  "geo-network-relocation-preservation--geo-move-b3": [
+    "branch",
+    "контекст"
+  ],
+  "geo-geo-move-b3--geo-move-b3-out": [
+    "related",
+    "данные"
+  ],
+  "geo-geo-owner-0--geo-owner-0-job": [
+    "data",
+    "адрес"
+  ],
+  "geo-network-relocation-identity-v-routing--geo-owner-0": [
+    "branch",
+    "имя"
+  ],
+  "geo-geo-owner-1--geo-owner-1-job": [
+    "data",
+    "маршрут"
+  ],
+  "geo-network-relocation-identity-v-routing--geo-owner-1": [
+    "branch",
+    "путь"
+  ],
+  "geo-geo-owner-2--geo-owner-2-job": [
+    "data",
+    "назначение"
+  ],
+  "geo-network-relocation-identity-v-routing--geo-owner-2": [
+    "branch",
+    "запуск"
+  ],
+  "geo-geo-owner-3--geo-owner-3-job": [
+    "data",
+    "реплика"
+  ],
+  "geo-network-relocation-identity-v-routing--geo-owner-3": [
+    "branch",
+    "сбой"
+  ],
+  "geo-geo-cause-0--geo-owner-0": [
+    "control",
+    "запрос"
+  ],
+  "geo-geo-cause-1--geo-owner-1": [
+    "control",
+    "поиск"
+  ],
+  "geo-geo-cause-2--geo-owner-2": [
+    "control",
+    "выбрать"
+  ],
+  "geo-geo-cause-3--geo-owner-3": [
+    "control",
+    "исключить"
+  ],
+  "api-admit": [
+    "control",
+    "проверить квоту"
+  ],
+  "controller-sch": [
+    "control",
+    "нужна ещё копия"
+  ],
+  "cluster-control-follow-scheduler": [
+    "control",
+    "выбрать хост"
+  ],
+  "cluster-control-branch-edge": [
+    "branch",
+    "выбор хоста"
+  ],
+  "observed-controller": [
+    "data",
+    "отчёт"
+  ],
+  "desired-controller": [
+    "data",
+    "цель"
+  ],
+  "master-intent": [
+    "control",
+    "заявка"
+  ],
+  "cluster-control-follow-controller": [
+    "data",
+    "нужно 3"
+  ],
+  "cluster-control-observe-again": [
+    "data",
+    "запущено 2"
+  ],
+  "geo-network-fabric-host3--geo-network-2": [
+    "related",
+    "путь со стойки"
+  ],
+  "geo-network-fabric-lan--geo-network-2": [
+    "related",
+    "путь из LAN"
+  ],
+  "network-fabric-leaf1spine1": [
+    "data",
+    "путь A"
+  ],
+  "network-fabric-leaf1spine2": [
+    "data",
+    "путь B"
+  ],
+  "network-fabric-leaf2spine1": [
+    "data",
+    "путь A"
+  ],
+  "network-fabric-leaf2spine2": [
+    "data",
+    "путь B"
+  ],
+  "network-fabric-leaf3spine1": [
+    "data",
+    "путь A"
+  ],
+  "network-fabric-leaf3spine2": [
+    "data",
+    "путь B"
+  ],
+  "network-fabric-leaf-host1": [
+    "data",
+    "кадр"
+  ],
+  "network-fabric-leaf-host2": [
+    "data",
+    "кадр"
+  ],
+  "network-fabric-leaf-host3": [
+    "data",
+    "кадр"
+  ],
+  "network-fabric-app-routing": [
+    "data",
+    "IP назначения"
+  ],
+  "network-fabric-policy-to-lan": [
+    "data",
+    "в LAN"
+  ],
+  "network-fabric-policy-to-wan": [
+    "data",
+    "в WAN"
+  ],
+  "geo-network-relocation-old-host--network-relocation-stale-packet": [
+    "related",
+    "до сходимости пакет ещё идёт на A"
+  ],
+  "geo-network-relocation-new-host--network-relocation-preservation": [
+    "related",
+    "что сохранилось?"
+  ],
+  "geo-network-relocation-new-host--network-relocation-identity-v-routing": [
+    "related",
+    "кто решает?"
+  ],
+  "route-withdraw": [
+    "control",
+    "снять путь A"
+  ],
+  "route-announce": [
+    "control",
+    "объявить B"
+  ],
+  "network-relocation-follow-bird": [
+    "control",
+    "снять анонс A"
+  ],
+  "network-relocation-follow-reflector": [
+    "control",
+    "BGP UPDATE"
+  ],
+  "network-relocation-follow-fib": [
+    "control",
+    "выбор пути"
+  ],
+  "network-relocation-follow-new-host": [
+    "data",
+    "пакет по FIB"
+  ],
+  "network-relocation-branch-edge": [
+    "branch",
+    "путь к IP"
+  ],
+  "geo-geo-network-2--network-relocation-branch-title": [
+    "branch",
+    "переезд IP"
+  ],
+  "geo-network-relocation-branch-title--network-relocation-old-host": [
+    "branch",
+    "до переезда"
+  ],
+  "lb-round": [
+    "related",
+    "порядок выбора"
+  ],
+  "sch-place": [
+    "control",
+    "выбрать хост под резерв"
+  ],
+  "scheduler-filter": [
+    "control",
+    "проверить"
+  ],
+  "scheduler-score": [
+    "data",
+    "кандидаты"
+  ],
+  "geo-hardware-placement-server-2--geo-network-2": [
+    "related",
+    "путь со стойки"
+  ],
+  "hardware-placement-branch-edge": [
+    "branch",
+    "ёмкость стоек"
+  ],
+  "frag-reject-fit": [
+    "cause",
+    "максимум 4"
+  ],
+  "frag-feasible": [
+    "cause",
+    "есть 6 на A"
+  ],
+  "agent-to-enforce": [
+    "control",
+    "установить правила"
+  ],
+  "policy-to-agent": [
+    "control",
+    "доставить"
+  ],
+  "a-host-instance": [
+    "branch",
+    "все три"
+  ],
+  "a-host-spread": [
+    "branch",
+    "одна"
+  ],
+  "b-host-instance": [
+    "branch",
+    "одна"
+  ],
+  "c-host-instance": [
+    "branch",
+    "одна"
+  ],
+  "host-agent-runtime": [
+    "control",
+    "запустить runtime"
+  ],
+  "control-host": [
+    "control",
+    "запустить"
+  ],
+  "job-runner": [
+    "control",
+    "выполнить"
+  ],
+  "cloud-service-follow-runner": [
+    "control",
+    "выполнить"
+  ],
+  "cloud-service-follow-minion": [
+    "control",
+    "запустить"
+  ],
+  "network-relocation-linked-old-to-demux": [
+    "data",
+    "данные"
+  ],
+  "network-relocation-linked-demux-old": [
+    "data",
+    "нет потока"
+  ],
+  "network-relocation-linked-demux-syn": [
+    "data",
+    "SYN"
+  ],
+  "network-relocation-linked-listener-new": [
+    "data",
+    "handshake"
+  ],
+  "network-relocation-linked-new-query": [
+    "data",
+    "байты"
+  ],
+  "enforce-to-kernel": [
+    "control",
+    "проверка в ядре"
+  ],
+  "network-packet-socket-tcp": [
+    "data",
+    "байты"
+  ],
+  "network-packet-tcp-iface": [
+    "data",
+    "пакет"
+  ],
+  "network-packet-veth-pair": [
+    "data",
+    "veth"
+  ],
+  "network-packet-veth-route": [
+    "data",
+    "кадр"
+  ],
+  "network-packet-route-nic": [
+    "data",
+    "allow"
+  ],
+  "network-packet-branch-edge": [
+    "branch",
+    "путь пакета"
+  ],
+  "geo-geo-network-3--network-packet-branch-title": [
+    "branch",
+    "исходящий"
+  ],
+  "geo-network-packet-branch-title--network-packet-socket": [
+    "branch",
+    "отправитель"
+  ],
+  "geo-network-packet-nic--network-receive-nic": [
+    "data",
+    "кадр"
+  ],
+  "process-kernel": [
+    "control",
+    "системный вызов"
+  ],
+  "container-runtime-branch-edge": [
+    "branch",
+    "где запущен?"
+  ],
+  "orders-context-cache": [
+    "related",
+    "границы кэша"
+  ],
+  "cache-context": [
+    "related",
+    "два процесса"
+  ],
+  "cache-signal": [
+    "related",
+    "после GET"
+  ],
+  "hardware-placement-local-0": [
+    "data",
+    "своя RAM"
+  ],
+  "hardware-placement-local-1": [
+    "data",
+    "своя RAM"
+  ],
+  "hardware-placement-remote-access": [
+    "data",
+    "через другой сокет"
+  ],
+  "host-hw": [
+    "related",
+    "топология хоста"
+  ],
+  "host-runtime-process": [
+    "control",
+    "создать процесс"
+  ],
+  "kernel-hardware": [
+    "control",
+    "драйвер"
+  ],
+  "cloud-configuration-follow-queue": [
+    "control",
+    "наследует"
+  ],
+  "cloud-configuration-follow-manifest": [
+    "control",
+    "уточнить"
+  ],
+  "cloud-configuration-follow-run": [
+    "control",
+    "запустить"
+  ],
+  "cloud-configuration-branch-edge": [
+    "branch",
+    "откуда настройки?"
+  ],
+  "geo-container-runtime-app-process--geo-network-3": [
+    "related",
+    "путь из контейнера"
+  ],
+  "container-runtime-agent-runtime": [
+    "control",
+    "запустить"
+  ],
+  "container-runtime-runtime-app": [
+    "control",
+    "spawn"
+  ],
+  "container-runtime-runtime-kernel": [
+    "control",
+    "изоляция"
+  ],
+  "container-runtime-app-kernel": [
+    "control",
+    "syscall"
+  ],
+  "container-runtime-kernel-hardware": [
+    "control",
+    "драйвер"
+  ],
+  "geo-osi-l7-role--pv-http": [
+    "related",
+    "версии HTTP"
+  ],
+  "geo-geo-osi--geo-osi-meaning": [
+    "branch",
+    "смысл"
+  ],
+  "geo-geo-osi-meaning--osi-l7": [
+    "branch",
+    "запрос"
+  ],
+  "geo-osi-l7--osi-l7-role": [
+    "branch",
+    "метод и путь"
+  ],
+  "geo-geo-osi-meaning--osi-l6": [
+    "branch",
+    "формат"
+  ],
+  "geo-osi-l6--osi-l6-role": [
+    "branch",
+    "кодировка"
+  ],
+  "geo-geo-osi-meaning--osi-l5": [
+    "branch",
+    "сеанс"
+  ],
+  "geo-osi-l5--osi-l5-role": [
+    "branch",
+    "контекст"
+  ],
+  "geo-geo-osi--geo-osi-delivery": [
+    "branch",
+    "доставка"
+  ],
+  "geo-geo-osi-delivery--osi-l4": [
+    "branch",
+    "поток"
+  ],
+  "geo-osi-l4--osi-l4-role": [
+    "branch",
+    "доставка данных"
+  ],
+  "geo-geo-osi-delivery--osi-l3": [
+    "branch",
+    "адрес"
+  ],
+  "geo-osi-l3--osi-l3-role": [
+    "branch",
+    "куда отправить"
+  ],
+  "geo-geo-osi--geo-osi-medium": [
+    "branch",
+    "среда"
+  ],
+  "geo-geo-osi-medium--osi-l2": [
+    "branch",
+    "кадр"
+  ],
+  "geo-osi-l2--osi-l2-role": [
+    "branch",
+    "локальный хоп"
+  ],
+  "geo-geo-osi-medium--osi-l1": [
+    "branch",
+    "биты"
+  ],
+  "geo-osi-l1--osi-l1-role": [
+    "branch",
+    "как передать"
+  ],
+  "geo-pv-http--pv-tls": [
+    "related",
+    "где завершить TLS?"
+  ],
+  "protocol-http-1-a1-lost": [
+    "data",
+    "поток A"
+  ],
+  "protocol-http-1-lost-a3": [
+    "data",
+    "потеря"
+  ],
+  "protocol-http-1-a3-b": [
+    "data",
+    "ждёт A"
+  ],
+  "protocol-http-1-b-result": [
+    "data",
+    "задержка"
+  ],
+  "protocol-http-2-a1-lost": [
+    "data",
+    "TCP"
+  ],
+  "protocol-http-2-lost-b1": [
+    "data",
+    "разрыв"
+  ],
+  "protocol-http-2-b1-b2": [
+    "data",
+    "B"
+  ],
+  "protocol-http-2-b2-result": [
+    "data",
+    "ждёт TCP"
+  ],
+  "protocol-http-3-a1-lost": [
+    "data",
+    "A"
+  ],
+  "protocol-http-3-lost-a3": [
+    "data",
+    "пропуск"
+  ],
+  "protocol-http-3-a3-stop": [
+    "data",
+    "A ждёт"
+  ],
+  "protocol-http-3-b1-b2": [
+    "data",
+    "B"
+  ],
+  "protocol-http-3-b2-done": [
+    "data",
+    "B готов"
+  ],
+  "geo-network-receive-asgi--pv-http": [
+    "related",
+    "версия HTTP"
+  ],
+  "network-reply-data-1": [
+    "data",
+    "событие ответа"
+  ],
+  "network-reply-data-2": [
+    "data",
+    "тело ответа"
+  ],
+  "geo-network-receive-asgi--network-reply-app": [
+    "control",
+    "вызвать"
+  ],
+  "asgi-example": [
+    "related",
+    "пример вызова"
+  ],
+  "geo-pv-tls--pv-app": [
+    "related",
+    "интерфейс приложения"
+  ],
+  "protocol-tls-server-first": [
+    "data",
+    "HTTPS"
+  ],
+  "protocol-tls-proxy-second": [
+    "data",
+    "HTTP(S)"
+  ],
+  "protocol-tls-proxy-first": [
+    "data",
+    "HTTPS"
+  ],
+  "pv-asgi-select0": [
+    "data",
+    "вызов"
+  ],
+  "pv-asgi-select1": [
+    "data",
+    "вызов"
+  ],
+  "pv-app-channel0": [
+    "data",
+    "scope"
+  ],
+  "pv-app-channel1": [
+    "data",
+    "receive"
+  ],
+  "pv-app-channel2": [
+    "data",
+    "send"
+  ],
+  "pv-wsgi-flow0": [
+    "data",
+    "environ"
+  ],
+  "pv-wsgi-flow1": [
+    "data",
+    "iterable"
+  ],
+  "tcp-transport": [
+    "related",
+    "кто повторяет?"
+  ],
+  "tcp-rule": [
+    "related",
+    "состояние TCP"
+  ],
+  "throttle-cause": [
+    "cause",
+    "бюджет исчерпан"
+  ],
+  "throttle-context-link": [
+    "related",
+    "пример задержки"
+  ],
+  "cpu-in-0": [
+    "control",
+    "доля"
+  ],
+  "cpu-in-1": [
+    "control",
+    "лимит"
+  ],
+  "cpu-in-2": [
+    "control",
+    "ядра"
+  ],
+  "cpu-dispatch": [
+    "control",
+    "назначить"
+  ],
+  "linux-controls-branch-edge": [
+    "branch",
+    "уровни выбора"
+  ],
+  "thread-wait": [
+    "related",
+    "ожидание"
+  ],
+  "cpu-budget": [
+    "related",
+    "проверить лимит"
+  ],
+  "geo-limit-outcome": [
+    "cause",
+    "расход"
+  ],
+  "geo-empty": [
+    "cause",
+    "стоп"
+  ],
+  "geo-grant": [
+    "cause",
+    "CPU"
+  ],
+  "protocol-transport-tcp-send": [
+    "data",
+    "поток"
+  ],
+  "protocol-transport-tcp-pack": [
+    "data",
+    "сегмент"
+  ],
+  "protocol-transport-udp-send": [
+    "data",
+    "сообщение"
+  ],
+  "protocol-transport-udp-pack": [
+    "data",
+    "датаграмма"
+  ],
+  "protocol-transport-quic-call": [
+    "data",
+    "потоки"
+  ],
+  "protocol-transport-quic-send": [
+    "data",
+    "QUIC"
+  ],
+  "protocol-transport-quic-pack": [
+    "data",
+    "датаграмма"
+  ],
+  "network-receive-control-resume": [
+    "control",
+    "событие готовности"
+  ],
+  "network-receive-data-2": [
+    "data",
+    "байты"
+  ],
+  "network-receive-control-ready": [
+    "control",
+    "readiness"
+  ],
+  "geo-network-receive-example--geo-bytes-user": [
+    "data",
+    "recv(3)"
+  ],
+  "geo-network-receive-example--geo-bytes-left": [
+    "data",
+    "остаток"
+  ],
+  "geo-network-receive-buffer--network-receive-example": [
+    "branch",
+    "чтение по частям"
+  ],
+  "short-read": [
+    "cause",
+    "часть запроса"
+  ],
+  "class-to-sharing": [
+    "control",
+    "распределить"
+  ],
+  "memory-oom-exit": [
+    "cause",
+    "жертва OOM завершена"
+  ],
+  "memory-charge-link": [
+    "control",
+    "учёт"
+  ],
+  "memory-reclaim-link": [
+    "cause",
+    "у лимита"
+  ],
+  "memory-oom-link": [
+    "cause",
+    "не хватило"
+  ],
+  "network-packet-follow-inherit": [
+    "control",
+    "применить"
+  ],
+  "network-packet-follow-compile": [
+    "control",
+    "собрать"
+  ],
+  "network-packet-follow-hooks": [
+    "control",
+    "установить"
+  ],
+  "geo-network-packet-hooks-table--geo-netfilter": [
+    "branch",
+    "hooks"
+  ],
+  "geo-network-packet-hooks-table--geo-bpf": [
+    "branch",
+    "программы"
+  ],
+  "geo-geo-netfilter--geo-nft": [
+    "branch",
+    "правила"
+  ],
+  "geo-geo-bpf--geo-tc": [
+    "branch",
+    "точки входа"
+  ],
+  "geo-network-packet-hooks--network-packet-hooks-table": [
+    "branch",
+    "варианты"
+  ],
+  "geo-network-packet-hooks--network-packet-policy-overlay": [
+    "related",
+    "пример ACL"
+  ],
+  "network-receive-control-read": [
+    "control",
+    "повторить recv()"
+  ],
+  "root-sees-a": [
+    "branch",
+    "PID в A"
+  ],
+  "root-sees-b": [
+    "branch",
+    "PID в B"
+  ],
+  "stop-exit": [
+    "control",
+    "остановка"
+  ],
+  "cleanup-local": [
+    "cause",
+    "освободить"
+  ],
+  "cleanup-check": [
+    "related",
+    "сверить учёт"
+  ],
+  "machine-execution-dma-request": [
+    "control",
+    "настроить DMA"
+  ],
+  "machine-execution-memory-access": [
+    "data",
+    "чтение RAM"
+  ],
+  "cpu-logic-branch-edge": [
+    "branch",
+    "логика CPU"
+  ],
+  "machine-execution-core-threads0": [
+    "branch",
+    "SMT"
+  ],
+  "machine-execution-core-threads1": [
+    "branch",
+    "SMT"
+  ],
+  "machine-execution-branch-edge": [
+    "branch",
+    "устройство"
+  ],
+  "machine-execution-dma-irq": [
+    "control",
+    "IRQ драйверу"
+  ],
+  "machine-execution-dma-copy": [
+    "data",
+    "DMA в RAM"
+  ],
+  "cpu-logic-follow-decode": [
+    "data",
+    "код"
+  ],
+  "cpu-logic-follow-operands": [
+    "control",
+    "читать"
+  ],
+  "cpu-logic-follow-alu": [
+    "data",
+    "5 и 3"
+  ],
+  "cpu-logic-follow-writeback": [
+    "data",
+    "8"
+  ],
+  "cpu-logic-follow-channel": [
+    "control",
+    "напряжение"
+  ],
+  "cpu-logic-follow-cmos": [
+    "branch",
+    "в составе"
+  ],
+  "cpu-logic-input-logic": [
+    "data",
+    "биты"
+  ],
+  "cpu-logic-logic-out": [
+    "data",
+    "f(x)"
+  ],
+  "cpu-logic-state-compute": [
+    "data",
+    "S"
+  ],
+  "cpu-logic-compute-store": [
+    "data",
+    "S + 1"
+  ],
+  "cpu-logic-remember": [
+    "data",
+    "новый такт"
+  ],
+  "cpu-logic-open-cell": [
+    "control",
+    "выбор"
+  ],
+  "cpu-logic-inv-loop-ab": [
+    "data",
+    "Q"
+  ],
+  "cpu-logic-inv-loop-ba": [
+    "data",
+    "обратная связь"
+  ]
+}
