@@ -72,9 +72,9 @@
     }
 
     async function makeHtml() {
-        const [xml, runtime, sidebar, zoom, lessons, details] = await Promise.all([
+        const [xml, runtime, sidebar, zoom, lessons, details, world] = await Promise.all([
             diagram, '../js/viewer-static.min.js', '../plugins/atlas-sidebar.js', '../plugins/semantic-zoom.js',
-            '../plugins/lesson-scenarios.js', '../plugins/atlas-details.js'
+            '../plugins/lesson-scenarios.js', '../plugins/atlas-details.js', '../plugins/atlas-world.js'
         ].map(resource));
         const doc = new DOMParser().parseFromString(xml, 'application/xml');
         if (doc.documentElement.localName !== 'mxfile' || !doc.querySelector('mxfile > diagram')) {
@@ -104,7 +104,7 @@
             '<!-- draw.io viewer-static.min.js · https://github.com/jgraph/drawio · bundled from local draw.io -->',
             script(runtime),
             script('window.Draw = {loadPlugin: fn => window.atlasPlugins.push(fn)};'),
-            script(sidebar), script(zoom), script(lessons), script(details),
+            script(world), script(sidebar), script(zoom), script(lessons), script(details),
             script('(' + startViewer.toString() + ')();'), '</html>'
         ], { type: 'text/html;charset=utf-8' });
     }

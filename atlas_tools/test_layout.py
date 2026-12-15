@@ -10,12 +10,14 @@ from atlas_tools.test_geography import fixture
 class PlacementChecks(unittest.TestCase):
     def test_occupied_compact_area_moves_the_entire_new_branch(self):
         data = TARGET.read_bytes()
-        candidate = space(data, 4, 120, 1050, 1600, 980)
-        self.assertGreater(candidate["y"], 1050)
+        stack = next(box for box in rectangles(Architecture(data)) if box.uid == "pv-stack")
+        x, y = stack.left, stack.top
+        candidate = space(data, 4, x, y, 1600, 980)
+        self.assertGreater(candidate["y"], y)
         self.assertIn("pv-stack", candidate["blockers"])
-        self.assertEqual(120, candidate["x"])
+        self.assertEqual(x, candidate["x"])
         for row in rectangles(Architecture(data)):
-            if row.lod == 4 and row.left < 1760 and row.right > 80:
+            if row.lod == 4 and row.left < x+1640 and row.right > x-40:
                 self.assertTrue(row.bottom + 40 <= candidate["y"] or
                                 row.top >= candidate["y"] + 1020)
 

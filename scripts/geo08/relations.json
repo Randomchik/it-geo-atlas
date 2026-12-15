@@ -1,0 +1,13 @@
+{
+  "geo-osi-l7-role--pv-http": ["study", "Как HTTP использует транспортный протокол?"],
+  "geo-pv-http--pv-tls": ["study", "Где снимается шифрование HTTP-трафика?"],
+  "geo-pv-tls--pv-app": ["study", "Как сервер вызывает приложение после разбора запроса?"],
+  "geo-network-receive-asgi--pv-http": ["study", "Как версия HTTP влияет на доставку байтов?"],
+  "continue-code": ["study", "Как обработчик формирует ответ?"],
+  "link-http-parser-to-body": ["study", "Когда парсер соберёт всё тело?"],
+  "memory-oom-exit": ["cause", "Что произойдёт с процессом, который выбрал OOM killer?"],
+  "network-receive-control-resume": ["control", "Как epoll сообщает о готовности сокета?"],
+  "network-receive-control-read": ["control", "Когда цикл событий повторяет recv()?"],
+  "throttle-cause": ["cause", "Как исчерпанная квота задерживает ответ?"],
+  "tcp-transport": ["study", "Чем доставка по TCP отличается от UDP и QUIC?"]
+}

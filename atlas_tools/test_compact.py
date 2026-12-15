@@ -2,10 +2,14 @@ import unittest
 import json
 import shutil
 import tempfile
+import sys
+import types
+from unittest.mock import patch
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
-from atlas_tools.compact import GRID, ROOT, bind, density, plan, reserve, validate
+from atlas_tools.compact import (GRID, V2_GRID, STANDARD_DOMAINS, ROOT, _hex_neighbors,
+                                 bind, density, plan, reserve, validate)
 from atlas_tools.topology import Architecture
 
 
@@ -42,6 +46,35 @@ def fixture():
     control("atlas-map-fit-1", "Whole layer", action(-40, -1320), x=0, y=-1227)
     control("atlas-extent", "", x=8500, y=1500)
     return ET.tostring(root, encoding="utf-8")
+
+
+def v2_fixture():
+    tree = ET.fromstring(fixture())
+    root = tree.find("diagram[@id='minion-atlas']/mxGraphModel/root")
+    for lod in range(6):
+        ET.SubElement(root, "mxCell", id=f"map-{lod}", parent="0",
+                      value=f"map-{lod} · Domain map")
+        layer = root.find(f"mxCell[@id='layer-{lod}']")
+        if layer is None:
+            ET.SubElement(root, "mxCell", id=f"layer-{lod}", parent="0",
+                          value=f"lod-{lod} · Semantic level")
+        else:
+            layer.set("parent", "0")
+            layer.set("value", f"lod-{lod} · Semantic level")
+    for uid in ("a", "b"):
+        geometry = root.find(f".//object[@id='{uid}']/mxCell/mxGeometry")
+        geometry.set("x", "4210")
+        geometry.set("y", "2510")
+    return ET.tostring(tree, encoding="utf-8")
+
+
+def registry_v2():
+    domains = [{"id": "net", "axisX": "legacy ignored", "anchors": [{"id": "a", "lod": 1}]}]
+    directions = {domain: 90 for domain in STANDARD_DOMAINS | {"net"}}
+    return {"domains": domains,
+            "paths": [], "compact": {"version": 2, "layout": dict(V2_GRID),
+                "directions": directions, "slots": {"net.1/1": [2, 2]},
+                "addresses": {"a": "net.1/1"}, "reservations": {}}}
 
 
 class CompactTests(unittest.TestCase):
@@ -121,6 +154,79 @@ class CompactTests(unittest.TestCase):
             result = bind(folder, proposal["address"], ["new-figure"])
             self.assertEqual(["new-figure"], result["bound"])
             self.assertEqual(proposal["address"], json.loads((folder / "geography.json").read_bytes())["compact"]["addresses"]["new-figure"])
+
+    def test_v2_directional_slot_and_native_map_layers(self):
+        data, rules = v2_fixture(), registry_v2()
+        self.assertEqual({"enabled": True, "addresses": 1, "slots": 1}, validate(data, rules))
+        proposal = plan(data, rules, "net", 1, 500, 300)
+        self.assertEqual((3, 2, 6248.0, 2500.0),
+                         (proposal["column"], proposal["row"], proposal["x"], proposal["y"]))
+        across_lods = json.loads(json.dumps(rules))
+        across_lods["compact"]["slots"]["net.5/1"] = [-10, 2]
+        local = plan(data, across_lods, "net", 1, 500, 300)
+        self.assertEqual((proposal["column"], proposal["row"]), (local["column"], local["row"]))
+        bad = json.loads(json.dumps(rules))
+        bad["compact"]["directions"]["net"] = 360
+        with self.assertRaisesRegex(ValueError, "направление"):
+            validate(data, bad)
+        tree = ET.fromstring(data)
+        tree.find(".//mxCell[@id='map-4']").set("id", "wrong-map")
+        with self.assertRaisesRegex(ValueError, "map-4"):
+            validate(ET.tostring(tree), rules)
+
+    def test_hex_diagonal_neighbors_include_the_half_step_and_are_symmetric(self):
+        for col, row in ((0, 0), (0, 1)):
+            x = 104 + 2048*col + 1024*(row % 2)
+            for other_col, other_row in _hex_neighbors(col, row):
+                self.assertIn((col, row), _hex_neighbors(other_col, other_row))
+                if other_row != row:
+                    other_x = 104 + 2048*other_col + 1024*(other_row % 2)
+                    self.assertEqual(1024, abs(other_x-x))
+
+    def test_v2_reserve_and_bind_rebuild_overview_and_portal_source(self):
+        with tempfile.TemporaryDirectory(dir=ROOT / "atlas-work") as tmp:
+            folder = Path(tmp)
+            rules, data = registry_v2(), v2_fixture()
+            (folder / "geography.json").write_text(json.dumps(rules))
+            (folder / "draft.drawio").write_bytes(data)
+            calls = []
+            overview = types.ModuleType("scripts.geo10.overview")
+            overview.rebuild = lambda tree, registry: calls.append((tree, registry))
+            parent = types.ModuleType("scripts.geo10")
+            parent.__path__ = []
+            with patch.dict(sys.modules, {"scripts.geo10": parent, "scripts.geo10.overview": overview}):
+                proposal = plan(data, rules, "net", 1, 500, 300)
+                reserved = reserve(folder, proposal, "New branch")
+                self.assertEqual(1, len(calls))
+                new_data = (folder / "draft.drawio").read_bytes()
+                tree = ET.fromstring(new_data)
+                portal = tree.find(f".//object[@id='{reserved['go']}']")
+                self.assertIsNotNone(portal)
+                page = tree.find("diagram[@id='minion-atlas']/mxGraphModel/root")
+                obj = ET.SubElement(page, "object", id="new-figure")
+                cell = ET.SubElement(obj, "mxCell", parent="layer-1", vertex="1")
+                ET.SubElement(cell, "mxGeometry", x=str(proposal["x"]+10), y=str(proposal["y"]+110),
+                              width="100", height="80", **{"as": "geometry"})
+                (folder / "draft.drawio").write_bytes(ET.tostring(tree, encoding="utf-8"))
+                bind(folder, proposal["address"], ["new-figure"])
+                self.assertEqual(2, len(calls))
+                bound = ET.parse(folder / "draft.drawio").getroot().find(f".//object[@id='{reserved['go']}']")
+                self.assertIsNone(bound.get("atlasSource"))
+                self.assertIsNone(bound.get("atlasWhy"))
+                checked = ET.parse(folder / "draft.drawio").getroot()
+                page = checked.find("diagram[@id='minion-atlas']/mxGraphModel/root")
+                link = "data:action/json," + json.dumps({"actions": [{"viewbox": {
+                    "x": 104, "y": 100, "width": 1840, "height": 1040, "atlasLod": "lod-3"}}]})
+                portal = ET.SubElement(page, "object", id="authored-transition", label="Parse HTTP",
+                    atlasSource="a", atlasWhy="Где разбирается запрос?", link=link)
+                cell = ET.SubElement(portal, "mxCell", parent="layer-1", vertex="1")
+                ET.SubElement(cell, "mxGeometry", x="4400", y="2550", width="120", height="40", **{"as": "geometry"})
+                checked_bytes = ET.tostring(checked, encoding="utf-8")
+                validate(checked_bytes, json.loads((folder / "geography.json").read_bytes()))
+                portal.set("atlasWhy", "Вопрос без вопросительного знака")
+                with self.assertRaisesRegex(ValueError, "atlasWhy"):
+                    validate(ET.tostring(checked, encoding="utf-8"),
+                             json.loads((folder / "geography.json").read_bytes()))
 
     def test_reserve_refuses_symlinked_draft(self):
         with tempfile.TemporaryDirectory(dir=ROOT / "atlas-work") as tmp:

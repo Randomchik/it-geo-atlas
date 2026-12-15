@@ -9,7 +9,7 @@ from xml.etree import ElementTree as ET
 from atlas_tools.__main__ import (ROOT, TARGET, check_geography, coverage, digest,
                                   dump, run, start)
 from atlas_tools.geography import inspect_map, locate
-from atlas_tools.registry import load_registry
+from atlas_tools.registry import load_registry, migration_base
 from atlas_tools.hook import evaluate
 from atlas_tools.test_geography import fixture, registry
 from atlas_tools.topology import Architecture
@@ -80,6 +80,40 @@ class Registry(unittest.TestCase):
         self.assertEqual([r["x"] for r in rows], [885.5,902,1482.5])
         self.assertEqual(self.network["axisX"], 2815)
         self.check()
+
+    def test_compact_v1_to_v2_migration_preserves_addresses_and_slot_keys(self):
+        before = (ROOT / "atlas_tools/fixtures/master-03/draft.drawio").read_bytes()
+        base = json.loads((ROOT / "atlas_tools/fixtures/master-03/after.json").read_bytes())
+        registry = json.loads(json.dumps(base))
+        old = registry["compact"]
+        slots = {key: [-position[0], -position[1]] for key, position in old["slots"].items()}
+        directions = {domain["id"]: float(i*20) for i, domain in enumerate(registry["domains"])}
+        registry["compact"] = {"version": 2, "layout": {"origin": [104, 100], "columnStep": 2048,
+            "rowStep": 1200, "width": 1840, "height": 1040, "center": [2, 2], "maxLod": 5},
+            "directions": directions, "slots": slots, "addresses": dict(old["addresses"])}
+        geography = dump(registry)
+        participants = {uid for domain in base["domains"] for anchor in domain["anchors"]
+                        for uid in [anchor["id"], *anchor.get("members", [])]}
+        root = self.root
+        migration_root = root / "atlas-domains/migrations"
+        migration_root.mkdir(parents=True)
+        destination = digest(before)
+        hashes = {"source": digest(before), "sourceRegistry": digest(dump(base)),
+                  "destination": destination, "destinationRegistry": digest(geography)}
+        migration = {"hashes": hashes, "participants": {uid: old["addresses"][uid] for uid in participants}}
+        (migration_root / f"{destination}.json").write_bytes(dump(migration))
+        migrated = migration_base(root, base, before, before, geography)
+        self.assertEqual(registry["compact"], migrated["compact"])
+
+        changed = json.loads(json.dumps(registry))
+        uid = next(iter(old["addresses"]))
+        alternate = next(key for key in old["slots"] if key != old["addresses"][uid])
+        changed["compact"]["addresses"][uid] = alternate
+        changed_bytes = dump(changed)
+        migration["hashes"]["destinationRegistry"] = digest(changed_bytes)
+        (migration_root / f"{destination}.json").write_bytes(dump(migration))
+        with self.assertRaisesRegex(ValueError, "compact.addresses"):
+            migration_base(root, base, before, before, changed_bytes)
 
     def test_inventory_loss(self):
         self.plan["inventory"].append({"fragment":"first","outcome":"Понять первый пример"})

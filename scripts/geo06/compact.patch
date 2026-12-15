@@ -1,0 +1,37 @@
+--- a/atlas_tools/compact.py
++++ b/atlas_tools/compact.py
+@@ -88,6 +88,9 @@
+     if not isinstance(reservations, dict):
+         raise ValueError("compact.reservations должен быть объектом")
+     objects = arch.objects
++    sheet = arch.cells.get("atlas-sheet")
++    sheet_geo = sheet.find("mxGeometry") if sheet is not None else None
++    overview_origin = (float(sheet_geo.get("x", 0)), float(sheet_geo.get("y", 0))) if sheet_geo is not None else (0, -1300)
+     for address, booking in reservations.items():
+         if address not in slots or not isinstance(booking, dict):
+             raise ValueError(f"Reservation для неизвестного slot {address}")
+@@ -109,7 +112,7 @@
+         if abs(float(box.get("x", math.inf))-expected_x) > 1 or abs(float(box.get("y", math.inf))-expected_y) > 1:
+             raise ValueError(f"go для {address} смещён относительно своего кадра")
+         home = _viewbox(back)
+-        if not home or home.get("atlasLod") != f"lod-{lod}" or (home.get("x"), home.get("y")) != (0, -1300):
++        if not home or home.get("atlasLod") != f"lod-{lod}" or (home.get("x"), home.get("y")) != overview_origin:
+             raise ValueError(f"Кнопка возврата {address} не возвращает в обзор L{lod}")
+     return {"enabled": True, "addresses": len(addresses), "slots": len(slots)}
+ 
+@@ -306,7 +309,14 @@
+     x, y = ox+col*sx, oy+row*sy
+     vbox = {"x": x, "y": y, "width": layout["width"], "height": layout["height"], "atlasLod": f"lod-{lod}", "smooth": True}
+     _set_viewbox(go, vbox)
+-    _set_viewbox(back, {"x": 0, "y": -1300, "width": 1840, "height": 1040, "atlasLod": f"lod-{lod}", "smooth": True})
++    sheet = existing.get("atlas-sheet")
++    sheet_geo = _mx_cell(sheet).find("mxGeometry") if sheet is not None else None
++    overview_origin = (float(sheet_geo.get("x", 0)), float(sheet_geo.get("y", 0))) if sheet_geo is not None else (0, -1300)
++    overview_box = {"x": overview_origin[0], "y": overview_origin[1],
++                    "width": float(sheet_geo.get("width", 1840)) if sheet_geo is not None else 1840,
++                    "height": float(sheet_geo.get("height", 1040)) if sheet_geo is not None else 1040,
++                    "atlasLod": f"lod-{lod}", "smooth": True}
++    _set_viewbox(back, overview_box)
+     go_cell, section_cell, back_cell = _mx_cell(go), _mx_cell(section), _mx_cell(back)
+     go_geo = go_cell.find("mxGeometry")
+     section_geo = section_cell.find("mxGeometry")

@@ -36,6 +36,11 @@ def evaluate(event, root=ROOT):
                 try:
                     before, after = target.read_bytes(), draft.read_bytes()
                     plan = json.loads((folder / "lesson.json").read_bytes())
+                    registry = json.loads((folder / "geography.json").read_bytes())
+                    if registry.get("compact", {}).get("version") == 2:
+                        from atlas_tools.compact import validate
+                        validate(after, registry)
+                        feedback.append(f"Обновление карты после ручных правок: python3 -B -m scripts.geo10.refresh {folder.name}")
                     if before != after:
                         check_geography(folder, before, after, plan.get("scenarios", []))
                         coverage(plan, before, after)

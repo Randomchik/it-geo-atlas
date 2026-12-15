@@ -74,9 +74,18 @@ def coverage(plan, before, after):
         require(set(items) <= evidence, f"Вне матрицы остались результаты {sorted(set(items)-evidence)}")
     require(plan["mechanisms"], "Нужен хотя бы один учебный вопрос")
     current, previous = index(after), index(before)
+    paired = b"atlasIndex=" in before
+    def generated(key, value):
+        if key[0] != "minion-atlas":
+            return False
+        if re.fullmatch(r"map-\d+", key[1] or ""):
+            return True
+        return paired and re.search(r' parent="map-\d+"',value) is not None
+
     ids = {uid for _, uid in current}
-    removed = {uid for _, uid in previous.keys() - current.keys()}
-    changed = {uid for (page, uid), value in current.items() if previous.get((page, uid)) != value}
+    removed = {uid for page, uid in previous.keys() - current.keys()
+               if not generated((page,uid), previous[page,uid])}
+    changed = {uid for (page, uid), value in current.items() if previous.get((page, uid)) != value and not generated((page,uid),value)}
     covered, deletions = set(), set()
     questions = {}
     for item in plan["mechanisms"]:
@@ -157,10 +166,16 @@ def check_geography(folder, before, after, scenarios=()):
         base = load_registry(folder.parent.parent, before)
         require(base and marker.exists() and marker.read_text().strip() == digest(dump(base)),
                 "Изменился исходный реестр. Сверь рабочую копию")
-        if "compact" not in base and "compact" in registry:
+        old_compact_version = base.get("compact", {}).get("version")
+        new_compact_version = registry.get("compact", {}).get("version")
+        if ((new_compact_version == 1 and old_compact_version is None) or
+                (new_compact_version == 2 and old_compact_version in (None, 1))):
             base = migration_base(folder.parent.parent, base, before, after, geography_data)
         check_registry(base, registry, before, after, result, scenarios)
         compact.validate(after, registry)
+        if registry.get("compact", {}).get("homes"):
+            from scripts.geo10.overview import verify_projection
+            verify_projection(after, registry)
     return geography_data
 
 
@@ -317,8 +332,11 @@ def main():
                     for mark in domain["anchors"]:
                         boxes = [positions[u]["bounds"] for u in [mark["id"], *mark.get("members", [])]]
                         bounds = [func(b[i] for b in boxes) for i, func in enumerate((min,min,max,max))]
-                        item = dict(domain=domain["id"], axisX=domain["axisX"], lod=mark["lod"],
-                                    anchor=mark["id"], occupied=bounds)
+                        item = dict(domain=domain["id"], lod=mark["lod"], anchor=mark["id"], occupied=bounds)
+                        if registry.get("compact", {}).get("version") == 2:
+                            item["direction"] = registry["compact"]["directions"][domain["id"]]
+                        else:
+                            item["axisX"] = domain.get("axisX")
                         if "compact" in registry:
                             prefix = f"{domain['id']}.{mark['lod']}/"
                             item["slots"] = {k: v for k, v in registry["compact"]["slots"].items()

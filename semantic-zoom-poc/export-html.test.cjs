@@ -22,6 +22,16 @@ async function checkOffline(browser, filename, source, key, first, next) {
     page.on('request', request => { if (/^https?:/.test(request.url())) errors.push(request.url()); });
     page.on('console', line => { if (line.type() === 'error') errors.push(line.text().slice(0, 200)); });
     page.setDefaultTimeout(6000);
+    if (key === 'unified') {
+        await page.addInitScript(() => {
+            let plugins;
+            Object.defineProperty(window, 'atlasPlugins', {
+                configurable: true,
+                get: () => plugins,
+                set: value => { plugins = value; plugins.push(ui => { window.atlasTest = ui; }); }
+            });
+        });
+    }
     const pages = page.getByLabel('Лист атласа');
     const text = name => page.getByText(name, { exact: true }).first();
     const level = lod => page.waitForFunction(n =>
@@ -34,6 +44,22 @@ async function checkOffline(browser, filename, source, key, first, next) {
         assert.ok(xml === source.replace(/\r\n?/g, '\n'), 'Embedded XML differs from selected map');
         if (process.env.ATLAS_EXPORT_DIR) await page.screenshot({path: path.join(root, key + '.png')});
         if (key === 'unified') {
+            const autoLod = page.locator('[aria-label="Auto LOD"]');
+            await autoLod.click();
+            await page.waitForFunction(() => document.querySelector('[aria-label="Auto LOD"]')?.textContent === 'Manual LOD');
+            const plus = page.getByRole('button', {name: 'Увеличить'});
+            const minus = page.getByRole('button', {name: 'Уменьшить'});
+            for (let step = 0; step < 40; step++) await plus.click();
+            const buttonCap = await page.evaluate(() => window.atlasTest.editor.graph.view.scale);
+            assert.ok(buttonCap <= 5.0001 && buttonCap >= 4.99, 'offline plus button reaches but does not exceed 500%');
+            await plus.click();
+            assert.ok(Math.abs(await page.evaluate(() => window.atlasTest.editor.graph.view.scale) - buttonCap) < 1e-4,
+                'offline plus button remains capped on repeated input');
+            await minus.click();
+            assert.ok(await page.evaluate(() => window.atlasTest.editor.graph.view.scale) < buttonCap,
+                'offline minus button immediately zooms out from the ceiling');
+            await autoLod.click();
+            await page.waitForFunction(() => document.querySelector('[aria-label="Auto LOD"]')?.textContent.includes('lod-0'));
             assert.ok(await page.locator('[data-atlas-sidebar] [data-atlas-lod="0"]').evaluate(element => {
                 const r = element.getBoundingClientRect();
                 return r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth;
@@ -48,6 +74,11 @@ async function checkOffline(browser, filename, source, key, first, next) {
             } finally {
                 await page.keyboard.up('Control');
             }
+            await page.waitForFunction(()=>document.querySelector('.atlas-world')?.dataset.hit==='detail');
+            await page.waitForTimeout(500);
+            await page.keyboard.down('Control');
+            try { for(let n=0;n<8;n++) await page.mouse.wheel(0,-70); }
+            finally { await page.keyboard.up('Control'); }
             await level(1);
             await page.waitForTimeout(650);
             await page.locator('[data-atlas-sidebar] [data-atlas-lod="3"]').click();
@@ -58,12 +89,16 @@ async function checkOffline(browser, filename, source, key, first, next) {
             await page.getByText('HTTP parser').first().dblclick();
             await page.getByRole('complementary', {name:'Properties'}).waitFor();
             await page.keyboard.press('Escape');
-            await text('↓ L4 · Сокет → HTTP').click();
+            await page.locator('[data-atlas-sidebar] [data-atlas-lod="4"]').click();
             await level(4);
-            await page.waitForTimeout(600);
-            await text('↑ L3 · HTTP → ASGI').click();
+            await page.waitForTimeout(450);
+            await page.locator('[data-atlas-sidebar] [data-atlas-topic="go-network-4-1"]').click();
+            await page.waitForFunction(() => document.querySelector('.atlas-world')?.dataset.hit === 'detail');
+            await page.locator('[data-atlas-sidebar] [data-atlas-lod="3"]').click();
             await level(3);
-            await page.waitForTimeout(600);
+            await page.waitForTimeout(450);
+            await page.locator('[data-atlas-sidebar] [data-atlas-topic="go-application-3-2"]').click();
+            await page.waitForFunction(() => document.querySelector('.atlas-world')?.dataset.hit === 'detail');
             await page.locator('[data-atlas-sidebar] [data-atlas-action="overview"]').click();
             await page.locator('[data-atlas-sidebar] [data-atlas-lod="5"]').click();
             await level(5);

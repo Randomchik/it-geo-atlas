@@ -113,6 +113,8 @@ def _registry_errors(registry):
     if not isinstance(registry, dict):
         return ["Реестр должен быть JSON-объектом"]
     domains, paths = registry.get("domains"), registry.get("paths")
+    compact_v2 = (isinstance(registry, dict) and isinstance(registry.get("compact"), dict)
+                  and registry["compact"].get("version") == 2)
     seen_domains = set()
     if not isinstance(domains, list) or not domains:
         errors.append("Реестр domains должен быть непустым списком")
@@ -132,7 +134,7 @@ def _registry_errors(registry):
         else:
             seen_domains.add(domain_id)
         axis = domain.get("axisX")
-        if isinstance(axis, bool) or not isinstance(axis, (int, float)) or not math.isfinite(axis):
+        if not compact_v2 and (isinstance(axis, bool) or not isinstance(axis, (int, float)) or not math.isfinite(axis)):
             errors.append(f"domains[{i}].axisX должен быть конечным числом")
         anchors = domain.get("anchors")
         if not isinstance(anchors, list) or not anchors:
@@ -162,6 +164,8 @@ def inspect_map(data: bytes, registry: dict) -> dict:
     arch._geo_aliases = {cell.get("id"): uid for uid, cell in arch.cells.items()
                          if cell.get("id") and cell.get("id") not in arch.cells}
     errors, anchors, paths = _registry_errors(registry), [], []
+    compact_v2 = (isinstance(registry, dict) and isinstance(registry.get("compact"), dict)
+                  and registry["compact"].get("version") == 2)
     tables = defaultdict(lambda: {"tables": 0, "figures": 0})
     for uid, cell in arch.cells.items():
         level = _level(uid, arch)
@@ -180,7 +184,7 @@ def inspect_map(data: bytes, registry: dict) -> dict:
 
     buttons = set(arch.links) | {uid for uid, obj in objects.items() if obj.get("kind") == "navigation"}
     for domain in registry["domains"]:
-        axis_x = domain["axisX"]
+        axis_x = domain.get("axisX")
         for anchor in domain["anchors"]:
             uid, lod = anchor["id"], anchor["lod"]
             uid = arch._geo_aliases.get(uid, uid)
@@ -196,7 +200,9 @@ def inspect_map(data: bytes, registry: dict) -> dict:
             else:
                 try:
                     x, y = _center(uid, arch)
-                    row.update(x=x, y=y, axisX=axis_x, dx=x - axis_x)
+                    row.update(x=x, y=y)
+                    if not compact_v2:
+                        row.update(axisX=axis_x, dx=x-axis_x)
                     if not math.isfinite(x) or not math.isfinite(y):
                         errors.append(f"Некорректный центр {uid}")
                     for member in anchor.get("members", []):
@@ -210,7 +216,7 @@ def inspect_map(data: bytes, registry: dict) -> dict:
                         mx, my = _center(member, arch)
                         if not (abs(mx-x) <= 1840 and abs(my-y) <= 1040):
                             errors.append(f"{uid}: {member} вне области опоры, проверь размещение ветви")
-                    if abs(x - axis_x) > 1:
+                    if not compact_v2 and abs(x - axis_x) > 1:
                         errors.append(f"Опора {uid!r} на L{lod}: центр X={x:g}, ось X={axis_x}")
                 except ValueError as error:
                     errors.append(str(error))

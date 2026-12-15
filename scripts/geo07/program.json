@@ -1,0 +1,18 @@
+{
+  "source": 3,
+  "title": "Программа",
+  "home": "application.3/2",
+  "question": "Как байты превращаются в HTTP-запрос?",
+  "domains": {
+    "network": ["Сеть", "Доставка и протоколы"],
+    "application": ["Приложение", "Разбор и обработка запроса"]
+  },
+  "route": "Путь запроса",
+  "steps": [
+    ["network.3/2", "HTTP поверх TCP", "Байты идут потоком"],
+    ["application.3/2", "HTTP parser", "Метод, путь, заголовки"],
+    ["application.3/2", "ASGI", "scope, receive и send"],
+    ["application.3/1", "Обработчик", "Готовит ответ в JSON"]
+  ],
+  "arrows": ["чтение", "вызов", "маршрут"]
+}

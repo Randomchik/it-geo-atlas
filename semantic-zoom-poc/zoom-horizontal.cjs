@@ -5,7 +5,7 @@ const { chromium } = require('playwright');
 
 const origin = require('../viewer-origin.cjs');
 const sourcePath = path.join(__dirname, 'semantic-zoom.js');
-const artifactDir = path.join(__dirname, '..', 'atlas-work', '05');
+const artifactDir = process.env.ATLAS_ZOOM_ARTIFACT_DIR || path.join(__dirname, '..', 'atlas-work', '05');
 
 async function open(page, fixed) {
     await page.route('**/plugins/semantic-zoom.js', async route => {
@@ -19,7 +19,8 @@ async function open(page, fixed) {
             window.__atlasZoomTrace.push({
                 lod: active, scale, settled, focus, source, world, remote, hit: traceHit,
                 anchor: zoomAnchor && {world: zoomAnchor.world, hit: zoomAnchor.hit},
-                preview: preview?.level ?? null, consumed: !!wheelGesture?.consumed,
+                preview: preview?.level ?? null, previewScale: preview?.scale ?? null,
+                consumed: !!wheelGesture?.consumed,
                 scroll: [graph.container.scrollLeft, graph.container.scrollTop],
                 translate: [view.translate.x, view.translate.y],
                 result: remote && !traceHit ? 'remote-unhit' : 'eligible'
@@ -28,11 +29,20 @@ async function open(page, fixed) {
         assert.ok(js !== original, 'zoom rejection branch is traceable');
         await route.fulfill({response, body: js + '\nDraw.loadPlugin(ui => window.atlasTest = ui);'});
     });
-    await page.addInitScript(() => { window.__atlasZoomTrace = []; });
+    await page.addInitScript(() => {
+        window.__atlasZoomTrace = [];
+        window.__atlasVisiblePreviewScales = [];
+    });
     await page.goto(origin + '/atlas/open.html?atlas=minion&sidebar=0');
     await page.locator('#viewer').click();
     await page.waitForFunction(() => window.atlasTest?.currentPage?.getId() === 'minion-atlas');
     await page.waitForFunction(() => document.querySelector('[aria-label="Auto LOD"]')?.textContent === 'Auto LOD · lod-0');
+    await page.evaluate(() => {
+        const graph = window.atlasTest.editor.graph;
+        graph.addListener('zoomPreview', (_, event) => {
+            window.__atlasVisiblePreviewScales.push(graph.getView().scale * event.getProperty('factor'));
+        });
+    });
 }
 
 async function clickCell(page, id) {
@@ -73,7 +83,8 @@ async function horizontalWheelOnly(page) {
     await page.waitForTimeout(80);
     const after = await page.evaluate(() => {
         const g = window.atlasTest.editor.graph, c = g.container, v = g.getView();
-        const box = {x: 2152, y: 1300, width: 1840, height: 1040}, r = c.getBoundingClientRect();
+        const anchor = g.getModel().getCell('go-application-3-2');
+        const box = JSON.parse(g.getLinkForCell(anchor).slice('data:action/json,'.length)).actions[0].viewbox, r = c.getBoundingClientRect();
         const left = r.left + (box.x + v.translate.x) * v.scale - c.scrollLeft;
         const top = r.top + (box.y + v.translate.y) * v.scale - c.scrollTop;
         return {left: c.scrollLeft, top: c.scrollTop, targetVisible:
@@ -103,8 +114,8 @@ async function focusFor(page, kind) {
     return page.evaluate(kind => {
         const g = window.atlasTest.editor.graph, v = g.getView(), c = g.container;
         const level = kind === 'right-limit' ? 0 : 3;
-        const frame = kind === 'right-limit' ? {x: 6248, y: 100, width: 1840, height: 1040}
-            : {x: 2152, y: 1300, width: 1840, height: 1040};
+        const target = g.getModel().getCell(kind === 'right-limit' ? 'go-capacity-0-2' : 'go-application-3-2');
+        const frame = JSON.parse(g.getLinkForCell(target).slice('data:action/json,'.length)).actions[0].viewbox;
         const container = c.getBoundingClientRect();
         const layer = g.getModel().getCell('layer-' + level);
         const worldAt = point => ({x: (point.x - container.left + c.scrollLeft) / v.scale - v.translate.x,
@@ -165,18 +176,19 @@ async function focusFor(page, kind) {
     }, kind);
 }
 
-async function zoom(page, point, direction, input) {
+async function zoom(page, point, direction, input, single = false) {
     await page.mouse.move(point.x, point.y);
     if (input === 'CDP pinch') {
-        const initial = (await camera(page)).lod;
         const cdp = await page.context().newCDPSession(page);
         try {
-            for (let i = 0; i < 6; i++) {
+            const initial = (await camera(page)).lod;
+            for (let i = 0; i < (single ? 1 : 6); i++) {
                 await cdp.send('Input.synthesizePinchGesture', {x: point.x, y: point.y,
                     scaleFactor: direction === 'in' ? 1.85 : 0.54, relativeSpeed: 370, gestureSourceType: 'mouse'});
+                if (single) break;
                 await page.waitForTimeout(720);
-                const lod = await page.locator('[aria-label="Auto LOD"]').textContent();
-                if (initial !== lod) break;
+                const current = await camera(page);
+                if (initial !== current.lod || (direction === 'in' && current.scale >= 5)) break;
             }
         } finally { await cdp.detach(); }
         await page.waitForTimeout(380);
@@ -184,7 +196,7 @@ async function zoom(page, point, direction, input) {
     }
     await page.keyboard.down('Control');
     try {
-        for (let i = 0; i < 22; i++) {
+        for (let i = 0; i < (single ? 1 : 22); i++) {
             await page.mouse.wheel(0, direction === 'in' ? -80 : 80);
             await page.waitForTimeout(12);
         }
@@ -199,6 +211,49 @@ async function camera(page) {
             scale: v.scale, translate: {x: v.translate.x, y: v.translate.y},
             scroll: {left: c.scrollLeft, top: c.scrollTop}};
     });
+}
+
+async function worldAt(page, point) {
+    return page.evaluate(point => {
+        const g = window.atlasTest.editor.graph, v = g.getView(), c = g.container;
+        const r = c.getBoundingClientRect();
+        return {x: (point.x - r.left + c.scrollLeft) / v.scale - v.translate.x,
+            y: (point.y - r.top + c.scrollTop) / v.scale - v.translate.y};
+    }, point);
+}
+
+async function verifyScaleCeiling(page, point, input) {
+    const focusWorld = await worldAt(page, point);
+    await zoom(page, point, 'in', input);
+    const capped = await camera(page);
+    assert.ok(capped.scale <= 5.0001, input + ' cannot exceed 500%');
+    assert.ok(capped.scale >= 4.99, input + ' reaches the 500% ceiling');
+    assert.equal(capped.lod, 'Auto LOD · lod-3', input + ' zooms freely outside frames without changing LOD');
+
+    await zoom(page, point, 'in', input, true);
+    const repeated = await camera(page);
+    assert.ok(repeated.scale <= 5.0001, input + ' remains capped during repeated zoom-in');
+    assert.ok(Math.abs(repeated.scale - capped.scale) < 1e-4, input + ' repeated zoom-in does not change capped scale');
+    const beforeReverseWorld = await worldAt(page, point);
+    assert.ok(Math.hypot(beforeReverseWorld.x - focusWorld.x, beforeReverseWorld.y - focusWorld.y) < 1,
+        input + ' keeps the pointer anchor at the ceiling');
+
+    await zoom(page, point, 'out', input, true);
+    const reversed = await camera(page);
+    assert.ok(reversed.scale < repeated.scale, input + ' first reverse gesture immediately zooms out');
+    assert.ok(reversed.scale <= 5.0001, input + ' reverse gesture remains within 500%');
+    assert.equal(reversed.lod, 'Auto LOD · lod-3', input + ' reverse gesture leaves LOD unchanged outside frames');
+    const reverseWorld = await worldAt(page, point);
+    if (input === 'Ctrl+wheel') {
+        await page.evaluate(() => {
+            window.atlasTest.editor.graph.isFastZoomEnabled = () => true;
+            window.__atlasVisiblePreviewScales.length = 0;
+        });
+        await zoom(page, point, 'in', input);
+        const previewPeak = await page.evaluate(() => Math.max(...window.__atlasVisiblePreviewScales));
+        assert.ok(Math.abs(previewPeak - 5) < 1e-4, 'fast zoom preview reaches exactly 500%');
+    }
+    return {capped, repeated, reversed, focusWorld, reverseWorld};
 }
 
 async function runCase(browser, fixed, kind, input) {
@@ -228,18 +283,19 @@ async function runCase(browser, fixed, kind, input) {
             : await focusFor(page, kind);
         assert.equal((await camera(page)).lod, 'Auto LOD · lod-3', 'horizontal pan alone does not change LOD');
         const before = await camera(page);
-        if (kind === 'gap' && input === 'Ctrl+wheel') {
-            const suffix = fixed ? 'fixed' : 'baseline';
-            await page.screenshot({path: path.join(artifactDir, 'zoom-horizontal-' + suffix + '-before.png')});
-        }
+        const capture = (kind === 'outside' || kind === 'gap') && input === 'Ctrl+wheel';
+        const suffix = (fixed ? 'fixed' : 'baseline') + (kind === 'outside' ? '-ceiling' : '');
+        const snapshot = when => page.screenshot({path: path.join(artifactDir, 'zoom-horizontal-' + suffix + '-' + when + '.png')});
+        if (capture) await snapshot('before');
         await zoom(page, focus.point, 'in', input);
         const lod = await page.locator('[aria-label="Auto LOD"]').textContent();
-        if (kind === 'gap' && input === 'Ctrl+wheel') {
-            const suffix = fixed ? 'fixed' : 'baseline';
-            await page.screenshot({path: path.join(artifactDir, 'zoom-horizontal-' + suffix + '-after.png')});
-        }
+        if (capture) await snapshot('after');
         assert.equal(lod, fixed && kind !== 'outside' ? 'Auto LOD · lod-4' : 'Auto LOD · lod-3',
             kind + '/' + input + ' first zoom');
+        let ceiling;
+        if (fixed && kind === 'outside') {
+            ceiling = await verifyScaleCeiling(page, focus.point, input);
+        }
         const cycles = [{direction: 'in', lod}];
         let between;
         if (fixed && kind !== 'outside') {
@@ -254,8 +310,9 @@ async function runCase(browser, fixed, kind, input) {
             cycles.push({direction: 'in-repeat', lod: (await camera(page)).lod});
             assert.equal(cycles.at(-1).lod, 'Auto LOD · lod-4', kind + '/' + input + ' second cycle reaches L4');
         }
-        return {fixed, kind, input, scroll: horizontal, between, focus,
+        return {fixed, kind, input, scroll: horizontal, between, focus, ceiling,
             before, after: await camera(page), finalLod: (await camera(page)).lod, cycles,
+            visiblePreviewScales: await page.evaluate(() => window.__atlasVisiblePreviewScales),
             trace: await page.evaluate(() => window.__atlasZoomTrace)};
     } finally { await page.close(); }
 }
@@ -265,8 +322,8 @@ async function runRightLimit(browser, input) {
     try {
         await open(page, true);
         await clickCell(page, 'nav-0');
-        await clickCell(page, 'go-orchestration-0-1');
-        const horizontal = await horizontalOnlyToApplication(page, 'go-capacity-0-1');
+        await clickCell(page, 'go-capacity-0-1');
+        const horizontal = await horizontalOnlyToApplication(page, 'go-capacity-0-2');
         assert.notEqual(horizontal.after.left, horizontal.before.left);
         assert.equal(horizontal.after.top, horizontal.before.top);
         assert.ok(horizontal.targetVisible, 'rightmost capacity frame intersects the viewport');
@@ -285,7 +342,9 @@ async function runRightLimit(browser, input) {
         return {fixed: true, kind: 'right-limit-L0', input, scroll: horizontal, focus,
             before, after: repeated, finalLod: repeated.lod,
             cycles: [{direction: 'in', lod: deeper.lod}, {direction: 'out', lod: returned.lod},
-                {direction: 'in-repeat', lod: repeated.lod}], trace: await page.evaluate(() => window.__atlasZoomTrace)};
+                {direction: 'in-repeat', lod: repeated.lod}],
+            visiblePreviewScales: await page.evaluate(() => window.__atlasVisiblePreviewScales),
+            trace: await page.evaluate(() => window.__atlasZoomTrace)};
     } finally { await page.close(); }
 }
 
@@ -294,8 +353,10 @@ async function runRightLimit(browser, input) {
     const browser = await chromium.launch({channel: 'chrome'});
     try {
         const rows = [];
-        const baselineOnly = process.env.ATLAS_BASELINE_REPRO === '1';
-        const matrix = baselineOnly ? [['gap', 'Ctrl+wheel']] : [
+        const baselineMode = process.env.ATLAS_BASELINE_REPRO;
+        const baselineOnly = baselineMode === '1' || baselineMode === 'ceiling';
+        const baselineKind = baselineMode === 'ceiling' ? 'outside' : 'gap';
+        const matrix = baselineOnly ? [[baselineKind, 'Ctrl+wheel']] : [
             ['parser', 'Ctrl+wheel'], ['gap', 'Ctrl+wheel'], ['edge', 'Ctrl+wheel'],
             ['parser', 'CDP pinch'], ['gap', 'CDP pinch'], ['edge', 'CDP pinch'], ['outside', 'Ctrl+wheel'], ['outside', 'CDP pinch']
         ];
@@ -306,15 +367,32 @@ async function runRightLimit(browser, input) {
         if (!baselineOnly) {
             for (const input of ['Ctrl+wheel', 'CDP pinch']) rows.push(await runRightLimit(browser, input));
         }
-        const traceName = baselineOnly ? 'zoom-horizontal-baseline-trace.json' : 'zoom-horizontal-fixed-trace.json';
+        const baselineSuffix = baselineMode === 'ceiling' ? '-ceiling' : '';
+        const traceName = baselineOnly ? 'zoom-horizontal-baseline' + baselineSuffix + '-trace.json' : 'zoom-horizontal-fixed-trace.json';
         fs.writeFileSync(path.join(artifactDir, traceName), JSON.stringify(rows, null, 2) + '\n');
         if (baselineOnly) {
-            assert.equal(rows[0].finalLod, 'Auto LOD · lod-3', 'pre-fix gap behavior reproduced');
-            assert.ok(rows[0].trace.some(entry => entry.remote && !entry.hit), 'pre-fix trace shows the rejection');
-            console.log('baseline gap rejection reproduced');
+            if (baselineMode === 'ceiling') {
+                assert.equal(rows[0].finalLod, 'Auto LOD · lod-3', 'empty canvas stays on L3');
+                assert.ok(rows[0].after.scale > 5, 'old plugin exceeds the 500% limit on an empty field');
+                console.log('baseline empty-field scale exceeded 500%:', (rows[0].after.scale * 100).toFixed(1) + '%');
+            } else {
+                assert.equal(rows[0].finalLod, 'Auto LOD · lod-3', 'pre-fix gap behavior remains on L3');
+                assert.ok(rows[0].trace.some(entry => entry.remote && !entry.hit), 'pre-fix trace shows the gap rejection');
+                console.log('baseline gap rejection reproduced');
+            }
         } else {
             for (const outside of rows.filter(row => row.kind === 'outside')) {
                 assert.ok(outside.after.scale > outside.before.scale, 'empty canvas still zooms');
+                assert.ok(outside.ceiling, 'empty canvas ceiling sequence ran');
+            }
+            for (const row of rows) for (const sample of row.trace) {
+                assert.ok(sample.scale <= 5.0001, row.kind + '/' + row.input + ' rendered scale stays at or below 500%');
+                if (sample.previewScale != null) assert.ok(sample.previewScale <= 5.0001,
+                    row.kind + '/' + row.input + ' intermediate preview stays at or below 500%');
+            }
+            for (const row of rows) for (const visibleScale of row.visiblePreviewScales) {
+                assert.ok(visibleScale <= 5.0001,
+                    row.kind + '/' + row.input + ' zoomPreview scale stays at or below 500%');
             }
             console.log('horizontal zoom: linked branch cases passed; gap transitioned; outside stayed free');
         }

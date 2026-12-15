@@ -1,0 +1,28 @@
+#atlas-controls, [aria-label="Auto LOD"], .geo-unused { display:none!important }
+.atlas-world {background-color:#f0f6f7!important;background-image:radial-gradient(#b6ced38c 1px,transparent 1px)!important;background-size:23px 23px!important}
+.atlas-world [data-ink=land] {opacity:var(--land)}
+.atlas-world [data-ink=label] {opacity:var(--label)}
+.atlas-world [data-ink=hint] {opacity:var(--hint)}
+.atlas-world [data-ink=map] {opacity:calc(var(--map) * var(--emphasis,1))}
+.atlas-world [data-ink=detail] {opacity:calc(var(--detail) * var(--emphasis,1))}
+.atlas-world[data-hit=map] [data-ink=detail], .atlas-world[data-hit=map] [data-ink=detail] *,
+.atlas-world[data-hit=detail] [data-ink=map], .atlas-world[data-hit=detail] [data-ink=map] *,
+.atlas-world :is([data-ink=land],[data-ink=label],[data-ink=hint]),
+.atlas-world :is([data-ink=land],[data-ink=label],[data-ink=hint]) * {pointer-events:none!important}
+.atlas-world [data-spot][data-tracked] rect {fill-opacity:.24!important}
+.atlas-world [data-spot][data-current=true] rect {stroke:#247978;stroke-width:10;stroke-dasharray:32 22}
+.atlas-world[data-highlighting] [data-arrow] {--emphasis:.43}
+.atlas-world[data-highlighting] [data-arrow][data-tracked] {--emphasis:1;filter:drop-shadow(0 0 2px #fff) saturate(1.55)}
+.atlas-world [data-arrow][data-tracked] path[stroke]:not([stroke="none"]) {stroke-width:var(--weight)!important}
+.atlas-side-footer .geo-zoom {display:flex;gap:6px;align-items:center;justify-content:center}
+.geo-zoom button {width:34px;height:30px;border:0;background:#303c49;border-radius:5px;font-size:18px!important}
+.geo-zoom button:hover {background:#405164}
+.geo-zoom output {font-variant-numeric:tabular-nums;text-align:center;width:55px}
+.geo-scale {display:flex;gap:6px;align-items:center;color:#bdcfde;font-size:11px;margin:12px 2px 4px}
+.geo-scale input {accent-color:#73cfbc;flex:1;min-width:0;cursor:ew-resize}
+[data-collapsed=true] .geo-zoom {flex-direction:column}
+[data-collapsed=true] :is(.geo-scale,.geo-zoom output,.geo-note) {display:none}
+[data-atlas-action=back]:disabled {opacity:.4;cursor:default}
+.geo-note {padding:10px 16px;color:#adbfcd;font-size:12px;line-height:1.55}
+.geo-note strong {display:block;color:#80d4c5;margin-bottom:5px}
+.geo-note div {margin:4px 0}

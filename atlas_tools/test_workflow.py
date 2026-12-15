@@ -2,11 +2,12 @@ import json
 from pathlib import Path
 import shutil
 import tempfile
+from unittest.mock import patch
 import unittest
 from xml.etree import ElementTree as ET
 
 from atlas_tools import schema
-from atlas_tools.__main__ import ROOT, TARGET, start, run, dump, digest
+from atlas_tools.__main__ import ROOT, TARGET, start, run, dump, digest, coverage
 from atlas_tools.hook import evaluate
 from atlas_tools.geography import inspect_map
 from atlas_tools.topology import Architecture
@@ -106,6 +107,24 @@ class WorkflowTest(unittest.TestCase):
         self.draft.write_bytes(b"bad")
         result=hook("PostToolUse","atlas-work/pilot/draft.drawio")
         self.assertIn("xml-invalid",result["hookSpecificOutput"]["additionalContext"])
+        self.draft.write_bytes(self.before + b"\n")
+        with patch("atlas_tools.__main__.check_geography", side_effect=ValueError("compact v2 directions invalid")):
+            result = hook("PostToolUse", "atlas-work/pilot/draft.drawio")
+        self.assertIn("compact v2 directions invalid", result["hookSpecificOutput"]["additionalContext"])
+
+    def test_coverage_ignores_map_layer_cells(self):
+        before_tree = ET.fromstring(self.before)
+        root = before_tree.find("diagram[@id='minion-atlas']/mxGraphModel/root")
+        ET.SubElement(root, "mxCell", id="map-3", parent="0", vertex="1", value="map-3 · old")
+        before = ET.tostring(before_tree, encoding="utf-8")
+        after_tree = ET.fromstring(before)
+        after_tree.find(".//mxCell[@id='map-3']").set("value", "map-3 · revised")
+        questions, changed, removed = coverage(
+            self.plan, before, ET.tostring(after_tree, encoding="utf-8").replace(
+                b'value="complete request"', b'value="app(scope, receive, send)"', 1))
+        self.assertTrue(questions)
+        self.assertEqual(["network-receive-data-5"], changed)
+        self.assertEqual([], removed)
 
     def test_json_schemas(self):
         for name in ("lesson","review"):

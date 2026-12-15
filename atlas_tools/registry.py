@@ -78,12 +78,20 @@ def check_registry(base, registry, before, after, result, scenarios):
     if "compact" in base:
         layout = registry.get("compact")
         require(isinstance(layout, dict), "Утрачена компактная география")
-        require(layout.get("layout") == base["compact"].get("layout"), "Изменены параметры сетки")
+        old_compact = base["compact"]
+        require(layout.get("version") == old_compact.get("version"),
+                "Изменена версия compact без подтверждённой миграции")
+        require(layout.get("layout") == old_compact.get("layout"), "Изменены параметры сетки")
+        require(layout.get("homes") == old_compact.get("homes"), "Изменены принятые центры уровней")
         for field in ("slots", "addresses"):
             actual = layout.get(field)
             require(isinstance(actual, dict), f"Утрачено compact.{field}")
-            for key, value in base["compact"][field].items():
+            for key, value in old_compact[field].items():
                 require(actual.get(key) == value, f"Изменено размещение {key}. Нужна отдельная миграция")
+    if base.get("compact", {}).get("version") == 2:
+        old_directions = base["compact"].get("directions", {})
+        require(all(registry.get("compact", {}).get("directions", {}).get(k) == v
+                    for k, v in old_directions.items()), "Изменено направление принятого домена")
     if base["inheritedPaths"]:
         inherited = inspect_map(after, dict(registry, paths=base["inheritedPaths"]))
         require(not inherited["errors"], "Нарушены прежние пути: " + ", ".join(inherited["errors"]))
@@ -108,7 +116,8 @@ def check_registry(base, registry, before, after, result, scenarios):
         require(len(marks) == len(domain["anchors"]), f"{key}: нужна одна опора на уровень")
         prior = old.get(key)
         if prior:
-            require(domain["axisX"] == prior["axisX"], f"{key}: ось домена отличается от принятой")
+            if registry.get("compact", {}).get("version") != 2:
+                require(domain["axisX"] == prior["axisX"], f"{key}: ось домена отличается от принятой")
             for anchor in prior["anchors"]:
                 mark = marks.get(anchor["lod"])
                 require(mark and mark["id"] == anchor["id"] and
@@ -197,7 +206,16 @@ def migration_base(root, base, before, after, geography_data):
         "destinationRegistry": sha256(geography_data).hexdigest(),
     }
     require(migration.get("hashes") == hashes, "Не совпадают хеши миграции карты и реестра")
-    require("compact" not in base and "compact" in registry, "Неверное направление миграции")
+    source_version = base.get("compact", {}).get("version")
+    destination_version = registry.get("compact", {}).get("version")
+    require((source_version, destination_version) in ((None, 1), (None, 2), (1, 2)),
+            "Неверное направление миграции")
+    if source_version == 1:
+        old_compact, new_compact = base["compact"], registry["compact"]
+        require(old_compact.get("addresses") == new_compact.get("addresses"),
+                "Переход compact v1→v2 изменил compact.addresses")
+        require(set(old_compact.get("slots", {})) == set(new_compact.get("slots", {})),
+                "Переход compact v1→v2 изменил состав compact.slots")
     addresses = registry["compact"]["addresses"]
     participants = {uid for domain in base["domains"] for mark in domain["anchors"]
                     for uid in [mark["id"], *mark["members"]]}
@@ -206,4 +224,4 @@ def migration_base(root, base, before, after, geography_data):
             "Изменено соответствие опор при миграции")
     require({d["id"] for d in base["domains"]} <= {d["id"] for d in registry["domains"]},
             "Миграция потеряла домен")
-    return dict(base, domains=registry["domains"])
+    return dict(base, domains=registry["domains"], compact=registry["compact"])

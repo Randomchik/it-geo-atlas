@@ -4,6 +4,30 @@ Draw.loadPlugin(function (ui) {
 
     const graph = ui.editor.graph;
     const view = graph.getView();
+    const maximumScale = 5;
+    const isLimitedViewer = () => graph.isLightboxView() && ui.currentPage?.getId() === 'minion-atlas';
+    const limitScale = scale => scale > maximumScale && isLimitedViewer() ? maximumScale : scale;
+    const limitFactor = factor => factor * view.scale > maximumScale && isLimitedViewer()
+        ? maximumScale / view.scale : factor;
+
+    const zoom = graph.zoom;
+    graph.zoom = function (factor, ...args) {
+        if (world) return world.zoom(factor);
+        return zoom.call(this, limitFactor(factor), ...args);
+    };
+    let cumulativeZoomFactor = graph.cumulativeZoomFactor;
+    Object.defineProperty(graph, 'cumulativeZoomFactor', {
+        configurable: true,
+        enumerable: true,
+        get: () => cumulativeZoomFactor,
+        set: factor => {
+            cumulativeZoomFactor = limitFactor(factor);
+        }
+    });
+    const setScale = view.setScale;
+    view.setScale = function (scale) {
+        return setScale.call(this, limitScale(scale));
+    };
     const lodName = /^(lod-(?:0|[1-9]\d*))(?:\s+·\s+.+)?$/;
     const lodOrder = new Intl.Collator('en', { numeric: true });
     const pageLevels = new WeakMap();
@@ -174,6 +198,7 @@ Draw.loadPlugin(function (ui) {
     }
 
     const frameIndex = new Map();
+    let world;
     let sidebar;
     let sidebarLevel;
     const oldMenu = /^(?:atlas-header|atlas-title|nav-\d+|nav-recall|atlas-overview|atlas-map-fit(?:-\d+)?|go-.+)$/;
@@ -307,7 +332,9 @@ Draw.loadPlugin(function (ui) {
 
     const isCellVisible = graph.isCellVisible;
     graph.isCellVisible = function (cell) {
-        if (sidebar && oldMenu.test(cell?.id)) return false;
+        if ((sidebar || world) && oldMenu.test(cell?.id)) return false;
+        if (world && (cell?.getAttribute('atlasLegacy') === '1' || cell?.getAttribute('atlasSource') ||
+            /^(?:link-home-|link-recall-|overview-(?:title|line|tip)-)/.test(cell?.id))) return false;
         return visibility.has(cell) ? visibility.get(cell) : isCellVisible.apply(this, arguments);
     };
 
@@ -344,7 +371,7 @@ Draw.loadPlugin(function (ui) {
         for (let i = 0; i < model.getChildCount(root); i++) {
             const layer = model.getChildAt(root, i);
             const label = graph.convertValueToString(layer).trim().toLowerCase();
-            const name = label.match(lodName)?.[1] ?? label;
+            const name = label.match(lodName)?.[1] ?? label.match(/^(map-\d+)(?:\s+·\s+.+)?$/)?.[1] ?? label;
             if (!layers.has(name)) {
                 layers.set(name, []);
             }
@@ -360,6 +387,18 @@ Draw.loadPlugin(function (ui) {
             preview = undefined;
         }
 
+        const useWorld = auto && active && layers.has('map-0') && isLimitedViewer() && ui.atlasSidebar &&
+            window.createAtlasWorld && new URLSearchParams(location.search).get('sidebar') !== '0';
+        if (world && (!useWorld || pageChanged)) {
+            world.destroy();
+            world = undefined;
+        }
+        if (useWorld && !world) {
+            sidebar?.destroy();
+            sidebar = sidebarLevel = undefined;
+            world = window.createAtlasWorld({ ui, graph, view, layerCells, reducedMotion, camera, contains, center,
+                navigate, handOff, cancelNavigation, isPending: () => Boolean(pending), follow });
+        }
         const next = new Map();
         if (auto && active) {
             for (const layer of layers.get('base') || []) {
@@ -373,6 +412,9 @@ Draw.loadPlugin(function (ui) {
                 }
             }
 
+            for (const [name, cells] of layers) {
+                if (/^map-\d+$/.test(name)) next.set(cells[0], Boolean(world) && name.slice(4) === active.slice(4));
+            }
             pageLevels.set(root, active);
         }
 
@@ -387,7 +429,7 @@ Draw.loadPlugin(function (ui) {
             : 'Resume semantic zoom at the current level';
 
         const wasMounted = Boolean(sidebar);
-        syncSidebar();
+        if (!world) syncSidebar();
         const changed = wasMounted !== Boolean(sidebar) || visibility.size !== next.size ||
             Array.from(next).some(([layer, visible]) => visibility.get(layer) !== visible);
         if (changed) {
@@ -604,6 +646,7 @@ Draw.loadPlugin(function (ui) {
 
     const lightboxFit = ui.lightboxFit;
     ui.lightboxFit = function () {
+        if (world) return world.fit();
         const bounds = overviewBounds();
         if (!bounds) return lightboxFit.apply(this, arguments);
         graph.fitWindow(bounds, overviewBorder);
@@ -618,6 +661,7 @@ Draw.loadPlugin(function (ui) {
     }
 
     function handOff(level, scale, world, focus) {
+        scale = limitScale(scale);
         const container = graph.container;
 
         handingOff = true;
@@ -668,13 +712,13 @@ Draw.loadPlugin(function (ui) {
             { duration: edgeDuration, easing: 'ease-out', fill: 'both' }));
     }
 
-    async function navigate(level, move, stagger = false) {
+    async function navigate(level, move, stagger = false, anchor) {
         cancelNavigation();
         const navigation = { root, edges: [] };
         pending = navigation;
         const deeper = available.indexOf(level) >= available.indexOf(active);
         const container = graph.container;
-        const focus = focusIn(container);
+        const focus = anchor || focusIn(container);
 
         function commit() {
             if (pending === navigation && root === navigation.root && auto) {
@@ -738,7 +782,7 @@ Draw.loadPlugin(function (ui) {
             const newCamera = camera();
             const newFocus = { x: newCamera.x + modelFocus.x * newCamera.scale,
                 y: newCamera.y + modelFocus.y * newCamera.scale };
-            host.style.setProperty('--atlas-in-transform', scaleAround(newFocus, focus, deeper ? 0.8 : 1.24));
+            host.style.setProperty('--atlas-in-transform', scaleAround(anchor || newFocus, focus, deeper ? 0.8 : 1.24));
             host.style.setProperty('--atlas-out-transform', scaleAround(focus, focus, deeper ? 1.28 : 0.82));
             if (stagger) {
                 navigation.edges.push(...fadeEdges(active, 0, 0));
@@ -769,7 +813,7 @@ Draw.loadPlugin(function (ui) {
     }
 
     function scheduleZoom(scale, settled, focus, previousScale = view.scale) {
-        if (!auto || !active || pending || handingOff || graph.executingCustomActions) {
+        if (world || !auto || !active || pending || handingOff || graph.executingCustomActions) {
             return;
         }
 
@@ -869,8 +913,11 @@ Draw.loadPlugin(function (ui) {
         const previousScale = lastScale;
         lastScale = view.scale;
         const result = validate.apply(this, arguments);
-        drawOverview();
-        paintPreview();
+        if (world) world.paint();
+        else {
+            drawOverview();
+            paintPreview();
+        }
 
         if (changed && graph.getSelectionCount() > 0) {
             graph.updateSelection();
@@ -909,12 +956,20 @@ Draw.loadPlugin(function (ui) {
                     active = destination;
                     view.validate();
                 }
+                if (world && world.action(actions[1].viewbox, true)) {
+                    done?.();
+                    return;
+                }
                 this.executeCustomActions([actions[1]], done, cell);
             }, cell);
         }
 
         const step = actions?.length === 1 ? actions[0] : null;
         const box = step?.viewbox;
+        if (world && box?.atlasLod && world.action(box)) {
+            done?.();
+            return;
+        }
         const overview = box && overviewBounds();
         const isOverview = overview && ['x', 'y', 'width', 'height'].every(key => box[key] === overview[key]);
         const border = isOverview ? overviewBorder : box?.border;

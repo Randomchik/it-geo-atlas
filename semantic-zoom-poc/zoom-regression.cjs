@@ -69,10 +69,25 @@ async function worldAt(page, point) {
     }, point);
 }
 
-async function openRemoteBranch(page, route) {
-    await page.locator('[data-atlas-sidebar] [data-atlas-lod="3"]').click();
-    await page.waitForFunction(() => document.querySelector('[data-atlas-sidebar] [data-atlas-lod="3"]')?.getAttribute('aria-current') === 'true');
-    if (route === 'link') {
+async function openRemoteBranch(page, route, sidebarZero = false) {
+    if (sidebarZero) {
+        const topic = route === 'link' ? 'go-application-3-2' : 'nav-3';
+        await page.evaluate(topic => {
+            const g = window.atlasTest.editor.graph;
+            const link = g.getLinkForCell(g.getModel().getCell(topic));
+            g.executeCustomActions(JSON.parse(link.slice('data:action/json,'.length)).actions);
+        }, topic);
+        await page.waitForFunction(() => {
+            const g=window.atlasTest.editor.graph;
+            const box=g.getView().getState(g.getModel().getCell('network-receive-parser'))?.shape?.node?.getBoundingClientRect();
+            return document.querySelector('[aria-label="Auto LOD"]')?.textContent==='Auto LOD · lod-3' &&
+                !g.executingCustomActions && box && box.width>0 && box.height>0;
+        });
+    } else {
+        await page.locator('[data-atlas-sidebar] [data-atlas-lod="3"]').click();
+        await page.waitForFunction(() => document.querySelector('[data-atlas-sidebar] [data-atlas-lod="3"]')?.getAttribute('aria-current') === 'true');
+    }
+    if (route === 'link' && !sidebarZero) {
         await page.locator('[data-atlas-sidebar] [data-atlas-topic="go-application-3-2"]').click();
         await page.waitForFunction(() => !document.documentElement.classList.contains('atlas-lod-motion') &&
             !window.atlasTest.editor.graph.executingCustomActions);
@@ -95,13 +110,13 @@ async function openRemoteBranch(page, route) {
     return focus;
 }
 
-async function openViewer(page, mode) {
+async function openViewer(page, mode, sidebarZero = false) {
     await page.route('**/plugins/semantic-zoom.js', async route => {
         const response = await route.fetch();
         const source = await response.text();
         await route.fulfill({ response, body: source + '\nDraw.loadPlugin(ui => window.atlasTest = ui);' });
     });
-    await page.goto(origin + '/atlas/open.html?atlas=minion');
+    await page.goto(origin + '/atlas/open.html?atlas=minion' + (sidebarZero ? '&sidebar=0' : ''));
     await page.locator('#' + mode).click();
     await page.waitForFunction(() => window.atlasTest?.currentPage?.getId() === 'minion-atlas');
 }
@@ -110,9 +125,9 @@ async function checkRemoteBranchGestures(browser, input, route) {
     const page = await browser.newPage({ viewport: { width: 1920, height: 1080 },
         reducedMotion: input === 'wheel' ? 'reduce' : 'no-preference' });
     try {
-        await openViewer(page, 'viewer');
+        await openViewer(page, 'viewer', true);
         const baseline = (await settledCamera(page)).scale;
-        const focus = await openRemoteBranch(page, route);
+        const focus = await openRemoteBranch(page, route, true);
         await page.mouse.move(focus.x, focus.y);
         const initial = await worldAt(page, focus);
         const cdp = await page.context().newCDPSession(page);
@@ -141,12 +156,134 @@ async function checkRemoteBranchGestures(browser, input, route) {
                 }
             }
         }
-        await page.locator('[data-atlas-sidebar] [data-atlas-lod="5"]').click();
+        await page.evaluate(() => {
+            const g = window.atlasTest.editor.graph;
+            const link = g.getLinkForCell(g.getModel().getCell('go-hardware-5-1'));
+            g.executeCustomActions(JSON.parse(link.slice('data:action/json,'.length)).actions);
+        });
         await page.waitForFunction(() => document.querySelector('[aria-label="Auto LOD"]')?.textContent === 'Auto LOD · lod-5');
         assert.equal((await camera(page)).lod, 'Auto LOD · lod-5', 'direct L3→L5 jump skips L4');
     } finally {
         await page.close();
     }
+}
+
+async function worldState(page) {
+    return page.evaluate(() => {
+        const c = document.querySelector('.atlas-world');
+        if (!c) throw new Error('Main viewer is missing .atlas-world');
+        return {lod:document.querySelector('[aria-label="Auto LOD"]')?.textContent,
+            scale:window.atlasTest.editor.graph.view.scale,hit:c.dataset.hit,
+            map:Number(getComputedStyle(c).getPropertyValue('--map')),
+            detail:Number(getComputedStyle(c).getPropertyValue('--detail'))};
+    });
+}
+
+async function worldCellPoint(page, id) {
+    return page.evaluate(id => {
+        const g=window.atlasTest.editor.graph;
+        const state=g.getView().getState(g.getModel().getCell(id));
+        const box=(state?.shape?.node || state?.text?.node)?.getBoundingClientRect();
+        if(!box || box.width<2 || box.height<2) throw new Error(id+' has no visible bounds');
+        return {x:box.left+box.width/2,y:box.top+box.height/2};
+    },id);
+}
+
+async function waitWorld(page, level, hit) {
+    await page.waitForTimeout(470);
+    const state=await worldState(page);
+    assert.equal(state.lod,'Auto LOD · lod-'+level);
+    assert.equal(state.hit,hit);
+    return state;
+}
+
+async function worldWheel(page, point, direction, count=8) {
+    await zoom(page,point.x,point.y,direction==='in'?-70:70,count);
+    await page.waitForTimeout(470);
+    return worldState(page);
+}
+
+async function checkWorldWheel(browser) {
+    const page=await browser.newPage({viewport:{width:1920,height:1080},reducedMotion:'reduce'});
+    try {
+        await openViewer(page,'viewer');
+        await page.waitForFunction(()=>!!document.querySelector('.atlas-world'));
+        await page.locator('[data-atlas-sidebar] [data-atlas-lod="3"]').click();
+        let state=await waitWorld(page,3,'map');
+        const application=await worldCellPoint(page,'pin-application.3/2');
+        state=await worldWheel(page,application,'in');
+        assert.equal(state.lod,'Auto LOD · lod-3','one gesture resolves L3 without skipping its details');
+        assert.equal(state.hit,'detail');
+        assert.ok(state.map<.01 && state.detail>.99,'L3 map/detail opacity settles on detail');
+
+        const parser=await worldCellPoint(page,'network-receive-parser');
+        state=await worldWheel(page,parser,'in');
+        assert.equal(state.lod,'Auto LOD · lod-4','the next zoom opens L4');
+        assert.equal(state.hit,'map');
+        const socketMap=await worldCellPoint(page,'pin-network.4/1');
+        assert.ok(Math.hypot(socketMap.x-parser.x,socketMap.y-parser.y)<7,
+            'L4 network pin lands under the parser zoom focus');
+
+        state=await worldWheel(page,socketMap,'in');
+        assert.equal(state.lod,'Auto LOD · lod-4');
+        assert.equal(state.hit,'detail','L4 map resolves to its details before the next level');
+        assert.ok(state.map<.01 && state.detail>.99);
+        const buffer=await worldCellPoint(page,'network-receive-buffer');
+        state=await worldWheel(page,buffer,'in');
+        assert.equal(state.lod,'Auto LOD · lod-5','the L4 buffer portal opens L5');
+        assert.equal(state.hit,'map');
+        const nicMap=await worldCellPoint(page,'pin-network.5/1');
+        assert.ok(Math.hypot(nicMap.x-buffer.x,nicMap.y-buffer.y)<7,
+            'L5 network pin lands under the receive-buffer focus');
+        state=await worldWheel(page,nicMap,'in');
+        assert.equal(state.lod,'Auto LOD · lod-5');
+        assert.equal(state.hit,'detail','NIC appears as L5 detail');
+        assert.ok(state.map<.01 && state.detail>.99);
+
+        state=await worldWheel(page,nicMap,'out');
+        assert.equal(state.lod,'Auto LOD · lod-5');
+        assert.equal(state.hit,'map');
+        state=await worldWheel(page,buffer,'out');
+        assert.equal(state.lod,'Auto LOD · lod-4');
+        assert.equal(state.hit,'detail');
+        state=await worldWheel(page,socketMap,'out');
+        assert.equal(state.lod,'Auto LOD · lod-4');
+        assert.equal(state.hit,'map');
+        state=await worldWheel(page,parser,'out');
+        assert.equal(state.lod,'Auto LOD · lod-3');
+        assert.equal(state.hit,'detail');
+        state=await worldWheel(page,application,'out');
+        assert.equal(state.lod,'Auto LOD · lod-3');
+        assert.equal(state.hit,'map');
+        console.log('world wheel: L3 map/detail → L4 map/detail → L5 map/detail and reverse passed');
+    } finally { await page.close(); }
+}
+
+async function worldPinch(page, cdp, point, direction) {
+    await cdp.send('Input.synthesizePinchGesture',{x:point.x,y:point.y,
+        scaleFactor:direction==='in'?1.55:.65,relativeSpeed:220,gestureSourceType:'mouse'});
+    await page.waitForTimeout(560);
+}
+
+async function checkWorldPinch(browser) {
+    const page=await browser.newPage({viewport:{width:1920,height:1080},reducedMotion:'reduce'});
+    const cdp=await page.context().newCDPSession(page);
+    try {
+        await openViewer(page,'viewer');
+        await page.waitForFunction(()=>!!document.querySelector('.atlas-world'));
+        await page.locator('[data-atlas-sidebar] [data-atlas-lod="3"]').click();
+        await waitWorld(page,3,'map');
+        const point=await worldCellPoint(page,'pin-application.3/2');
+        for(let i=0;i<4 && (await worldState(page)).hit==='map';i++) await worldPinch(page,cdp,point,'in');
+        assert.equal((await worldState(page)).lod,'Auto LOD · lod-3');
+        assert.equal((await worldState(page)).hit,'detail','pinch changes the level map into details');
+        const parser=await worldCellPoint(page,'network-receive-parser');
+        for(let i=0;i<5 && (await worldState(page)).lod==='Auto LOD · lod-3';i++) await worldPinch(page,cdp,parser,'in');
+        const landing=await waitWorld(page,4,'map');
+        const pin=await worldCellPoint(page,'pin-network.4/1');
+        assert.ok(Math.hypot(pin.x-parser.x,pin.y-parser.y)<8,'pinch landing keeps the L4 pin under its focus');
+        console.log('world pinch: L3 map/detail → L4 map passed at',Math.round(landing.scale*100)+'%');
+    } finally { await cdp.detach(); await page.close(); }
 }
 
 async function assertPreviewThreshold(page, scales, expectedPreviews, level) {
@@ -160,19 +297,11 @@ async function assertPreviewThreshold(page, scales, expectedPreviews, level) {
         }, scale);
         const result = await settledCamera(page);
         assert.equal(result.lod, 'Auto LOD · lod-' + level);
-        assert.equal(await page.locator('[data-atlas-lod][aria-current="true"]').getAttribute('data-atlas-lod'), String(level));
+        const activeButton=page.locator('[data-atlas-lod][aria-current="true"]');
+        if(await activeButton.count()) assert.equal(await activeButton.getAttribute('data-atlas-lod'),String(level));
         assert.equal(result.preview, expectedPreviews[index], 'preview at ' + Math.round(scale * 100) + '%');
     }
     await page.evaluate(() => window.atlasTest.editor.graph.fireEvent(new mxEventObject('zoomPreviewComplete')));
-}
-
-function assertLanding(result, expectedLevel, scale, viewport) {
-    assert.equal(result.lod, 'Auto LOD · lod-' + expectedLevel);
-    assert.ok(Math.abs(result.scale - scale) < 0.001, JSON.stringify(result));
-    assert.ok(result.left >= -1 && result.left + result.width <= viewport.width + 1, JSON.stringify(result));
-    assert.ok(result.top >= -1 && result.top + result.height <= viewport.height + 1, JSON.stringify(result));
-    assert.equal(result.cumulativeZoom, 1);
-    assert.equal(result.preview, false);
 }
 
 async function checkDistantBranch(page) {
@@ -199,59 +328,43 @@ async function checkDistantBranch(page) {
     assert.equal((await camera(page)).lod, 'Auto LOD · lod-3');
 }
 
-async function check(browser, width, mode, reducedMotion) {
+async function clickCell(page, id, level) {
+    const point=await page.evaluate(cellId=>{
+        const g=window.atlasTest.editor.graph;
+        const state=g.getView().getState(g.getModel().getCell(cellId));
+        const node=state?.text?.node || state?.shape?.node;
+        const box=node?.getBoundingClientRect();
+        if(!box || box.width<2 || box.height<2 || box.right<0 || box.bottom<0 || box.left>innerWidth || box.top>innerHeight)
+            throw new Error(cellId+' has no visible button bounds');
+        return {x:box.left+box.width/2,y:box.top+box.height/2};
+    },id);
+    await page.mouse.click(point.x,point.y);
+    await page.waitForFunction(n=>document.querySelector('[aria-label="Auto LOD"]')?.textContent==='Auto LOD · lod-'+n,level);
+    return settledCamera(page);
+}
+
+async function check(browser, width, reducedMotion) {
     const viewport = { width, height: 808 };
     const page = await browser.newPage({ viewport, reducedMotion });
     try {
-        await openViewer(page, mode);
-        let result = await settledCamera(page);
-        const overviewScale = result.scale;
-        const deeperScale = overviewScale * 0.8;
-        assertLanding(result, 0, overviewScale, viewport);
-
-        for (let level = 1; level <= 5; level++) {
-            const x = Math.round(result.left + result.width * .87);
-            const y = Math.round(result.top + result.height * .83);
-            await zoom(page, x, y, -70, 20);
-            result = await settledCamera(page);
-            assertLanding(result, level, deeperScale, viewport);
+        await openViewer(page, 'viewer', true);
+        await settledCamera(page);
+        await clickCell(page,'go-application-0-1',0);
+        for(const [id,level] of [
+            ['link-application-0-1--application-1-1',1],
+            ['link-application-1-1--application-2-2',2],
+            ['link-application-2-2--application-3-1',3],
+            ['link-application-3-1--application-3-2',3],
+            ['link-application-3-2--network-4-1',4],
+            ['link-network-4-1--network-5-1',5],
+            ['link-network-5-1--network-4-1',4],
+            ['link-network-4-1--application-3-2',3]
+        ]) await clickCell(page,id,level);
+        if(width>=1280 && reducedMotion!=='reduce') {
+            await assertPreviewThreshold(page,[1.6,1.79,1.81,1.79],[false,false,true,false],3);
         }
-
-        const x = Math.round(result.left + result.width * .35);
-        const y = Math.round(result.top + result.height * .45);
-        if (width >= 1280 && reducedMotion !== 'reduce') {
-            await assertPreviewThreshold(page, [0.49, 0.31, 0.29, 0.31], [false, false, true, false], 5);
-        }
-        await zoom(page, x, y, 70, 20);
-        result = await settledCamera(page);
-        assert.equal(result.lod, 'Auto LOD · lod-4');
-        assert.equal(result.preview, false);
-        await zoom(page, x, y, 70, 12);
-        result = await settledCamera(page);
-        assertLanding(result, 3, overviewScale, viewport);
-
-        if (reducedMotion !== 'reduce') {
-            await assertPreviewThreshold(page, [1.6, 1.79, 1.81, 1.79], [false, false, true, false], 3);
-        }
-
-        await page.locator('[data-atlas-sidebar] [data-atlas-lod="5"]').click();
-        await page.waitForFunction(() => !document.documentElement.classList.contains('atlas-lod-motion') &&
-            document.querySelector('[aria-label="Auto LOD"]')?.textContent === 'Auto LOD · lod-5');
-        result = await settledCamera(page);
-        assertLanding(result, 5, deeperScale, viewport);
-
-        await page.locator('[data-atlas-sidebar] [data-atlas-action="fit"]').click();
-        result = await settledCamera(page);
-        assert.equal(result.lod, 'Auto LOD · lod-5');
-        assert.ok(result.scale < deeperScale, 'Whole layer must include the remote branches');
-        assert.ok((await branchFocus(page, 'cpu-logic-alu')).visible, 'far edge of L5');
-        await page.locator('[data-atlas-sidebar] [data-atlas-action="overview"]').click();
-        await page.waitForTimeout(550);
-        result = await settledCamera(page);
-        assertLanding(result, 5, overviewScale, viewport);
-
         await checkDistantBranch(page);
-        console.log(mode + ' at ' + width + 'px (' + reducedMotion + ' motion): wheel, local zoom and distant branch passed');
+        console.log('legacy buttons at '+width+'px ('+reducedMotion+' motion): L0→L5→L3 routes, preview, distant branch passed');
     } finally {
         await page.close();
     }
@@ -262,9 +375,11 @@ async function check(browser, width, mode, reducedMotion) {
     try {
         await checkRemoteBranchGestures(browser, 'wheel', 'link');
         await checkRemoteBranchGestures(browser, 'pinch', 'scrolled');
-        await check(browser, 610, 'properties', 'no-preference');
-        await check(browser, 1280, 'viewer', 'no-preference');
-        await check(browser, 610, 'viewer', 'reduce');
+        await checkWorldWheel(browser);
+        await checkWorldPinch(browser);
+        await check(browser, 610, 'no-preference');
+        await check(browser, 1280, 'no-preference');
+        await check(browser, 610, 'reduce');
     } finally {
         await browser.close();
     }

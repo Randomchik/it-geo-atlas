@@ -118,7 +118,7 @@ def relation(uid, parent, source, target, label, kind="data"):
         raise ValueError("kind должен быть data, control, cause, branch или related")
     if not all(ID_RE.fullmatch(v) for v in (uid, parent, source, target)):
         raise ValueError("Недопустимый ID")
-    style = "edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;"
+    style = "edgeStyle=none;noEdgeStyle=1;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;"
     styles = {
         "data": "strokeColor=#245daa;",
         "control": "dashed=1;dashPattern=6 4;strokeColor=#72529a;",

@@ -116,7 +116,7 @@ Draw.loadPlugin(function (ui) {
         const x = (canvas.scrollLeft + canvas.clientWidth / 2) / view.scale - view.translate.x;
         const y = (canvas.scrollTop + canvas.clientHeight / 2) / view.scale - view.translate.y;
         const matches = state.topics.filter(topic => topic.viewbox?.atlasLod === state.active &&
-            Math.min(topic.viewbox.width * view.scale / canvas.clientWidth,
+            Math.max(topic.viewbox.width * view.scale / canvas.clientWidth,
                 topic.viewbox.height * view.scale / canvas.clientHeight) > 0.35 &&
             x >= topic.viewbox.x && x <= topic.viewbox.x + topic.viewbox.width &&
             y >= topic.viewbox.y && y <= topic.viewbox.y + topic.viewbox.height);
@@ -208,8 +208,9 @@ Draw.loadPlugin(function (ui) {
 
         const footer = document.createElement('div');
         footer.className = 'atlas-side-footer';
-        const icons = { overview: '⌂', fit: '▧', recall: '✓' };
-        for (const [action, label] of Object.entries(actions)) {
+        const icons = { back: '↩', overview: '⌂', fit: '▧', recall: '✓' };
+        const menu = state.world ? { overview: 'Карта уровня', fit: 'Вместить схему', back: 'Назад', recall: actions.recall } : actions;
+        for (const [action, label] of Object.entries(menu)) {
             const node = makeButton(label, { 'data-atlas-action': action }, 'atlas-side-action');
             const icon = document.createElement('span');
             icon.className = 'atlas-side-action-icon';
@@ -321,6 +322,6 @@ Draw.loadPlugin(function (ui) {
         graph = undefined;
     }
 
-    const api = { mount, update, destroy };
+    const api = { mount, update, updateSelection, destroy };
     ui.atlasSidebar = api;
 });

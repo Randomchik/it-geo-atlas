@@ -1,0 +1,4186 @@
+[
+  {
+    "button": "atlas-map-fit",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": -40,
+        "y": -1320,
+        "width": 8268,
+        "height": 5000,
+        "atlasLod": "current",
+        "border": 28,
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "atlas-map-fit-1",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": -40,
+        "y": -1320,
+        "width": 8268,
+        "height": 7400,
+        "atlasLod": "current",
+        "border": 28,
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "atlas-map-fit-2",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": -40,
+        "y": -1320,
+        "width": 8268,
+        "height": 6200,
+        "atlasLod": "current",
+        "border": 28,
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "atlas-map-fit-3",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": -40,
+        "y": -1320,
+        "width": 4172,
+        "height": 5000,
+        "atlasLod": "current",
+        "border": 28,
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "atlas-map-fit-4",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": -40,
+        "y": -1320,
+        "width": 4172,
+        "height": 7400,
+        "atlasLod": "current",
+        "border": 28,
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "atlas-map-fit-5",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": -40,
+        "y": -1320,
+        "width": 4172,
+        "height": 6200,
+        "atlasLod": "current",
+        "border": 28,
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "atlas-overview",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "current",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "cluster-control-demo-reconcile",
+    "kind": "scenario",
+    "source": null,
+    "why": null,
+    "target": {
+      "atlasScenario": "reconcile"
+    }
+  },
+  {
+    "button": "cpu-logic-demo-add",
+    "kind": "scenario",
+    "source": null,
+    "why": null,
+    "target": {
+      "atlasScenario": "instruction"
+    }
+  },
+  {
+    "button": "cpu-logic-demo-adder",
+    "kind": "scenario",
+    "source": null,
+    "why": null,
+    "target": {
+      "atlasScenario": "adder"
+    }
+  },
+  {
+    "button": "cpu-logic-demo-counter",
+    "kind": "scenario",
+    "source": null,
+    "why": null,
+    "target": {
+      "atlasScenario": "counter"
+    }
+  },
+  {
+    "button": "cpu-logic-demo-mosfet",
+    "kind": "scenario",
+    "source": null,
+    "why": null,
+    "target": {
+      "atlasScenario": "mosfet"
+    }
+  },
+  {
+    "button": "go-application-0-1",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 2152,
+        "y": 100,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-0",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-application-1-1",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 2152,
+        "y": 100,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-1",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-application-2-1",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 2152,
+        "y": 100,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-2",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-application-2-2",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 2152,
+        "y": 1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-2",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-application-3-1",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 2152,
+        "y": 100,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-3",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-application-3-2",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 2152,
+        "y": 1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-3",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-application-3-5",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 2152,
+        "y": 2500,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-3",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-build-2-1",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 4200,
+        "y": 1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-2",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-capacity-0-1",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 6248,
+        "y": 100,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-0",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-capacity-0-2",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 6248,
+        "y": 1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-0",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-capacity-1-1",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 6248,
+        "y": 100,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-1",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-capacity-1-2",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 6248,
+        "y": 1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-1",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-capacity-1-3",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 6248,
+        "y": 2500,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-1",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-client-0-1",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 2152,
+        "y": 100,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-0",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-edge-0-1",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 2152,
+        "y": 100,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-0",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-edge-1-1",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 2152,
+        "y": 100,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-1",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-execution-4-1",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 2152,
+        "y": 100,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-4",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-execution-4-2",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 2152,
+        "y": 1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-4",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-execution-4-3",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 2152,
+        "y": 2500,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-4",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-execution-4-5",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 2152,
+        "y": 3700,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-4",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-execution-4-6",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 2152,
+        "y": 4900,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-4",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-hardware-2-1",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 2152,
+        "y": 2500,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-2",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-hardware-5-1",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 2152,
+        "y": 100,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-5",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-hardware-5-2",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 2152,
+        "y": 1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-5",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-hardware-5-3",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 2152,
+        "y": 2500,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-5",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-hardware-5-4",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 2152,
+        "y": 3700,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-5",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-identity-0-1",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 104,
+        "y": 1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-0",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-infrastructure-0-1",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 4200,
+        "y": 2500,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-0",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-infrastructure-1-1",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 4200,
+        "y": 3700,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-1",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-infrastructure-1-2",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 4200,
+        "y": 4900,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-1",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-infrastructure-2-1",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 4200,
+        "y": 2500,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-2",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-isolation-2-1",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 6248,
+        "y": 100,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-2",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-isolation-2-2",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 6248,
+        "y": 1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-2",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-isolation-2-3",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 6248,
+        "y": 2500,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-2",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-isolation-2-4",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 6248,
+        "y": 3700,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-2",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-network-0-1",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 104,
+        "y": 100,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-0",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-network-1-1",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 104,
+        "y": 100,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-1",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-network-1-2",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 104,
+        "y": 1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-1",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-network-1-3",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 104,
+        "y": 2500,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-1",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-network-1-4",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 104,
+        "y": 3700,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-1",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-network-2-1",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 104,
+        "y": 100,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-2",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-network-2-2",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 104,
+        "y": 1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-2",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-network-2-3",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 104,
+        "y": 2500,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-2",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-network-3-1",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 104,
+        "y": 100,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-3",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-network-3-2",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 104,
+        "y": 1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-3",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-network-3-3",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 104,
+        "y": 2500,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-3",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-network-4-1",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 104,
+        "y": 100,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-4",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-network-4-2",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 104,
+        "y": 1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-4",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-network-4-3",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 104,
+        "y": 2500,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-4",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-network-4-4",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 104,
+        "y": 3700,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-4",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-network-5-1",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 104,
+        "y": 100,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-5",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-orchestration-0-1",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 4200,
+        "y": 100,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-0",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-orchestration-0-2",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 4200,
+        "y": 1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-0",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-orchestration-1-1",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 4200,
+        "y": 100,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-1",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-orchestration-1-2",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 4200,
+        "y": 1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-1",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-orchestration-1-3",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 4200,
+        "y": 2500,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-1",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-orchestration-2-1",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 4200,
+        "y": 100,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-2",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-runtime-4-1",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 104,
+        "y": 4900,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-4",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-storage-0-1",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 2152,
+        "y": 100,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-0",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-storage-0-2",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 2152,
+        "y": 1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-0",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "go-storage-2-1",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 2152,
+        "y": 3700,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-2",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "hardware-placement-demo-numa",
+    "kind": "scenario",
+    "source": null,
+    "why": null,
+    "target": {
+      "atlasScenario": "numa"
+    }
+  },
+  {
+    "button": "hardware-placement-demo-rack",
+    "kind": "scenario",
+    "source": null,
+    "why": null,
+    "target": {
+      "atlasScenario": "rack"
+    }
+  },
+  {
+    "button": "link-application-0-1--application-1-1",
+    "kind": "portal",
+    "source": "rep-b",
+    "why": "Если LB отправит следующий запрос на B, откуда B возьмёт объект после MISS на A?",
+    "target": "application.1/1"
+  },
+  {
+    "button": "link-application-1-1--application-0-1",
+    "kind": "portal",
+    "source": "vm-b",
+    "why": "Как последовательность A→B→A→B проявит локальность кэша при балансировке без affinity?",
+    "target": "application.0/1"
+  },
+  {
+    "button": "link-application-1-1--application-2-2",
+    "kind": "portal",
+    "source": "vm-b",
+    "why": "Почему повторный запрос на B будет MISS, если первый запрос прогрел словарь A?",
+    "target": "application.2/2"
+  },
+  {
+    "button": "link-application-2-1--application-2-2",
+    "kind": "portal",
+    "source": "proc-memory",
+    "why": "Если память словаря принадлежит процессу, почему прогрев A не делает HIT на B?",
+    "target": "application.2/2"
+  },
+  {
+    "button": "link-application-2-1--application-3-1",
+    "kind": "portal",
+    "source": "proc-memory",
+    "why": "Как локальный кэш влияет на путь запроса от обработчика до сериализованного JSON?",
+    "target": "application.3/1"
+  },
+  {
+    "button": "link-application-2-1--isolation-2-1",
+    "kind": "portal",
+    "source": "proc-syscall",
+    "why": "Почему обращение процесса к памяти не пересекает границу ядра и контейнера само по себе?",
+    "target": "isolation.2/1"
+  },
+  {
+    "button": "link-application-2-2--application-1-1",
+    "kind": "portal",
+    "source": "orders-latency-observation",
+    "why": "Как балансировка между хостами объясняет два SELECT при запросах 1–4?",
+    "target": "application.1/1"
+  },
+  {
+    "button": "link-application-2-2--application-2-1",
+    "kind": "portal",
+    "source": "seq-cond",
+    "why": "При каких условиях последовательность запросов действительно доказывает изоляцию словарей A и B?",
+    "target": "application.2/1"
+  },
+  {
+    "button": "link-application-2-2--application-3-1",
+    "kind": "portal",
+    "source": "seq-cond",
+    "why": "Где в обработчике запрос превращается в HIT или SELECT, а затем в JSON-ответ?",
+    "target": "application.3/1"
+  },
+  {
+    "button": "link-application-2-2--storage-0-2",
+    "kind": "portal",
+    "source": "seq-cond",
+    "why": "Как изменится число чтений БД, если словари процессов заменить общим кэшем?",
+    "target": "storage.0/2"
+  },
+  {
+    "button": "link-application-2-2--storage-2-1",
+    "kind": "portal",
+    "source": "topic-cache-invalidation",
+    "why": "Как обновление заказа сохраняет согласованность двух независимых локальных копий?",
+    "target": "storage.2/1"
+  },
+  {
+    "button": "link-application-3-1--application-2-1",
+    "kind": "portal",
+    "source": "code-b",
+    "why": "Почему статус HIT в JSON-ответе зависит от того, в какой процесс попал запрос?",
+    "target": "application.2/1"
+  },
+  {
+    "button": "link-application-3-1--application-2-2",
+    "kind": "portal",
+    "source": "send-42",
+    "why": "Как результат сериализации связан с локальным состоянием словаря процесса A или B?",
+    "target": "application.2/2"
+  },
+  {
+    "button": "link-application-3-1--application-3-2",
+    "kind": "portal",
+    "source": "send-42",
+    "why": "Как результат обработчика проходит через сервер и возвращается HTTP-ответом?",
+    "target": "application.3/2"
+  },
+  {
+    "button": "link-application-3-1--execution-4-1",
+    "kind": "portal",
+    "source": "code-b",
+    "why": "Что изменится, если обработчику B придётся ждать CPU?",
+    "target": "execution.4/1"
+  },
+  {
+    "button": "link-application-3-1--execution-4-5",
+    "kind": "portal",
+    "source": "json-42",
+    "why": "Почему сериализованный HIT всё равно занял 64 мс?",
+    "target": "execution.4/5"
+  },
+  {
+    "button": "link-application-3-2--application-3-1",
+    "kind": "portal",
+    "source": "network-receive-asgi",
+    "why": "Как ASGI передаёт метод и путь приложению, а затем возвращает ответ?",
+    "target": "application.3/1"
+  },
+  {
+    "button": "link-application-3-2--application-3-5",
+    "kind": "portal",
+    "source": "network-receive-asgi",
+    "why": "Чем интерфейс ASGI отличается от синхронного WSGI?",
+    "target": "application.3/5"
+  },
+  {
+    "button": "link-application-3-2--network-4-1",
+    "kind": "portal",
+    "source": "network-receive-parser",
+    "why": "Какие байты сокета HTTP-парсер превращает в запрос для ASGI?",
+    "target": "network.4/1"
+  },
+  {
+    "button": "link-application-3-2--runtime-4-1",
+    "kind": "portal",
+    "source": "asgi-body",
+    "why": "Как ожидание чтения тела уступает управление циклу событий?",
+    "target": "runtime.4/1"
+  },
+  {
+    "button": "link-application-3-5--application-3-2",
+    "kind": "portal",
+    "source": "protocol-interface-asgi-uvicorn",
+    "why": "Когда приложению нужны async-вызовы ASGI вместо синхронного WSGI?",
+    "target": "application.3/2"
+  },
+  {
+    "button": "link-build-2-1--identity-0-1",
+    "kind": "portal",
+    "source": "admin-job",
+    "why": "Какая проверка не даёт постороннему job получить артефакт сборки?",
+    "target": "identity.0/1"
+  },
+  {
+    "button": "link-capacity-0-1--capacity-0-2",
+    "kind": "portal",
+    "source": "allocation-entity",
+    "why": "Какие Nova-операции создают Allocation и когда Reservation отражает занятую ёмкость?",
+    "target": "capacity.0/2"
+  },
+  {
+    "button": "link-capacity-0-1--capacity-1-1",
+    "kind": "portal",
+    "source": "reservation-entity",
+    "why": "Почему успешный project quota ещё не гарантирует размещение на конкретном хосте?",
+    "target": "capacity.1/1"
+  },
+  {
+    "button": "link-capacity-0-1--capacity-1-3",
+    "kind": "portal",
+    "source": "capacity-cpu-context",
+    "why": "После STOP какой объект учёта освобождает квоту, а какой остаётся?",
+    "target": "capacity.1/3"
+  },
+  {
+    "button": "link-capacity-0-1--execution-4-5",
+    "kind": "portal",
+    "source": "capacity-cpu-context",
+    "why": "Почему разрешённый по квоте HIT может всё равно ждать CPU 64 мс?",
+    "target": "execution.4/5"
+  },
+  {
+    "button": "link-capacity-0-2--capacity-0-1",
+    "kind": "portal",
+    "source": "nova-operations-branch-title",
+    "why": "Как Nova сравнивает quota продукта с уже выделенными vCPU?",
+    "target": "capacity.0/1"
+  },
+  {
+    "button": "link-capacity-0-2--capacity-1-3",
+    "kind": "portal",
+    "source": "nova-operations-branch-title",
+    "why": "После STOP что именно надо проверить: usage, Allocation или Service definition?",
+    "target": "capacity.1/3"
+  },
+  {
+    "button": "link-capacity-1-1--capacity-0-1",
+    "kind": "portal",
+    "source": "admission",
+    "why": "Как Drain или Preemption меняет требуемую ёмкость и проверку project quota?",
+    "target": "capacity.0/1"
+  },
+  {
+    "button": "link-capacity-1-1--capacity-1-2",
+    "kind": "portal",
+    "source": "admission",
+    "why": "Почему двум сервисам одной Queue может хватить общего бюджета, но не общего сервера?",
+    "target": "capacity.1/2"
+  },
+  {
+    "button": "link-capacity-1-1--capacity-1-3",
+    "kind": "portal",
+    "source": "admission-denied",
+    "why": "Что STOP меняет в учёте allocation после того, как сервис перестал потреблять ресурс?",
+    "target": "capacity.1/3"
+  },
+  {
+    "button": "link-capacity-1-1--orchestration-2-1",
+    "kind": "portal",
+    "source": "deny-check",
+    "why": "Что происходит после отказа admission: может ли host agent всё ещё запустить копию?",
+    "target": "orchestration.2/1"
+  },
+  {
+    "button": "link-capacity-1-2--capacity-1-1",
+    "kind": "portal",
+    "source": "queue-placement-queue-budget",
+    "why": "Как бюджет Queue участвует в проверке допуска отдельного сервиса?",
+    "target": "capacity.1/1"
+  },
+  {
+    "button": "link-capacity-1-2--capacity-1-3",
+    "kind": "portal",
+    "source": "queue-placement-service-a",
+    "why": "После STOP как отличить снятие allocation от удаления Service definition?",
+    "target": "capacity.1/3"
+  },
+  {
+    "button": "link-capacity-1-2--orchestration-0-1",
+    "kind": "portal",
+    "source": "queue-placement-logical",
+    "why": "Как политика Queue и бюджет ресурсов попадают в желаемое состояние сервиса?",
+    "target": "orchestration.0/1"
+  },
+  {
+    "button": "link-capacity-1-3--capacity-0-1",
+    "kind": "portal",
+    "source": "nova-source",
+    "why": "Почему после STOP уменьшение usage не всегда возвращает allocation в project quota?",
+    "target": "capacity.0/1"
+  },
+  {
+    "button": "link-capacity-1-3--capacity-0-2",
+    "kind": "portal",
+    "source": "stop-check",
+    "why": "Какие Nova поля надо сверить, чтобы понять, освободился ли ресурс после STOP?",
+    "target": "capacity.0/2"
+  },
+  {
+    "button": "link-capacity-1-3--capacity-1-1",
+    "kind": "portal",
+    "source": "stop-check",
+    "why": "Как результат STOP влияет на следующий admission check?",
+    "target": "capacity.1/1"
+  },
+  {
+    "button": "link-capacity-1-3--capacity-1-2",
+    "kind": "portal",
+    "source": "stop-check",
+    "why": "Почему завершение сервиса не обязательно освобождает бюджет Queue?",
+    "target": "capacity.1/2"
+  },
+  {
+    "button": "link-capacity-1-3--execution-4-3",
+    "kind": "portal",
+    "source": "stop-check",
+    "why": "Как остановка сервиса превращается в завершение процесса и сигнал его PID?",
+    "target": "execution.4/3"
+  },
+  {
+    "button": "link-edge-0-1--edge-1-1",
+    "kind": "portal",
+    "source": "lb-tls",
+    "why": "Как LB выбирает реплику для запроса и где заканчивается TLS?",
+    "target": "application.1/1"
+  },
+  {
+    "button": "link-edge-1-1--edge-0-1",
+    "kind": "portal",
+    "source": "proxy-pool",
+    "why": "Как внешний HTTPS-запрос проходит через TLS termination и попадает в пул backend-реплик?",
+    "target": "application.0/1"
+  },
+  {
+    "button": "link-execution-4-1--application-3-1",
+    "kind": "portal",
+    "source": "cpu-view",
+    "why": "Как CPU-квота влияет на выполнение обработчика и формирование JSON?",
+    "target": "application.3/1"
+  },
+  {
+    "button": "link-execution-4-1--execution-4-2",
+    "kind": "portal",
+    "source": "cpu-view",
+    "why": "Чем ограничение CPU отличается от ограничения памяти процесса?",
+    "target": "execution.4/2"
+  },
+  {
+    "button": "link-execution-4-1--execution-4-5",
+    "kind": "portal",
+    "source": "cpu-view",
+    "why": "Как исчерпание CPU-квоты превращает короткий HIT в задержку 64 мс?",
+    "target": "execution.4/5"
+  },
+  {
+    "button": "link-execution-4-1--hardware-5-1",
+    "kind": "portal",
+    "source": "cpu-wait",
+    "why": "Что scheduler может выполнить, если поток готов, но все аппаратные threads заняты?",
+    "target": "hardware.5/1"
+  },
+  {
+    "button": "link-execution-4-1--orchestration-1-1",
+    "kind": "portal",
+    "source": "cpu-wait",
+    "why": "Как число назначенных реплик связано с доступными CPU и очередью runnable threads?",
+    "target": "orchestration.1/1"
+  },
+  {
+    "button": "link-execution-4-2--execution-4-1",
+    "kind": "portal",
+    "source": "memory-max",
+    "why": "Что ограничивает memory.max, а что ограничивает CPU-квота?",
+    "target": "execution.4/1"
+  },
+  {
+    "button": "link-execution-4-2--execution-4-3",
+    "kind": "portal",
+    "source": "memory-max",
+    "why": "Что происходит с процессом после OOM kill?",
+    "target": "execution.4/3"
+  },
+  {
+    "button": "link-execution-4-3--capacity-1-3",
+    "kind": "portal",
+    "source": "cleanup-account",
+    "why": "Освобождает ли завершение PID allocation сервиса, и кто должен обновить учёт?",
+    "target": "capacity.1/3"
+  },
+  {
+    "button": "link-execution-4-3--execution-4-2",
+    "kind": "portal",
+    "source": "cleanup-account",
+    "why": "Как расход памяти приводит к reclaim или OOM?",
+    "target": "execution.4/2"
+  },
+  {
+    "button": "link-execution-4-3--execution-4-5",
+    "kind": "portal",
+    "source": "cleanup-account",
+    "why": "Может ли завершение процесса объяснить задержку ответа в этой трассе?",
+    "target": "execution.4/5"
+  },
+  {
+    "button": "link-execution-4-3--isolation-2-1",
+    "kind": "portal",
+    "source": "cleanup-account",
+    "why": "Как сигнал проходит к PID процесса в контейнере и кто его отправляет?",
+    "target": "isolation.2/1"
+  },
+  {
+    "button": "link-execution-4-5--application-3-1",
+    "kind": "portal",
+    "source": "answer",
+    "why": "Как обработчик и сериализатор дают готовый ответ после ожидания CPU?",
+    "target": "application.3/1"
+  },
+  {
+    "button": "link-execution-4-5--capacity-0-1",
+    "kind": "portal",
+    "source": "signal",
+    "why": "Может ли исчерпанный CPU quota задержать ответ при наличии свободного project quota?",
+    "target": "capacity.0/1"
+  },
+  {
+    "button": "link-execution-4-5--execution-4-1",
+    "kind": "portal",
+    "source": "throttle-window",
+    "why": "Как исчерпанный бюджет группы приостанавливает готовый поток?",
+    "target": "execution.4/1"
+  },
+  {
+    "button": "link-execution-4-5--execution-4-3",
+    "kind": "portal",
+    "source": "signal",
+    "why": "Как отличить задержку throttling от завершения процесса?",
+    "target": "execution.4/3"
+  },
+  {
+    "button": "link-execution-4-5--execution-4-6",
+    "kind": "portal",
+    "source": "group-active",
+    "why": "Как занятый CPU-бюджет влияет на prod, batch и idle?",
+    "target": "execution.4/6"
+  },
+  {
+    "button": "link-execution-4-6--execution-4-5",
+    "kind": "portal",
+    "source": "cpu-class",
+    "why": "Как распределение CPU между классами задерживает ответ запроса?",
+    "target": "execution.4/5"
+  },
+  {
+    "button": "link-hardware-2-1--hardware-5-1",
+    "kind": "portal",
+    "source": "host-physical",
+    "why": "Как размещение памяти по NUMA node влияет на CPU, который выполняет поток?",
+    "target": "hardware.5/1"
+  },
+  {
+    "button": "link-hardware-5-1--execution-4-1",
+    "kind": "portal",
+    "source": "machine-execution-cpu-topology",
+    "why": "Как scheduler распределяет runnable threads по cores и hardware threads?",
+    "target": "execution.4/1"
+  },
+  {
+    "button": "link-hardware-5-1--hardware-2-1",
+    "kind": "portal",
+    "source": "machine-execution-cpu-topology",
+    "why": "Почему поток на другом NUMA node может ждать память дольше, хотя CPU свободен?",
+    "target": "hardware.2/1"
+  },
+  {
+    "button": "link-hardware-5-1--hardware-5-2",
+    "kind": "portal",
+    "source": "machine-execution-cpu-topology",
+    "why": "Как данные доходят от ядра CPU до NIC через шину и DMA?",
+    "target": "hardware.5/2"
+  },
+  {
+    "button": "link-hardware-5-2--hardware-5-1",
+    "kind": "portal",
+    "source": "machine-execution-cpu-memory",
+    "why": "Чем hardware thread отличается от физического core, который видит scheduler?",
+    "target": "hardware.5/1"
+  },
+  {
+    "button": "link-hardware-5-2--hardware-5-3",
+    "kind": "portal",
+    "source": "machine-execution-os-hardware",
+    "why": "Как транзисторы и логические элементы реализуют арифметику и хранят её состояние?",
+    "target": "hardware.5/3"
+  },
+  {
+    "button": "link-hardware-5-2--network-5-1",
+    "kind": "portal",
+    "source": "machine-execution-dma",
+    "why": "Как DMA передаёт кадр из NIC в память, с которой работают CPU и сетевой стек?",
+    "target": "network.5/1"
+  },
+  {
+    "button": "link-hardware-5-3--hardware-5-2",
+    "kind": "portal",
+    "source": "cpu-logic-branch-title",
+    "why": "Как регистры и шина соединяют вычислительные блоки с памятью?",
+    "target": "hardware.5/2"
+  },
+  {
+    "button": "link-hardware-5-3--hardware-5-4",
+    "kind": "portal",
+    "source": "cpu-logic-branch-title",
+    "why": "Как результат логического сложения становится шагом исполнения инструкции ADD?",
+    "target": "hardware.5/4"
+  },
+  {
+    "button": "link-hardware-5-4--hardware-5-3",
+    "kind": "portal",
+    "source": "cpu-logic-instruction",
+    "why": "Какие логические операции внутри CPU изменят состояние счётчика инструкции?",
+    "target": "hardware.5/3"
+  },
+  {
+    "button": "link-home-application-2-1",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-2",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-application-2-2",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-2",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-application-3-1",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-3",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-application-3-2",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-3",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-application-3-5",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-3",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-build-2-1",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-2",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-capacity-0-1",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-0",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-capacity-0-2",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-0",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-capacity-1-1",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-1",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-capacity-1-2",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-1",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-capacity-1-3",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-1",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-client-0-1",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-0",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-edge-1-1",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-1",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-execution-4-1",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-4",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-execution-4-2",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-4",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-execution-4-3",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-4",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-execution-4-5",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-4",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-execution-4-6",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-4",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-hardware-2-1",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-2",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-hardware-5-1",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-5",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-hardware-5-2",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-5",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-hardware-5-3",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-5",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-hardware-5-4",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-5",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-identity-0-1",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-0",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-infrastructure-0-1",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-0",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-infrastructure-1-1",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-1",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-infrastructure-1-2",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-1",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-infrastructure-2-1",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-2",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-isolation-2-1",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-2",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-isolation-2-2",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-2",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-isolation-2-3",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-2",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-isolation-2-4",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-2",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-network-0-1",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-0",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-network-1-1",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-1",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-network-1-2",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-1",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-network-1-3",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-1",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-network-1-4",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-1",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-network-2-1",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-2",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-network-2-2",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-2",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-network-2-3",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-2",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-network-3-1",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-3",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-network-3-2",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-3",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-network-3-3",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-3",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-network-4-1",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-4",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-network-4-2",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-4",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-network-4-3",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-4",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-network-4-4",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-4",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-network-5-1",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-5",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-orchestration-0-1",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-0",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-orchestration-0-2",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-0",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-orchestration-1-1",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-1",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-orchestration-1-2",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-1",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-orchestration-1-3",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-1",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-orchestration-2-1",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-2",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-runtime-4-1",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-4",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-storage-0-2",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-0",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-home-storage-2-1",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-2",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "link-host",
+    "kind": "portal",
+    "source": "selected-host",
+    "why": "Что добавляет host к границам контейнера: общий kernel, собственные процессы или отдельная VM?",
+    "target": "isolation.2/1"
+  },
+  {
+    "button": "link-host-linux",
+    "kind": "portal",
+    "source": "host-process",
+    "why": "Какие namespaces и CPU limits ограничивают процесс внутри выбранного host?",
+    "target": "execution.4/3"
+  },
+  {
+    "button": "link-identity-0-1--build-2-1",
+    "kind": "portal",
+    "source": "acl",
+    "why": "Какие права позволяют CI job скачать артефакт после сборки?",
+    "target": "build.2/1"
+  },
+  {
+    "button": "link-infrastructure-0-1--infrastructure-1-1",
+    "kind": "portal",
+    "source": "failure-spread",
+    "why": "Как размещение реплик по стойкам меняет последствия отказа площадки?",
+    "target": "infrastructure.1/1"
+  },
+  {
+    "button": "link-infrastructure-1-1--infrastructure-0-1",
+    "kind": "portal",
+    "source": "hardware-placement-rack-impact",
+    "why": "Как риск общего отказа площадки меняется при распределении по стойкам?",
+    "target": "infrastructure.0/1"
+  },
+  {
+    "button": "link-infrastructure-1-1--infrastructure-1-2",
+    "kind": "portal",
+    "source": "hardware-placement-branch-context",
+    "why": "Почему сумма свободных CPU не равна числу размещаемых запросов при фрагментации?",
+    "target": "infrastructure.1/2"
+  },
+  {
+    "button": "link-infrastructure-1-1--infrastructure-2-1",
+    "kind": "portal",
+    "source": "hardware-placement-racks",
+    "why": "Как проверка fit связывает вместимость стойки с ресурсами одного физического хоста?",
+    "target": "infrastructure.2/1"
+  },
+  {
+    "button": "link-infrastructure-1-2--infrastructure-1-1",
+    "kind": "portal",
+    "source": "fragment-fit",
+    "why": "Как разрозненные свободные CPU складываются в ёмкость для размещения?",
+    "target": "infrastructure.1/1"
+  },
+  {
+    "button": "link-infrastructure-2-1--infrastructure-1-1",
+    "kind": "portal",
+    "source": "rack-risk",
+    "why": "Почему перенос копий на разные хосты не защищает от отказа одной стойки?",
+    "target": "infrastructure.1/1"
+  },
+  {
+    "button": "link-infrastructure-2-1--network-1-2",
+    "kind": "portal",
+    "source": "rack-risk",
+    "why": "Как NIC физического хоста подключается к overlay-сети дата-центра?",
+    "target": "network.1/2"
+  },
+  {
+    "button": "link-isolation-2-1--application-2-1",
+    "kind": "portal",
+    "source": "container-runtime-branch-title",
+    "why": "Как граница контейнера отделяет процессы API, хотя они используют ядро хоста?",
+    "target": "application.2/1"
+  },
+  {
+    "button": "link-isolation-2-1--execution-4-3",
+    "kind": "portal",
+    "source": "container-runtime-branch-title",
+    "why": "Как namespace меняет видимый PID процесса и что происходит с ним при завершении?",
+    "target": "execution.4/3"
+  },
+  {
+    "button": "link-isolation-2-1--isolation-2-2",
+    "kind": "portal",
+    "source": "container-runtime-branch-title",
+    "why": "Как образ и runtime передают контейнеру настройки до запуска процесса?",
+    "target": "isolation.2/2"
+  },
+  {
+    "button": "link-isolation-2-2--isolation-2-1",
+    "kind": "portal",
+    "source": "cloud-configuration-run",
+    "why": "Кто применяет настройки контейнера: orchestrator, kubelet, CRI или runtime?",
+    "target": "isolation.2/1"
+  },
+  {
+    "button": "link-isolation-2-2--isolation-2-3",
+    "kind": "portal",
+    "source": "cloud-configuration-artifacts",
+    "why": "Почему секрет и переменная окружения доступны процессу, но не становятся частью образа?",
+    "target": "isolation.2/3"
+  },
+  {
+    "button": "link-isolation-2-3--isolation-2-2",
+    "kind": "portal",
+    "source": "stack-compare",
+    "why": "Как выбор контейнера вместо VM меняет место настройки секретов и параметров запуска?",
+    "target": "isolation.2/2"
+  },
+  {
+    "button": "link-isolation-2-3--isolation-2-4",
+    "kind": "portal",
+    "source": "vm-container",
+    "why": "Что надо запечь в image, а что передать как конфигурацию при запуске?",
+    "target": "isolation.2/4"
+  },
+  {
+    "button": "link-isolation-2-4--isolation-2-3",
+    "kind": "portal",
+    "source": "container-runtime-settings",
+    "why": "Как одинаковый image запускается с разными настройками в контейнере и VM?",
+    "target": "isolation.2/3"
+  },
+  {
+    "button": "link-network-0-1--network-1-1",
+    "kind": "portal",
+    "source": "network-fabric-network-vocabulary-dns",
+    "why": "Почему после переезда контейнера DNS и маршрут могут указывать на разные места?",
+    "target": "network.1/1"
+  },
+  {
+    "button": "link-network-0-1--network-1-2",
+    "kind": "portal",
+    "source": "network-fabric-network-vocabulary-mesh",
+    "why": "Как overlay связывает сервисную сеть с физической фабрикой дата-центра?",
+    "target": "network.1/2"
+  },
+  {
+    "button": "link-network-1-1--network-0-1",
+    "kind": "portal",
+    "source": "route",
+    "why": "Как связность площадок и DNS влияют на адрес, по которому клиент найдёт сервис после переезда?",
+    "target": "network.0/1"
+  },
+  {
+    "button": "link-network-1-1--network-1-2",
+    "kind": "portal",
+    "source": "network-relocation-bgp",
+    "why": "Как физическая фабрика и overlay вместе доставляют пакет между сетями?",
+    "target": "network.1/2"
+  },
+  {
+    "button": "link-network-1-1--network-1-3",
+    "kind": "portal",
+    "source": "network-relocation-fib",
+    "why": "Как выбранный маршрут определяет, увидит ли узел пакет или SYN нового соединения?",
+    "target": "network.1/3"
+  },
+  {
+    "button": "link-network-1-1--network-2-1",
+    "kind": "portal",
+    "source": "network-relocation-new-host",
+    "why": "Как маршрут превращается в путь пакета через интерфейсы и ACL одного хоста?",
+    "target": "network.2/1"
+  },
+  {
+    "button": "link-network-1-1--network-2-2",
+    "kind": "portal",
+    "source": "geo-network-2",
+    "why": "Почему прежний IP после переезда может принести старый TCP-сегмент вместо нового SYN?",
+    "target": "network.2/2"
+  },
+  {
+    "button": "link-network-1-1--network-4-4",
+    "kind": "portal",
+    "source": "geo-network-2",
+    "why": "Почему корректная маршрутизация к B не переносит TCP sequence state с A?",
+    "target": "network.4/4"
+  },
+  {
+    "button": "link-network-1-2--infrastructure-2-1",
+    "kind": "portal",
+    "source": "network-fabric-host2",
+    "why": "Где физически заканчивается overlay-туннель и начинается NIC хоста?",
+    "target": "infrastructure.2/1"
+  },
+  {
+    "button": "link-network-1-2--network-0-1",
+    "kind": "portal",
+    "source": "network-fabric-lanwan",
+    "why": "Почему отсутствие маршрута после переезда нельзя исправить только обновлением DNS?",
+    "target": "network.0/1"
+  },
+  {
+    "button": "link-network-1-2--network-1-1",
+    "kind": "portal",
+    "source": "network-fabric-routing",
+    "why": "Если порт закрыт на старом пути, что должно измениться в сети после переноса IP?",
+    "target": "network.1/1"
+  },
+  {
+    "button": "link-network-1-2--network-1-3",
+    "kind": "portal",
+    "source": "network-fabric-underlay-overlay",
+    "why": "Как forwarding выбирает следующий хоп и что увидит пакет на следующем узле?",
+    "target": "network.1/3"
+  },
+  {
+    "button": "link-network-1-3--network-1-1",
+    "kind": "portal",
+    "source": "network-relocation-preservation",
+    "why": "Какие части сетевой доступности сохраняются после переезда IP, а какие требуют обновления?",
+    "target": "network.1/1"
+  },
+  {
+    "button": "link-network-1-3--network-1-2",
+    "kind": "portal",
+    "source": "geo-move-b1-out",
+    "why": "Как новый хоп в overlay меняет путь пакета через физическую фабрику?",
+    "target": "network.1/2"
+  },
+  {
+    "button": "link-network-1-3--network-1-4",
+    "kind": "portal",
+    "source": "geo-move-b2-out",
+    "why": "Почему после смены хопа адрес может остаться прежним, а владелец адреса измениться?",
+    "target": "network.1/4"
+  },
+  {
+    "button": "link-network-1-4--network-1-3",
+    "kind": "portal",
+    "source": "geo-cause-3",
+    "why": "Как отказ одной копии меняет forwarding и выбор следующего хопа?",
+    "target": "network.1/3"
+  },
+  {
+    "button": "link-network-2-1--network-1-1",
+    "kind": "portal",
+    "source": "geo-peer",
+    "why": "Как путь пакета к новому владельцу IP зависит от обновления маршрута после переезда?",
+    "target": "network.1/1"
+  },
+  {
+    "button": "link-network-2-1--network-2-2",
+    "kind": "portal",
+    "source": "network-packet-tcp",
+    "why": "Что увидит TCP на B: продолжение старого потока или handshake нового соединения?",
+    "target": "network.2/2"
+  },
+  {
+    "button": "link-network-2-1--network-2-3",
+    "kind": "portal",
+    "source": "network-packet-policy",
+    "why": "На каком месте пути пакета ACL или host policy может остановить трафик?",
+    "target": "network.2/3"
+  },
+  {
+    "button": "link-network-2-1--network-3-1",
+    "kind": "portal",
+    "source": "network-packet-branch-title",
+    "why": "Какие функции сетевой модели участвуют в прохождении пакета через хост?",
+    "target": "network.3/1"
+  },
+  {
+    "button": "link-network-2-1--network-4-1",
+    "kind": "portal",
+    "source": "network-packet-socket",
+    "why": "Как принятый пакет проходит от IP/TCP до буфера сокета и HTTP-парсера?",
+    "target": "network.4/1"
+  },
+  {
+    "button": "link-network-2-1--network-4-3",
+    "kind": "portal",
+    "source": "network-packet-policy",
+    "why": "Какие правила и хуки проверяют пакет до его доставки в сокет?",
+    "target": "network.4/3"
+  },
+  {
+    "button": "link-network-2-1--network-5-1",
+    "kind": "portal",
+    "source": "network-packet-nic",
+    "why": "Как кадр с NIC проходит DMA и становится данными для сетевого стека хоста?",
+    "target": "network.5/1"
+  },
+  {
+    "button": "link-network-2-2--network-1-1",
+    "kind": "portal",
+    "source": "network-relocation-linked-syn",
+    "why": "Как переезд IP меняет выбор маршрута для старого сегмента и нового SYN?",
+    "target": "network.1/1"
+  },
+  {
+    "button": "link-network-2-2--network-2-1",
+    "kind": "portal",
+    "source": "network-relocation-linked-syn",
+    "why": "Почему успех нового соединения не доказывает, что старый TCP-поток продолжился?",
+    "target": "network.2/1"
+  },
+  {
+    "button": "link-network-2-2--network-2-3",
+    "kind": "portal",
+    "source": "network-relocation-linked-syn",
+    "why": "Как host policy различает пакет старого потока и SYN нового соединения?",
+    "target": "network.2/3"
+  },
+  {
+    "button": "link-network-2-2--network-4-1",
+    "kind": "portal",
+    "source": "network-relocation-linked-syn",
+    "why": "Какие байты сокет передаст HTTP-парсеру, если на B пришёл старый сегмент?",
+    "target": "network.4/1"
+  },
+  {
+    "button": "link-network-2-2--network-4-4",
+    "kind": "portal",
+    "source": "ip-next-lb",
+    "why": "Почему балансировщик может восстановить новое соединение, но не перенести старое TCP-состояние?",
+    "target": "network.4/4"
+  },
+  {
+    "button": "link-network-2-3--network-2-1",
+    "kind": "portal",
+    "source": "net-policy",
+    "why": "Где в пути пакета применится policy хоста и как она повлияет на доставку?",
+    "target": "network.2/1"
+  },
+  {
+    "button": "link-network-2-3--network-2-2",
+    "kind": "portal",
+    "source": "net-policy",
+    "why": "Какое правило пропустит новый SYN, если политика блокирует сегменты старого потока?",
+    "target": "network.2/2"
+  },
+  {
+    "button": "link-network-3-1--network-2-1",
+    "kind": "portal",
+    "source": "osi-caveat",
+    "why": "Как функции OSI соотносятся с реальным путём пакета и ACL на одном хосте?",
+    "target": "network.2/1"
+  },
+  {
+    "button": "link-network-3-1--network-3-2",
+    "kind": "portal",
+    "source": "osi-l4-role",
+    "why": "Как TCP или QUIC доставляет байты, из которых складывается HTTP-поток?",
+    "target": "network.3/2"
+  },
+  {
+    "button": "link-network-3-1--network-4-1",
+    "kind": "portal",
+    "source": "osi-l7-role",
+    "why": "Как запрос HTTP проходит от сетевых уровней до парсера сокета?",
+    "target": "network.4/1"
+  },
+  {
+    "button": "link-network-3-1--network-4-2",
+    "kind": "portal",
+    "source": "osi-l4-role",
+    "why": "Что меняется в доставке, если HTTP использует TCP, UDP или QUIC?",
+    "target": "network.4/2"
+  },
+  {
+    "button": "link-network-3-2--network-3-1",
+    "kind": "portal",
+    "source": "protocol-http-2",
+    "why": "Как место HTTP в сетевой модели связано с транспортом?",
+    "target": "network.3/1"
+  },
+  {
+    "button": "link-network-3-2--network-3-3",
+    "kind": "portal",
+    "source": "protocol-http-2",
+    "why": "Где TLS расшифровывает этот HTTP-поток?",
+    "target": "network.3/3"
+  },
+  {
+    "button": "link-network-3-2--network-4-2",
+    "kind": "portal",
+    "source": "protocol-http-2",
+    "why": "Как потеря пакета по-разному влияет на TCP и QUIC?",
+    "target": "network.4/2"
+  },
+  {
+    "button": "link-network-3-3--network-3-2",
+    "kind": "portal",
+    "source": "protocol-tls-proxy-end",
+    "why": "Что меняется в HTTP-потоке до и после завершения TLS?",
+    "target": "network.3/2"
+  },
+  {
+    "button": "link-network-4-1--application-3-2",
+    "kind": "portal",
+    "source": "recv-boundary",
+    "why": "Как принятые байты становятся разобранным запросом и вызовом ASGI?",
+    "target": "application.3/2"
+  },
+  {
+    "button": "link-network-4-1--network-2-1",
+    "kind": "portal",
+    "source": "network-receive-buffer",
+    "why": "Как ответ, отправленный через TX queue, проходит сетевой стек и policy хоста?",
+    "target": "network.2/1"
+  },
+  {
+    "button": "link-network-4-1--network-2-2",
+    "kind": "portal",
+    "source": "network-receive-buffer",
+    "why": "Почему обратный TCP-пакет должен совпасть с состоянием соединения на принимающем хосте?",
+    "target": "network.2/2"
+  },
+  {
+    "button": "link-network-4-1--network-4-2",
+    "kind": "portal",
+    "source": "network-receive-tcpip",
+    "why": "Как надёжность и границы потока зависят от TCP, UDP или QUIC?",
+    "target": "network.4/2"
+  },
+  {
+    "button": "link-network-4-1--network-4-3",
+    "kind": "portal",
+    "source": "rx-source",
+    "why": "Как пакет от сетевого драйвера доходит до сокета приложения?",
+    "target": "network.4/3"
+  },
+  {
+    "button": "link-network-4-1--network-4-4",
+    "kind": "portal",
+    "source": "network-receive-buffer",
+    "why": "Что из состояния TCP теряется при переезде процесса, хотя сокет уже принял байты?",
+    "target": "network.4/4"
+  },
+  {
+    "button": "link-network-4-1--network-5-1",
+    "kind": "portal",
+    "source": "network-receive-buffer",
+    "why": "Как байты из receive buffer связаны с DMA-приёмом кадра у NIC?",
+    "target": "network.5/1"
+  },
+  {
+    "button": "link-network-4-1--runtime-4-1",
+    "kind": "portal",
+    "source": "network-receive-epoll",
+    "why": "Как readiness сокета будит задачу, которая затем вызывает recv()?",
+    "target": "runtime.4/1"
+  },
+  {
+    "button": "link-network-4-2--network-3-1",
+    "kind": "portal",
+    "source": "protocol-transport-tcp",
+    "why": "Как транспорт TCP или QUIC занимает место в сетевой модели?",
+    "target": "network.3/1"
+  },
+  {
+    "button": "link-network-4-2--network-3-2",
+    "kind": "portal",
+    "source": "protocol-transport-tcp",
+    "why": "Как потеря или смена пути влияет на поток HTTP-байтов?",
+    "target": "network.3/2"
+  },
+  {
+    "button": "link-network-4-2--network-4-1",
+    "kind": "portal",
+    "source": "protocol-transport-tcp-kernel",
+    "why": "Как транспорт доставляет данные в буфер принимающего сокета?",
+    "target": "network.4/1"
+  },
+  {
+    "button": "link-network-4-2--network-4-3",
+    "kind": "portal",
+    "source": "protocol-transport-tcp-ip",
+    "why": "Где фильтрация пакетов вмешивается в доставку TCP или QUIC?",
+    "target": "network.4/3"
+  },
+  {
+    "button": "link-network-4-3--network-2-1",
+    "kind": "portal",
+    "source": "geo-bpf",
+    "why": "Где eBPF или netfilter может изменить путь пакета к сокету?",
+    "target": "network.2/1"
+  },
+  {
+    "button": "link-network-4-3--network-4-1",
+    "kind": "portal",
+    "source": "network-packet-policy-overlay",
+    "why": "Как пакет после проверки правил попадает в сокет?",
+    "target": "network.4/1"
+  },
+  {
+    "button": "link-network-4-3--network-4-2",
+    "kind": "portal",
+    "source": "network-packet-hooks-table",
+    "why": "На каком сетевом хуке применяются правила к пакету?",
+    "target": "network.4/2"
+  },
+  {
+    "button": "link-network-4-3--network-4-4",
+    "kind": "portal",
+    "source": "network-packet-policy-overlay",
+    "why": "Почему после переезда соединения правила фильтрации могут остаться прежними?",
+    "target": "network.4/4"
+  },
+  {
+    "button": "link-network-4-4--network-1-1",
+    "kind": "portal",
+    "source": "tcp-state",
+    "why": "Почему при переезде IP прежняя маршрутизация не переносит sequence state TCP?",
+    "target": "network.1/1"
+  },
+  {
+    "button": "link-network-4-4--network-2-2",
+    "kind": "portal",
+    "source": "tcp-detail-state",
+    "why": "Как новый SYN отличается от старого сегмента, когда на B нет состояния потока?",
+    "target": "network.2/2"
+  },
+  {
+    "button": "link-network-4-4--network-4-1",
+    "kind": "portal",
+    "source": "tcp-state",
+    "why": "Почему новый сокет не продолжает старый TCP-поток?",
+    "target": "network.4/1"
+  },
+  {
+    "button": "link-network-4-4--network-4-3",
+    "kind": "portal",
+    "source": "tcp-detail-state",
+    "why": "Как фильтр может повлиять на пакеты старого TCP-потока?",
+    "target": "network.4/3"
+  },
+  {
+    "button": "link-network-5-1--hardware-5-2",
+    "kind": "portal",
+    "source": "network-reply-nic",
+    "why": "Как драйвер использует DMA и шину для передачи кадра между NIC и RAM?",
+    "target": "hardware.5/2"
+  },
+  {
+    "button": "link-network-5-1--network-2-1",
+    "kind": "portal",
+    "source": "receive-dma",
+    "why": "После DMA какие шаги стека ОС проверяют пакет до доставки приложению?",
+    "target": "network.2/1"
+  },
+  {
+    "button": "link-network-5-1--network-4-1",
+    "kind": "portal",
+    "source": "receive-dma",
+    "why": "Как принятый NIC кадр проходит стек ОС и попадает в receive buffer сокета?",
+    "target": "network.4/1"
+  },
+  {
+    "button": "link-orchestration-0-1--capacity-1-2",
+    "kind": "portal",
+    "source": "manifest",
+    "why": "Как manifest задаёт Queue и почему общая Queue не означает общий сервер?",
+    "target": "capacity.1/2"
+  },
+  {
+    "button": "link-orchestration-0-1--orchestration-0-2",
+    "kind": "portal",
+    "source": "service",
+    "why": "Как команда связывает Queue, manifest и сервис, который будет запущен?",
+    "target": "orchestration.0/2"
+  },
+  {
+    "button": "link-orchestration-0-1--orchestration-1-1",
+    "kind": "portal",
+    "source": "manifest",
+    "why": "Как master превращает описание сервиса в выбор конкретного хоста?",
+    "target": "orchestration.1/1"
+  },
+  {
+    "button": "link-orchestration-0-2--orchestration-0-1",
+    "kind": "portal",
+    "source": "cloud-service-membership",
+    "why": "Какие ресурсы останутся недоступны при потере площадки с управляющим сервисом?",
+    "target": "orchestration.0/1"
+  },
+  {
+    "button": "link-orchestration-1-1--execution-4-1",
+    "kind": "portal",
+    "source": "placement-compare",
+    "why": "Почему создание третьей копии не означает, что её поток немедленно получит CPU?",
+    "target": "execution.4/1"
+  },
+  {
+    "button": "link-orchestration-1-1--orchestration-0-1",
+    "kind": "portal",
+    "source": "scheduler",
+    "why": "Как observed replicas помогают controller исправить расхождение с желаемым числом?",
+    "target": "orchestration.0/1"
+  },
+  {
+    "button": "link-orchestration-1-1--orchestration-1-2",
+    "kind": "portal",
+    "source": "cluster-control-scheduler",
+    "why": "Как Scheduler и controller проверяют, что назначенная копия действительно запущена?",
+    "target": "orchestration.1/2"
+  },
+  {
+    "button": "link-orchestration-1-1--orchestration-2-1",
+    "kind": "portal",
+    "source": "cluster-control-scheduler",
+    "why": "Как новый intent проходит от controller до команды host agent запустить копию?",
+    "target": "orchestration.2/1"
+  },
+  {
+    "button": "link-orchestration-1-2--orchestration-1-1",
+    "kind": "portal",
+    "source": "controller",
+    "why": "Как controller использует результаты сверки, чтобы выбрать или заменить хост?",
+    "target": "orchestration.1/1"
+  },
+  {
+    "button": "link-orchestration-1-2--orchestration-1-3",
+    "kind": "portal",
+    "source": "observed",
+    "why": "Почему Queue определяет пул машин, но не гарантирует одинаковое размещение всех копий?",
+    "target": "orchestration.1/3"
+  },
+  {
+    "button": "link-orchestration-1-2--orchestration-2-1",
+    "kind": "portal",
+    "source": "master",
+    "why": "Что host agent получает после того, как master принял результат reconcile?",
+    "target": "orchestration.2/1"
+  },
+  {
+    "button": "link-orchestration-1-2--storage-0-1",
+    "kind": "portal",
+    "source": "reconcile-ops",
+    "why": "Как сохранённое состояние переживает остановку процесса управления и поддерживает reconcile?",
+    "target": "application.0/1"
+  },
+  {
+    "button": "link-orchestration-1-3--orchestration-1-2",
+    "kind": "portal",
+    "source": "queue-placement-physical",
+    "why": "Как нехватка свободной ёмкости отражается в observed placement после сверки?",
+    "target": "orchestration.1/2"
+  },
+  {
+    "button": "link-orchestration-2-1--capacity-1-1",
+    "kind": "portal",
+    "source": "host-command",
+    "why": "Почему команда запустить копию может быть отклонена проверкой quota или reservation?",
+    "target": "capacity.1/1"
+  },
+  {
+    "button": "link-orchestration-2-1--orchestration-1-1",
+    "kind": "portal",
+    "source": "agent",
+    "why": "Как CI job передаёт новое желаемое состояние Master для назначения хоста?",
+    "target": "orchestration.1/1"
+  },
+  {
+    "button": "link-orchestration-2-1--orchestration-1-2",
+    "kind": "portal",
+    "source": "cluster-control-agent-report",
+    "why": "Как отчёт host agent становится observed state для следующего reconcile?",
+    "target": "orchestration.1/2"
+  },
+  {
+    "button": "link-recall-application-2-1",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-application-2-2",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-application-3-1",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-application-3-2",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-application-3-5",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-build-2-1",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-capacity-0-1",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-capacity-0-2",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-capacity-1-1",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-capacity-1-2",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-capacity-1-3",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-client-0-1",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-edge-1-1",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-execution-4-1",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-execution-4-2",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-execution-4-3",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-execution-4-5",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-execution-4-6",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-hardware-2-1",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-hardware-5-1",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-hardware-5-2",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-hardware-5-3",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-hardware-5-4",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-identity-0-1",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-infrastructure-0-1",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-infrastructure-1-1",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-infrastructure-1-2",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-infrastructure-2-1",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-isolation-2-1",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-isolation-2-2",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-isolation-2-3",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-isolation-2-4",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-network-0-1",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-network-1-1",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-network-1-2",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-network-1-3",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-network-1-4",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-network-2-1",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-network-2-2",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-network-2-3",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-network-3-1",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-network-3-2",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-network-3-3",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-network-4-1",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-network-4-2",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-network-4-3",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-network-4-4",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-network-5-1",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-orchestration-0-1",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-orchestration-0-2",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-orchestration-1-1",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-orchestration-1-2",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-orchestration-1-3",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-orchestration-2-1",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-runtime-4-1",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-storage-0-2",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-recall-storage-2-1",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "link-runtime-4-1--application-3-2",
+    "kind": "portal",
+    "source": "network-receive-loop",
+    "why": "Когда цикл событий передаёт полученные байты HTTP-парсеру и ASGI?",
+    "target": "application.3/2"
+  },
+  {
+    "button": "link-runtime-4-1--network-4-1",
+    "kind": "portal",
+    "source": "network-receive-loop",
+    "why": "Когда после readiness цикл событий повторяет recv() и забирает байты из сокета?",
+    "target": "network.4/1"
+  },
+  {
+    "button": "link-storage-0-1--orchestration-1-2",
+    "kind": "portal",
+    "source": "cassandra",
+    "why": "Как сохранённое состояние помогает controller отличить желаемые копии от работающих?",
+    "target": "orchestration.1/2"
+  },
+  {
+    "button": "link-storage-0-1--storage-0-2",
+    "kind": "portal",
+    "source": "cassandra",
+    "why": "Когда локальный словарь реплики уступает общему кэшу как источник значения?",
+    "target": "storage.0/2"
+  },
+  {
+    "button": "link-storage-0-1--storage-2-1",
+    "kind": "portal",
+    "source": "cassandra",
+    "why": "Почему чтение из Cassandra и локальные словари A/B дают разный путь к ключу 42?",
+    "target": "storage.2/1"
+  },
+  {
+    "button": "link-storage-0-2--application-2-2",
+    "kind": "portal",
+    "source": "shared-A",
+    "why": "Что меняется в числе SELECT, если реплики A и B хранят кэш только в памяти процесса?",
+    "target": "application.2/2"
+  },
+  {
+    "button": "link-storage-0-2--storage-0-1",
+    "kind": "portal",
+    "source": "shared-result",
+    "why": "Почему запись, созданная запросом A, видна B после переноса кэша в общее хранилище?",
+    "target": "application.0/1"
+  },
+  {
+    "button": "link-storage-2-1--application-2-2",
+    "kind": "portal",
+    "source": "dict-a",
+    "why": "Почему HIT в словаре A не гарантирует HIT на B, даже если запросы идут подряд?",
+    "target": "application.2/2"
+  },
+  {
+    "button": "link-storage-2-1--storage-0-1",
+    "kind": "portal",
+    "source": "dict-b",
+    "why": "Как общий источник записи позволяет B прочитать значение, созданное запросом A?",
+    "target": "application.0/1"
+  },
+  {
+    "button": "linux-controls-demo-sharing",
+    "kind": "scenario",
+    "source": null,
+    "why": null,
+    "target": {
+      "atlasScenario": "sharing"
+    }
+  },
+  {
+    "button": "machine-execution-demo-topology",
+    "kind": "scenario",
+    "source": null,
+    "why": null,
+    "target": {
+      "atlasScenario": "topology"
+    }
+  },
+  {
+    "button": "nav-0",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-0",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "nav-1",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-1",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "nav-2",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-2",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "nav-3",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-3",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "nav-4",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-4",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "nav-5",
+    "kind": "menu",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-5",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "nav-recall",
+    "kind": "exercise",
+    "source": null,
+    "why": null,
+    "target": {
+      "page": "minion-recall"
+    }
+  },
+  {
+    "button": "network-packet-demo-packet",
+    "kind": "scenario",
+    "source": null,
+    "why": null,
+    "target": {
+      "atlasScenario": "packet"
+    }
+  },
+  {
+    "button": "network-relocation-demo-move",
+    "kind": "scenario",
+    "source": null,
+    "why": null,
+    "target": {
+      "atlasScenario": "migration"
+    }
+  },
+  {
+    "button": "network-relocation-linked-back",
+    "kind": "back",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 104,
+        "y": 100,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-1",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "network-relocation-linked-overview",
+    "kind": "overview",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-2",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "network-relocation-linked-packet",
+    "kind": "portal",
+    "source": "network-relocation-linked-title",
+    "why": "Какие ACL и таблицы маршрутизации проверяются, пока пакет идёт от контейнера к NIC?",
+    "target": "network.2/1"
+  },
+  {
+    "button": "network-relocation-linked-receive",
+    "kind": "portal",
+    "source": "network-relocation-linked-title",
+    "why": "Что делает принимающая сторона с байтами после того, как TCP передал их сокету?",
+    "target": "network.4/1"
+  },
+  {
+    "button": "protocol-compare-branch-back",
+    "kind": "back",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-3",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "protocol-compare-branch-osi",
+    "kind": "portal",
+    "source": "protocol-http-2",
+    "why": "Как место HTTP в сетевой модели связано с транспортом?",
+    "target": "network.3/1"
+  },
+  {
+    "button": "protocol-compare-branch-read",
+    "kind": "portal",
+    "source": "protocol-http-1-transport",
+    "why": "Как HTTP-поток по TCP попадает из сокета в приложение?",
+    "target": "network.4/1"
+  },
+  {
+    "button": "pv-app-back",
+    "kind": "back",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-3",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "pv-app-osi",
+    "kind": "portal",
+    "source": "protocol-interface-asgi-uvicorn",
+    "why": "Какие сетевые уровни доставляют запрос к ASGI-серверу?",
+    "target": "network.3/1"
+  },
+  {
+    "button": "pv-app-read",
+    "kind": "portal",
+    "source": "pv-app-label1",
+    "why": "Как сервер получает части HTTP-тела через receive()?",
+    "target": "network.4/1"
+  },
+  {
+    "button": "pv-app-to-http",
+    "kind": "portal",
+    "source": "protocol-interface-asgi-uvicorn",
+    "why": "Когда приложению нужны async-вызовы ASGI вместо синхронного WSGI?",
+    "target": "network.3/2"
+  },
+  {
+    "button": "pv-app-to-stack",
+    "kind": "portal",
+    "source": "protocol-interface-asgi-uvicorn",
+    "why": "Как транспорт доставляет запрос к ASGI-серверу?",
+    "target": "network.4/2"
+  },
+  {
+    "button": "pv-app-to-tls",
+    "kind": "portal",
+    "source": "protocol-interface-asgi-uvicorn",
+    "why": "Где заканчивается TLS до вызова ASGI-приложения?",
+    "target": "network.3/3"
+  },
+  {
+    "button": "pv-http-to-app",
+    "kind": "portal",
+    "source": "protocol-http-1",
+    "why": "Как HTTP-запрос после потери в потоке доходит до интерфейса Python-приложения?",
+    "target": "application.3/5"
+  },
+  {
+    "button": "pv-http-to-stack",
+    "kind": "portal",
+    "source": "protocol-http-2",
+    "why": "Как потеря пакета по-разному влияет на TCP и QUIC?",
+    "target": "network.4/2"
+  },
+  {
+    "button": "pv-http-to-tls",
+    "kind": "portal",
+    "source": "protocol-http-2",
+    "why": "Где TLS расшифровывает этот HTTP-поток?",
+    "target": "network.3/3"
+  },
+  {
+    "button": "pv-stack-back",
+    "kind": "back",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-4",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "pv-stack-osi",
+    "kind": "portal",
+    "source": "protocol-transport-tcp",
+    "why": "Как транспорт TCP или QUIC занимает место в сетевой модели?",
+    "target": "network.3/1"
+  },
+  {
+    "button": "pv-stack-read",
+    "kind": "portal",
+    "source": "protocol-transport-tcp-kernel",
+    "why": "Как транспорт доставляет данные в буфер принимающего сокета?",
+    "target": "network.4/1"
+  },
+  {
+    "button": "pv-stack-to-app",
+    "kind": "portal",
+    "source": "protocol-transport-quic-top",
+    "why": "Как приложение использует транспорт для HTTP/3 через QUIC?",
+    "target": "application.3/5"
+  },
+  {
+    "button": "pv-stack-to-http",
+    "kind": "portal",
+    "source": "protocol-transport-tcp",
+    "why": "Как потеря или смена пути влияет на поток HTTP-байтов?",
+    "target": "network.3/2"
+  },
+  {
+    "button": "pv-stack-to-tls",
+    "kind": "portal",
+    "source": "protocol-transport-quic-recovery",
+    "why": "Где заканчивается TLS, если HTTP/3 передаётся поверх QUIC?",
+    "target": "network.3/3"
+  },
+  {
+    "button": "pv-tls-back",
+    "kind": "back",
+    "source": null,
+    "why": null,
+    "target": {
+      "viewbox": {
+        "x": 0,
+        "y": -1300,
+        "width": 1840,
+        "height": 1040,
+        "atlasLod": "lod-3",
+        "smooth": true
+      }
+    }
+  },
+  {
+    "button": "pv-tls-osi",
+    "kind": "portal",
+    "source": "protocol-tls-server-route1",
+    "why": "Как HTTPS совмещает прикладной HTTP и защищённый сетевой обмен?",
+    "target": "network.3/1"
+  },
+  {
+    "button": "pv-tls-read",
+    "kind": "portal",
+    "source": "protocol-tls-server-route1",
+    "why": "Какие байты после TLS-шифрования попадают в сокет?",
+    "target": "network.4/1"
+  },
+  {
+    "button": "pv-tls-to-app",
+    "kind": "portal",
+    "source": "protocol-tls-proxy-end",
+    "why": "Как запрос после завершения TLS на прокси попадает в Python-приложение?",
+    "target": "application.3/5"
+  },
+  {
+    "button": "pv-tls-to-http",
+    "kind": "portal",
+    "source": "protocol-tls-proxy-end",
+    "why": "Что меняется в HTTP-потоке до и после завершения TLS?",
+    "target": "network.3/2"
+  },
+  {
+    "button": "pv-tls-to-stack",
+    "kind": "portal",
+    "source": "protocol-tls-server-route1",
+    "why": "Как зашифрованный HTTP-трафик проходит по TCP или QUIC?",
+    "target": "network.4/2"
+  }
+]

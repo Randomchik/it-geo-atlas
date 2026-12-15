@@ -138,7 +138,12 @@ async function main() {
                         else if (sidebarAvailable && id.startsWith('go-')) panelButton = page.locator(`[data-atlas-sidebar] [data-atlas-topic="${id}"]`);
                         else if (sidebarAvailable && /^atlas-overview(?:-\d+)?$/.test(id)) panelButton = page.locator('[data-atlas-sidebar] [data-atlas-action="overview"]');
                         else if (sidebarAvailable && /^atlas-map-fit(?:-\d+)?$/.test(id)) panelButton = page.locator('[data-atlas-sidebar] [data-atlas-action="fit"]');
-                        if (panelButton && await panelButton.count()) {
+                        const source = sidebarAvailable && await page.evaluate(uid =>
+                            window.atlasTest.editor.graph.getModel().getCell(uid)?.getAttribute('atlasSource'), id);
+                        if (source) {
+                            await page.locator('[data-geo09-marker][data-source="' + source + '"]').click({timeout: 2500});
+                            await page.locator('[data-atlas-buttons~="' + id + '"]').click({timeout: 2500});
+                        } else if (panelButton && await panelButton.count()) {
                             await panelButton.click({ timeout: 2500 });
                             if (/^nav-(\d+)$/.test(id)) await page.waitForFunction(n => document.querySelector(`[data-atlas-sidebar] [data-atlas-lod="${n}"]`)?.getAttribute('aria-current') === 'true', id.slice(4));
                         } else {
@@ -212,13 +217,18 @@ async function main() {
                         if (scenario.targets.length !== 2) throw new Error('@path requires exactly [from, to] targets');
                         const pair = (geography.paths || []).find(item => item.from === scenario.targets[0] && item.to === scenario.targets[1]);
                         if (!pair) throw new Error(`@path pair not found in geography.json: ${scenario.targets.join(' -> ')}`);
+                        if (registry?.compact?.version === 2 && await page.locator('.atlas-world[data-hit=map]').count()) {
+                            await page.locator('[data-atlas-sidebar] .geo-scale input').fill('100');
+                            await page.waitForFunction(() => document.querySelector('.atlas-world')?.style.getPropertyValue('--detail') === '1');
+                            await page.waitForTimeout(180);
+                        }
                         pathSupportMeasurements = await page.evaluate(async ids => {
                             const g = window.atlasTest.editor.graph, c = g.container;
                             const measurements = [];
                             for (const id of ids) {
                                 const cell = g.getModel().getCell(id), s = cell && g.getView().getState(cell);
                                 const node = s?.shape?.node;
-                                if (!node?.isConnected) throw new Error(`@path support is not rendered: ${id}`);
+                                if (!node?.isConnected || !Number(getComputedStyle(node).opacity)) throw new Error(`@path support is not rendered: ${id}`);
                                 const rect = c.getBoundingClientRect();
                                 const bounds = node.getBoundingClientRect();
                                 const centerX = rect.left + rect.width / 2, centerY = rect.top + rect.height / 2;
@@ -244,7 +254,9 @@ async function main() {
                         return [frame.domain, domain?.anchors?.find(anchor => anchor.lod === scenarioLod)?.id || null];
                     }));
                     const edgeIds = [...(edgesByLod.get(scenarioLod) || [])];
-                    const state = await page.evaluate(({ scenario, edgeIds, anchorIds }) => {
+                    const supports = registry?.compact?.version === 2 ? Object.fromEntries(
+                        Object.entries(anchorIds).map(([domain,uid])=>[domain,registry.compact.addresses[uid]])) : null;
+                    const state = await page.evaluate(({ scenario, edgeIds, anchorIds, supports, scenarioLod }) => {
                         const g = window.atlasTest.editor.graph, c = g.container, r = c.getBoundingClientRect();
                         const toggle = document.querySelector('[aria-label="Auto LOD"]');
                         const viewport = { left: Math.max(0, r.left), top: Math.max(0, r.top), right: Math.min(innerWidth, r.right), bottom: Math.min(innerHeight, r.bottom) };
@@ -260,7 +272,11 @@ async function main() {
                                     continue;
                                 }
                             }
-                            if (!s) { cells[id] = { visible: false }; continue; }
+                            const node = s?.shape?.node || s?.text?.node;
+                            if (!s || (node && Number(getComputedStyle(node).opacity) === 0)) {
+                                cells[id] = { visible: false };
+                                continue;
+                            }
                             const left = r.left + s.x - c.scrollLeft, top = r.top + s.y - c.scrollTop;
                             cells[id] = { visible: true, bounds: { left, top, right: left + s.width, bottom: top + s.height },
                                 inside: left >= viewport.left && top >= viewport.top && left + s.width <= viewport.right && top + s.height <= viewport.bottom };
@@ -278,11 +294,28 @@ async function main() {
                             const node = g.view.getState(g.model.getCell(anchorId))?.shape?.node;
                             const a = node?.getBoundingClientRect();
                             const viewport = { left: Math.max(0, r.left), top: Math.max(0, r.top), right: Math.min(innerWidth, r.right), bottom: Math.min(innerHeight, r.bottom) };
+                            let registration;
+                            if (supports) {
+                                const layer = g.model.getCell('map-' + scenarioLod);
+                                const raw = layer?.children?.find(item=>item.getAttribute('atlasIndex'))?.getAttribute('atlasIndex');
+                                const topic = raw && JSON.parse(raw).topics.find(t=>t.items.some(i=>i.address===supports[domain]));
+                                const box = uid=>g.view.getState(g.model.getCell(uid))?.shape?.node?.getBoundingClientRect();
+                                const spot = topic && box('spot-'+topic.address);
+                                const pin = topic && box('pin-'+topic.address);
+                                const member = topic?.landmark && box(topic.landmark);
+                                if (!spot || !pin || !member || !a || a.left<spot.left-1 || a.right>spot.right+1 ||
+                                    a.top<spot.top-1 || a.bottom>spot.bottom+1 || Number(getComputedStyle(node).opacity)===0) {
+                                    anchors[domain] = null;
+                                    continue;
+                                }
+                                registration = Math.hypot(pin.left+pin.width/2-member.left-member.width/2,
+                                    pin.top+pin.height/2-member.top-member.height/2);
+                            }
                             anchors[domain] = node?.isConnected && a?.width > 0 && a?.height > 0 && a.left >= viewport.left && a.top >= viewport.top && a.right <= viewport.right && a.bottom <= viewport.bottom
-                                ? { id: anchorId, x: a.left + a.width / 2 } : null;
+                                ? { id: anchorId, x: a.left + a.width / 2, registration } : null;
                         }
                         return { pageId: window.atlasTest.currentPage.getId(), lod: toggle?.textContent?.trim(), viewport, cells, spatialEdges, anchors };
-                    }, { scenario, edgeIds, anchorIds });
+                    }, { scenario, edgeIds, anchorIds, supports, scenarioLod });
                     result.observed = state;
                     result.finalLod = scenarioLod;
                     result.spatialEvidence = { lod: scenarioLod, edges: state.spatialEdges, anchors: state.anchors,
@@ -346,18 +379,19 @@ async function main() {
                     const matching = results.filter(result => result.entry === entry && result.spatialEvidence?.anchors?.[frame.domain]);
                     for (const result of matching) {
                         const anchor = result.spatialEvidence.anchors[frame.domain];
-                        measurements.push({ entry, lod: result.finalLod, anchor: anchor.id, x: anchor.x });
+                        measurements.push({ entry, lod: result.finalLod, anchor: anchor.id, x: anchor.x, registration: anchor.registration });
                     }
                     if (!matching.length) spatial.errors.push(`frames[${frameIndex}]: missing visible support for ${entry}`);
                 }
                 const xs = measurements.map(item => item.x);
-                const drift = xs.length ? Math.max(...xs) - Math.min(...xs) : null;
+                const drift = !xs.length ? null : registry.compact?.version === 2
+                    ? Math.max(...measurements.map(m=>m.registration)) : Math.max(...xs) - Math.min(...xs);
                 const lods = [...new Set(measurements.map(item => item.lod))];
                 const tolerance = frame.tolerance ?? 8;
                 const passed = measurements.length >= frame.entries.length && lods.length > 1 && drift !== null && drift <= tolerance &&
                     measurements.every(item => domain?.anchors?.some(anchor => anchor.lod === item.lod && anchor.id === item.anchor));
                 spatial.frames.push({ domain: frame.domain, entries: frame.entries, tolerance, measurements, lods, drift, passed });
-                if (!passed) spatial.errors.push(`frames[${frameIndex}]: missing supports, fewer than two LODs, or X drift ${drift ?? 'unmeasured'}px exceeds ${tolerance}px`);
+                if (!passed) spatial.errors.push(`frames[${frameIndex}]: missing supports, fewer than two LODs, or anchor drift ${drift ?? 'unmeasured'}px exceeds ${tolerance}px`);
             }
             spatial.passed = spatial.errors.length === 0 && spatial.frames.every(frame => frame.passed) &&
                 spatial.lods.every(lod => !lod.pathCount || lod.checked && !lod.missing.length);

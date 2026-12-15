@@ -2,6 +2,8 @@
 
 Engineering Atlas 2.0 — универсальный инженерный атлас для веб-разработчиков. На одной карте можно проследить работу веб-системы от взаимодействия сервисов до оборудования (L0–L5) и проверить себя без исходных уроков. [Бизнес-требования и OpenSpec](openspec/changes/define-engineering-atlas/proposal.md). [Лаунчер](semantic-zoom-poc/README.md) открывает [единую карту](semantic-zoom-poc/minion-runner-atlas.drawio), [классику](ItAtlas.drawio) или демо. [Методика](learning-methodology.md) · [Инструкция проекта](project-instructions.md) · [Справочник доменов](docs/web-architecture-v2/wiki/README.md) · [История решений](docs/history.md) · [История миграции](docs/master-03/README.md).
 
+[Концентрическая география](docs/concentric.md) описывает центры L0–L5, рост 18 направлений, обновление обзора и переходы из попапов.
+
 ## Установка и быстрые проверки
 
 Запускайте из корня клона в POSIX shell. Проверено с Python 3.10 (стандартная библиотека), Git, curl 7.71+ и Node.js 20 с npm. Для браузера нужны Google Chrome, Playwright 1.64.1 из lockfile и работающий Docker с Compose, поддерживающим additional_contexts и BuildKit.
@@ -44,7 +46,7 @@ python3 -B scripts/atlas_git_smoke.py
 git status --short
 ```
 
-Скрипт рассчитан на исходную географию 2.0. Он резервирует кадр на копии, добавляет пример recv(3), выполняет bind, check и viewer-check с входом и возвратом в Full HD. Снимки и отчёт находятся в atlas-work/git-smoke/viewer. Тест не применяет урок. Не используйте имя git-smoke для своих черновиков.
+Скрипт использует реестр текущей версии и координаты, выданные планировщиком. Он резервирует кадр на копии, добавляет пример recv(3), выполняет bind, check и viewer-check с входом и возвратом в Full HD. Снимки и отчёт находятся в atlas-work/git-smoke/viewer. Тест не применяет урок. Не используйте имя git-smoke для своих черновиков.
 
 ## Работа автора
 

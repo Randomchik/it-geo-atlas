@@ -18,12 +18,15 @@ def run(*args):
 
 def main():
     fixture = Path("atlas_tools/fixtures/master-03-next/lesson.json")
-    work = Path("atlas-work/git-smoke")
+    key = sys.argv[1] if len(sys.argv) > 1 else "git-smoke"
+    sys.path.insert(0, str(Path.cwd()))
+    from atlas_tools.__main__ import prepare
+    work = prepare(Path.cwd(),key)
     if not work.is_dir() or work.is_symlink() or (work / "draft.drawio").read_bytes() != Path(
             "semantic-zoom-poc/minion-runner-atlas.drawio").read_bytes():
         raise SystemExit("Expected a fresh copy from atlas_tools start git-smoke")
     plan = subprocess.run([
-        sys.executable, "-B", "-m", "atlas_tools.compact", "git-smoke", "plan",
+        sys.executable, "-B", "-m", "atlas_tools.compact", key, "plan",
         "network", "4", "1840", "1040", "--reserve", "--title", "Проверка чтения из сокета",
     ], check=True, text=True, capture_output=True)
     print(plan.stdout, end="")
@@ -32,12 +35,8 @@ def main():
     address = json.loads(plan.stdout)["address"]
     if address != "network.4/5":
         raise SystemExit(f"Update the Atlas 2.0 smoke fixture for {address}")
-    col, row = registry["compact"]["slots"][address]
-    sys.path.insert(0, str(Path.cwd()))
-    from atlas_tools.compact import GRID
-    layout = registry["compact"].get("layout", GRID)
-    x = layout["origin"][0] + col * layout["columnStep"] + 736
-    y = layout["origin"][1] + row * layout["rowStep"] + 340
+    placement = json.loads(plan.stdout)
+    x, y = placement["x"] + 736, placement["y"] + 340
 
     map_path = work / "draft.drawio"
     tree = ET.parse(map_path)
@@ -60,9 +59,9 @@ def main():
     edge = ET.fromstring(
         '<object id="smoke-connection" label="чтение" kind="relation" relationType="data" '
         'relationKind="data"><mxCell edge="1" parent="layer-4" source="network-receive-buffer" '
-        'target="smoke-recv" relationKind="data" style="edgeStyle=orthogonalEdgeStyle;rounded=1;'
-        'html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#245daa;exitX=0;'
-        'exitY=0.6;entryX=0;entryY=0.5;"><mxGeometry relative="1" as="geometry" /></mxCell></object>')
+        'target="smoke-recv" relationKind="data" style="edgeStyle=none;noEdgeStyle=1;'
+        'html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#245daa;'
+        '"><mxGeometry relative="1" as="geometry" /></mxCell></object>')
     page.append(node)
     page.append(edge)
     tree.write(map_path, encoding="utf-8", xml_declaration=True)
@@ -70,11 +69,24 @@ def main():
     registry["paths"].append({"from": "network-receive-buffer", "to": "smoke-recv",
                               "kind": "data", "edge": "smoke-connection"})
     registry_path.write_text(json.dumps(registry, ensure_ascii=False, indent=2) + "\n")
-    (work / "lesson.json").write_bytes(fixture.read_bytes())
+    lesson = json.loads(fixture.read_bytes())
+    if registry["compact"]["version"] == 2:
+        target = "go-network-4-5"
+        lesson["scenarios"] = [
+            dict(lod=4,via=[],entry=target,targets=["smoke-recv","section-network-4-5"]),
+            dict(lod=4,via=[target],entry="link-smoke-return",targets=["network-receive-buffer"]),
+            dict(lod=4,via=[target],entry="atlas-overview",targets=["pin-"+address,"pin-network.4/1"]),
+            dict(lod=4,via=[],entry="@path",targets=["network-receive-buffer","smoke-recv"]),
+        ]
+        lesson["mechanisms"][0]["evidence"][0]["ids"].extend(["link-smoke-return","atlas-margin"])
+    (work / "lesson.json").write_text(json.dumps(lesson,ensure_ascii=False,indent=2))
 
-    run(sys.executable, "-B", "-m", "atlas_tools.compact", "git-smoke", "bind", address,
+    run(sys.executable, "-B", "-m", "atlas_tools.compact", key, "bind", address,
         "smoke-recv")
-    run(sys.executable, "-B", "-m", "atlas_tools", "check", "git-smoke")
+    if registry["compact"]["version"] == 2:
+        run(sys.executable,"-B","-m","scripts.geo10.refresh",key,"--portal",
+            "link-smoke-return","smoke-recv","network.4/1","Где ждут оставшиеся байты?")
+    run(sys.executable, "-B", "-m", "atlas_tools", "check", key)
     run("node", "atlas_tools/viewer-check.cjs", work / "draft.drawio", work / "viewer",
         work / "scenarios.json")
     print(f"Verified {address} in {work}")

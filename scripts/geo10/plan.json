@@ -1,0 +1,38 @@
+{
+  "directions": {
+    "client": 330, "identity": 310, "edge": 290, "network": 270,
+    "application": 90, "concurrency": 110, "messaging": 125, "processing": 135,
+    "storage": 150, "telemetry": 165, "runtime": 180, "isolation": 195,
+    "execution": 60, "hardware": 215, "infrastructure": 235,
+    "orchestration": 30, "capacity": 0, "build": 75
+  },
+  "homes": ["application.0/1","application.1/1","application.2/1","application.3/2","network.4/1","hardware.5/2"],
+  "slots": {
+    "client.0/1":[2,2], "edge.0/1":[2,2], "application.0/1":[2,2], "storage.0/1":[2,2],
+    "network.0/1":[1,2], "identity.0/1":[1,1], "infrastructure.0/1":[1,3],
+    "capacity.0/1":[2,1], "capacity.0/2":[3,1],
+    "orchestration.0/1":[3,2], "orchestration.0/2":[3,3], "storage.0/2":[2,3],
+
+    "edge.1/1":[2,2], "application.1/1":[2,2],
+    "network.1/1":[1,2], "network.1/2":[0,2], "network.1/3":[0,1], "network.1/4":[1,1],
+    "orchestration.1/1":[3,2], "orchestration.1/2":[2,1], "orchestration.1/3":[3,1],
+    "infrastructure.1/1":[1,3], "infrastructure.1/2":[2,3],
+    "capacity.1/1":[2,0], "capacity.1/2":[3,0], "capacity.1/3":[1,0],
+
+    "application.2/1":[2,2], "application.2/2":[3,2],
+    "network.2/1":[1,2], "network.2/2":[0,2], "network.2/3":[0,1],
+    "hardware.2/1":[0,3], "storage.2/1":[4,2], "orchestration.2/1":[2,1],
+    "build.2/1":[3,1], "infrastructure.2/1":[1,1],
+    "isolation.2/1":[1,3], "isolation.2/2":[2,3], "isolation.2/3":[2,4], "isolation.2/4":[3,3],
+
+    "network.3/1":[1,1], "network.3/2":[1,2], "network.3/3":[1,3],
+    "application.3/1":[2,1], "application.3/2":[2,2], "application.3/5":[2,3],
+
+    "network.4/1":[2,2], "network.4/2":[1,2], "network.4/3":[1,3], "network.4/4":[1,1],
+    "runtime.4/1":[2,3], "execution.4/1":[2,1], "execution.4/2":[4,2],
+    "execution.4/3":[3,3], "execution.4/5":[3,1], "execution.4/6":[3,2],
+
+    "network.5/1":[1,2], "hardware.5/1":[2,1], "hardware.5/2":[2,2],
+    "hardware.5/3":[2,3], "hardware.5/4":[3,2]
+  }
+}
